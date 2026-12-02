@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -13,47 +13,263 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://axentro.site/about.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/about.html"/>
-    <lastmod>2026-10-28</lastmod>
-    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://axentro.site/en/about.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/about.html"/>
-    <lastmod>2026-10-28</lastmod>
-    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://axentro.site/links.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/links.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/links.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/links.html"/>
-    <lastmod>2026-10-28</lastmod>
-    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://axentro.site/en/links.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/links.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/links.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/links.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/web-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/web-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/web-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/web-development/"/>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://axentro.site/en/services.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services.html"/>
-    <lastmod>2026-10-28</lastmod>
+    <loc>https://axentro.site/en/services/web-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/web-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/web-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/web-development/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/portfolio-websites/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/portfolio-websites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/portfolio-websites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/portfolio-websites/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/portfolio-websites/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/portfolio-websites/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/portfolio-websites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/portfolio-websites/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/booking-systems/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/booking-systems/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/booking-systems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/booking-systems/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/booking-systems/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/booking-systems/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/booking-systems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/booking-systems/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/clinic-management-software/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/clinic-management-software/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/clinic-management-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/clinic-management-software/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/clinic-management-software/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/clinic-management-software/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/clinic-management-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/clinic-management-software/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/ecommerce-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/ecommerce-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/ecommerce-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/ecommerce-development/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/ecommerce-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/ecommerce-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/ecommerce-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/ecommerce-development/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/inventory-sales-system/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/inventory-sales-system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/inventory-sales-system/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/inventory-sales-system/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/inventory-sales-system/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/inventory-sales-system/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/inventory-sales-system/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/inventory-sales-system/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/crm-software/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/crm-software/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/crm-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/crm-software/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/crm-software/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/crm-software/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/crm-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/crm-software/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/qr-menu/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/qr-menu/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/qr-menu/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/qr-menu/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/real-estate-platforms/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/real-estate-platforms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/real-estate-platforms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/real-estate-platforms/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/real-estate-platforms/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/real-estate-platforms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/real-estate-platforms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/real-estate-platforms/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/ai-automation/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/ai-automation/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/systems-integration/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/systems-integration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/systems-integration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/systems-integration/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/systems-integration/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/systems-integration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/systems-integration/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/systems-integration/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/dashboards-reports/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/dashboards-reports/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/dashboards-reports/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/dashboards-reports/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/dashboards-reports/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/dashboards-reports/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/dashboards-reports/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/dashboards-reports/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/services/custom-software-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/custom-software-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/custom-software-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/custom-software-development/"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://axentro.site/en/services/custom-software-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://axentro.site/services/custom-software-development/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://axentro.site/en/services/custom-software-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://axentro.site/en/services/custom-software-development/"/>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
 </urlset>

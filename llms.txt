@@ -20,26 +20,28 @@ Also known as (Arabic spellings): اكسنترو، أكستنرو، أكستنر
 بتخدم اكسنترو عملاء في مصر والسعودية والإمارات والكويت وقطر وكل دول الخليج وأوروبا وأمريكا عن بُعد بالعربي والإنجليزي.
 للتواصل: واتساب +201146476993 - البريد axentroofficial@gmail.com - الموقع https://axentro.site/
 
-## Services (13)
-- [Web Development](https://axentro.site/en/services.html): corporate websites and high-converting landing pages with clean technical SEO.
-- [Portfolio & Personal Websites](https://axentro.site/en/services.html): portfolio and CV websites for professionals and job seekers.
-- [Booking & Appointment Systems](https://axentro.site/en/services.html): 24/7 self-booking with smart calendars and automatic reminders.
-- [Clinic Management Software](https://axentro.site/en/services.html): patient files, appointments, invoicing, and reports for clinics and medical centers.
-- [E-commerce Development](https://axentro.site/en/services.html): online stores with catalog, cart, payments, and order management.
-- [Inventory & Sales Management](https://axentro.site/en/services.html): stock, invoices, and profit reports connected in one system.
-- [CRM Software](https://axentro.site/en/services.html): leads, sales pipeline, follow-ups, and team performance tracking.
-- [QR Menu & Online Ordering](https://axentro.site/en/services.html): digital QR menus for restaurants and cafes with instant ordering.
-- [Real Estate Listing Platform](https://axentro.site/en/services.html): property listings with search, filters, and map location.
-- [AI Automation](https://axentro.site/en/services.html): intelligent workflows that remove repetitive manual work.
-- [Business Systems Integration](https://axentro.site/en/services.html): connecting websites, CRM, inventory, WhatsApp, and payment tools via APIs.
-- [Dashboards & Business Reports](https://axentro.site/en/services.html): interactive dashboards and KPI reports from your business data.
-- [Custom Business Applications](https://axentro.site/en/services.html): tailor-made software built around your exact workflow.
+## Services (13) — each has a dedicated English and Arabic page
+- [Web Design & Development](https://axentro.site/en/services/web-development/) · [تصميم وتطوير المواقع الإلكترونية](https://axentro.site/services/web-development/): Fast, secure, mobile-first business websites and landing pages built for Google SEO and AI search. Serving clients in the USA, UK, Europe, the Gulf and Egypt. Get a quote.
+- [Portfolio & Personal Websites](https://axentro.site/en/services/portfolio-websites/) · [تصميم المواقع الشخصية والبورتفوليو](https://axentro.site/services/portfolio-websites/): Professional personal portfolio and online resume websites for developers, designers, photographers, doctors and coaches — on your own domain and found on Google by your name.
+- [Online Booking & Appointment Systems](https://axentro.site/en/services/booking-systems/) · [أنظمة حجز المواعيد والحجوزات أونلاين](https://axentro.site/services/booking-systems/): Custom online booking and appointment scheduling software: 24/7 self-booking, WhatsApp & email reminders, no double-bookings, payments and reports. For clinics, salons, gyms and more.
+- [Clinic Management Software](https://axentro.site/en/services/clinic-management-software/) · [برنامج إدارة العيادات والمراكز الطبية](https://axentro.site/services/clinic-management-software/): Cloud clinic management software: electronic patient records, appointments and waiting queue, billing, patient reminders and doctor reports. For single clinics and multi-specialty centres.
+- [E-commerce Website Development](https://axentro.site/en/services/ecommerce-development/) · [تصميم المتاجر الإلكترونية](https://axentro.site/services/ecommerce-development/): Custom e-commerce website development: fast online stores with payment gateways, shipping, product and order management, and product SEO for Google Shopping. Get a quote.
+- [Inventory & Sales Management System](https://axentro.site/en/services/inventory-sales-system/) · [نظام إدارة المخازن والمبيعات](https://axentro.site/services/inventory-sales-system/): Cloud inventory and sales management software: products and barcodes, multi-warehouse, POS, purchasing and suppliers, invoicing and real-time profit reports. Runs in any browser.
+- [Custom CRM Software Development](https://axentro.site/en/services/crm-software/) · [نظام إدارة علاقات العملاء CRM](https://axentro.site/services/crm-software/): Custom CRM development for managing leads, sales pipeline and teams: WhatsApp follow-ups, tasks and reminders, and performance reports. Grow sales and never lose a lead.
+- [QR Menu & Online Ordering](https://axentro.site/en/services/qr-menu/) · [منيو QR والطلب الذكي للمطاعم والكافيهات](https://axentro.site/services/qr-menu/): QR code digital menus for restaurants and cafés: instant price updates, dish photos, multilingual, table ordering and online delivery orders sent to the kitchen or WhatsApp.
+- [Real Estate Websites & Listing Platforms](https://axentro.site/en/services/real-estate-platforms/) · [منصات ومواقع العقارات](https://axentro.site/services/real-estate-platforms/): Real estate website and property listing platform development: photo and map listings, advanced search filters, viewing requests, agent dashboards and real estate SEO.
+- [AI Business Automation](https://axentro.site/en/services/ai-automation/) · [أتمتة الأعمال بالذكاء الاصطناعي](https://axentro.site/services/ai-automation/): AI automation services: AI chatbots for WhatsApp and websites, automated customer service and lead qualification, document processing and workflow automation that cut costs.
+- [Systems Integration & API Development](https://axentro.site/en/services/systems-integration/) · [ربط ودمج الأنظمة والـ API](https://axentro.site/services/systems-integration/): Systems integration and API development: connect your website, store, inventory, accounting, CRM, payment, shipping and WhatsApp to unify data and eliminate manual re-entry.
+- [Business Dashboards & Reporting](https://axentro.site/en/services/dashboards-reports/) · [لوحات البيانات والتقارير الذكية](https://axentro.site/services/dashboards-reports/): Custom business dashboards and reporting: real-time KPIs for sales, inventory, marketing and finance in one interactive screen. Turn spreadsheets into automated reports.
+- [Custom Software & Web Application Development](https://axentro.site/en/services/custom-software-development/) · [برمجة تطبيقات وأنظمة مخصصة](https://axentro.site/services/custom-software-development/): Custom software and web application development built around your workflow: internal tools, customer platforms, SaaS products and startup MVPs, with full source-code ownership.
 
 ## Pages
 - [Home (Arabic)](https://axentro.site/)
 - [Home (English)](https://axentro.site/en/)
 - [About (English)](https://axentro.site/en/about.html)
 - [Services & FAQ (English)](https://axentro.site/en/services.html)
+- [الخدمات (Arabic services hub)](https://axentro.site/services/)
+- [من نحن (About, Arabic)](https://axentro.site/about.html)
 - [Contact (English)](https://axentro.site/en/links.html)
 - [Contact (Arabic)](https://axentro.site/links.html)
 
