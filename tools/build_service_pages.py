@@ -42,8 +42,16 @@ def url(lang, slug=None):
     return SITE + ("/" if lang == "ar" else "/en/") + "services/" + slug + "/"
 
 
-def img_url(s):
-    return IMG_DIR + s["img"] + ".webp"
+def img_url(s, w=800):
+    return IMG_DIR + s["img"] + f"-{w}.webp"
+
+
+def srcset(s):
+    return ", ".join(f"{img_url(s, w)} {w}w" for w in (480, 800, 1200))
+
+
+def og_url(s):
+    return "/assets/images/og/" + s["img"] + ".jpg"
 
 
 def wa_attr(origin, msg):
@@ -97,7 +105,8 @@ def footer(lang):
   <a class="floating-wa ripple-btn" href="#" aria-label="WhatsApp"{wa_attr("floating", msg)}><i class="fab fa-whatsapp" aria-hidden="true"></i></a>'''
 
 
-def head(lang, title, desc, canonical, alt_ar, alt_en, og_img, og_alt, jsonld):
+def head(lang, title, desc, canonical, alt_ar, alt_en, svc, og_alt, jsonld, hero_sizes):
+    og_img = og_url(svc)
     locale, alt_locale = ("ar_EG", "en_US") if lang == "ar" else ("en_US", "ar_EG")
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}" data-theme="light">
@@ -125,6 +134,9 @@ def head(lang, title, desc, canonical, alt_ar, alt_en, og_img, og_alt, jsonld):
   <meta property="og:title" content="{E(title)}">
   <meta property="og:description" content="{E(desc)}">
   <meta property="og:image" content="{SITE}{og_img}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{E(og_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{E(title)}">
@@ -133,7 +145,7 @@ def head(lang, title, desc, canonical, alt_ar, alt_en, og_img, og_alt, jsonld):
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="preload" as="image" href="{og_img}" fetchpriority="high">
+  <link rel="preload" as="image" href="{img_url(svc)}" imagesrcset="{srcset(svc)}" imagesizes="{hero_sizes}" fetchpriority="high">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/service.css">
   <script src="/assets/js/head.js"></script>
@@ -199,7 +211,7 @@ def service_page(s, lang):
         f'<details class="faq-item"><summary>{E(q)} <i class="fas fa-chevron-down chev" aria-hidden="true"></i></summary><div class="ans">{E(a)}</div></details>'
         for q, a in c["faqs"])
     rel = "\n".join(
-        f'<a class="tile rel-card" href="{url(lang, r)[len(SITE):]}"><img src="{img_url(BY_SLUG[r])}" alt="{E(BY_SLUG[r][lang]["name"])}" width="800" height="400" loading="lazy" decoding="async">'
+        f'<a class="tile rel-card" href="{url(lang, r)[len(SITE):]}"><img src="{img_url(BY_SLUG[r])}" srcset="{srcset(BY_SLUG[r])}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(BY_SLUG[r][lang]["name"])}" width="800" height="450" loading="lazy" decoding="async">'
         f'<h3>{E(BY_SLUG[r][lang]["name"])}</h3><span class="more">{E(u["more"])} <i class="fas {arrow}" aria-hidden="true"></i></span></a>'
         for r in RELATED[s["slug"]])
 
@@ -222,7 +234,7 @@ def service_page(s, lang):
           </div>
           <p class="region">{E(u["region"])}</p>
         </div>
-        <img src="{img_url(s)}" alt="{E(c["name"])} — Axentro" width="800" height="400" fetchpriority="high" decoding="async">
+        <img src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 860px) 92vw, 45vw" alt="{E(c["name"])} — Axentro" width="800" height="450" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -280,7 +292,7 @@ def service_page(s, lang):
 </html>
 '''
     return head(lang, c["title"], c["desc"], canonical, url("ar", s["slug"]), url("en", s["slug"]),
-                img_url(s), c["name"], jsonld) + body
+                s, c["name"], jsonld, "(max-width: 860px) 92vw, 45vw") + body
 
 
 def ar_hub():
@@ -297,7 +309,7 @@ def ar_hub():
             for i, s in enumerate(SERVICES)]},
     ]}
     cards = "\n".join(
-        f'''<a class="tile rel-card" href="/services/{s["slug"]}/"><img src="{img_url(s)}" alt="{E(s["ar"]["name"])}" width="800" height="400" loading="{"eager" if i < 3 else "lazy"}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
+        f'''<a class="tile rel-card" href="/services/{s["slug"]}/"><img src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(s["ar"]["name"])}" width="800" height="450" loading="{"eager" if i == 0 else "lazy"}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
 <h3>{E(s["ar"]["name"])}</h3><p>{E(s["ar"]["desc"])}</p><span class="more">{E(u["more"])} <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>'''
         for i, s in enumerate(SERVICES))
     body = f'''
@@ -339,7 +351,7 @@ def ar_hub():
 </html>
 '''
     return head(lang, u["hub_title"], u["hub_desc"], canonical, url("ar"), url("en"),
-                img_url(SERVICES[0]), u["hub_h1"], jsonld) + body
+                SERVICES[0], u["hub_h1"], jsonld, "(max-width: 700px) 92vw, 380px") + body
 
 
 def sitemap():

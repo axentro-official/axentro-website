@@ -6,7 +6,7 @@
 .svc-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.2;margin:14px 0 18px;color:var(--text)}
 .svc-hero .lead{color:var(--muted);font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.9;margin:0 0 24px}
 .svc-hero .region{font-size:.92rem;color:var(--muted);opacity:.9;margin-top:18px;line-height:1.7}
-.svc-hero img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:22px;border:1px solid var(--glass-border);box-shadow:0 25px 60px rgba(0,0,0,.18)}
+.svc-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid var(--glass-border);box-shadow:0 25px 60px rgba(0,0,0,.18)}
 .tagline{font-family:'Outfit',sans-serif;letter-spacing:.15em;font-size:.8rem;color:var(--svc-accent);text-transform:uppercase;display:inline-block;padding:7px 20px;border:1px solid var(--accent);border-radius:50px;background:rgba(159,255,0,.08)}
 .crumbs{font-size:.85rem;color:var(--muted);margin-bottom:14px}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
@@ -39,7 +39,7 @@
 .faq-item[open] summary .chev{transform:rotate(180deg)}
 .faq-item .ans{padding:0 20px 20px;color:var(--muted);line-height:1.85}
 .rel-card{display:block;text-decoration:none;color:inherit}
-.rel-card img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.rel-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:10px}
 .rel-card .more{color:var(--svc-accent);font-weight:700;font-size:.9rem}
 .final-cta{background:var(--card-bg);border:1px solid var(--accent);border-radius:26px;max-width:900px;margin:0 auto;padding:clamp(28px,5vw,50px)}
 .final-cta p{color:var(--muted);margin:0 0 22px}
