@@ -25,7 +25,7 @@ E = lambda t: html.escape(t, quote=True)
 CSP = ("default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google.com https://*.google.com.eg "
        "https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; font-src 'self'; "
-       "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.google.com "
+       "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com "
        "https://www.googletagmanager.com https://cloudflareinsights.com https://stats.g.doubleclick.net; "
        "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 
