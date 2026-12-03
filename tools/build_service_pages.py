@@ -297,7 +297,7 @@ def ar_hub():
             for i, s in enumerate(SERVICES)]},
     ]}
     cards = "\n".join(
-        f'''<a class="tile rel-card" href="/services/{s["slug"]}/"><img src="{img_url(s)}" alt="{E(s["ar"]["name"])}" width="800" height="400" loading="{"eager" if i < 3 else "lazy"}" decoding="async">
+        f'''<a class="tile rel-card" href="/services/{s["slug"]}/"><img src="{img_url(s)}" alt="{E(s["ar"]["name"])}" width="800" height="400" loading="{"eager" if i < 3 else "lazy"}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
 <h3>{E(s["ar"]["name"])}</h3><p>{E(s["ar"]["desc"])}</p><span class="more">{E(u["more"])} <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>'''
         for i, s in enumerate(SERVICES))
     body = f'''
