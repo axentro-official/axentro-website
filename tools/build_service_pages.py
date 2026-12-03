@@ -91,7 +91,7 @@ def nav(lang, active):
 def footer(lang):
     msg = UI[lang]["wa_msg"].format(name="Axentro")
     return f'''<footer>
-    <div class="main" dir="ltr">© 2024–{datetime.date.today().year} Axentro – All Rights Reserved</div>
+    <div class="main" dir="ltr">© 2024 Axentro – All Rights Reserved</div>
     <div class="by">By Axentro Team</div>
     <div class="footer-icons">
       <a href="#" class="ripple-btn" aria-label="WhatsApp"{wa_attr("footer", msg)}><i class="fab fa-whatsapp" aria-hidden="true"></i></a>

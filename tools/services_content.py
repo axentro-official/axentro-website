@@ -621,7 +621,7 @@ UI = {
   "ar": {
     "home": "الرئيسية", "services": "الخدمات", "about": "من نحن", "contact": "اتصل بنا",
     "home_url": "/", "services_url": "/services/", "about_url": "/about.html", "contact_url": "/#contact",
-    "lang_btn": "EN", "tagline": "خدمات اكسنترو", "region": "نخدم العملاء في مصر والسعودية والإمارات والكويت وقطر وعُمان والبحرين والأردن والعالم كله — عن بُعد وبالعربي والإنجليزي.",
+    "lang_btn": "EN", "tagline": "خدمات اكسنترو", "region": "نقدّم خدماتنا لعملائنا في مصر والسعودية والإمارات والكويت وقطر وعُمان والبحرين والأردن وحول العالم، بتنفيذ كامل عن بُعد ودعم باللغتين العربية والإنجليزية.",
     "cta_wa": "اطلب عرض سعر على واتساب", "cta_all": "كل الخدمات",
     "features_t": "ماذا تشمل الخدمة؟", "audience_t": "لمن تناسب هذه الخدمة؟",
     "process_t": "كيف نعمل معك؟", "why_t": "لماذا اكسنترو؟", "faq_t": "أسئلة شائعة", "related_t": "خدمات ذات صلة",
@@ -638,7 +638,7 @@ UI = {
   "en": {
     "home": "Home", "services": "Services", "about": "About", "contact": "Contact",
     "home_url": "/en/", "services_url": "/en/services.html", "about_url": "/en/about.html", "contact_url": "/en/#contact",
-    "lang_btn": "AR", "tagline": "Axentro Services", "region": "We serve clients in the USA, UK, Canada, Europe, Australia, Saudi Arabia, the UAE, Qatar, Kuwait, Egypt and worldwide — remotely, in English and Arabic.",
+    "lang_btn": "AR", "tagline": "Axentro Services", "region": "Serving clients across the USA, the UK, Canada, Europe, Australia, Saudi Arabia, the UAE, Qatar, Kuwait, Egypt and beyond, with fully remote delivery and support in English and Arabic.",
     "cta_wa": "Get a quote on WhatsApp", "cta_all": "All services",
     "features_t": "What's included", "audience_t": "Who it's for",
     "process_t": "How we work", "why_t": "Why Axentro", "faq_t": "Frequently asked questions", "related_t": "Related services",
