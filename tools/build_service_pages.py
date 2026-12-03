@@ -104,6 +104,8 @@ def head(lang, title, desc, canonical, alt_ar, alt_en, og_img, og_alt, jsonld):
 <head>
   <meta charset="UTF-8">
   <title>{E(title)}</title>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-700-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-500-latin.woff2" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="{E(desc)}">
   <meta http-equiv="Content-Security-Policy" content="{CSP}">
@@ -314,6 +316,7 @@ def ar_hub():
       </div>
     </div></section>
     <section class="svc-section"><div class="container">
+      <h2>خدماتنا</h2>
       <div class="grid-3">
 {cards}
       </div>
