@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v20-footer-links-seo';
+const CACHE_VERSION = 'axentro-v21-ai-photo';
 const PRECACHE_URLS = [
   '/',
   '/en/',
