@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v21-ai-photo';
+const CACHE_VERSION = 'axentro-v22-contact-form';
 const PRECACHE_URLS = [
   '/',
   '/en/',
@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   '/assets/js/particles.js',
   '/assets/js/ga.js',
   '/assets/js/ai-assistant.js',
+  '/assets/js/contact-form.js',
   '/assets/fontawesome/webfonts/fa-solid-900-v2.woff2',
   '/assets/fontawesome/webfonts/fa-brands-400-v2.woff2',
   '/assets/images/axentro-ai-robot.webp',
