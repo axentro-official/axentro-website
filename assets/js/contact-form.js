@@ -32,6 +32,9 @@
       errEmail: "البريد الإلكتروني مش صحيح.",
       errRate: "طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.",
       errNetwork: "حصلت مشكلة في الإرسال. جرّب تاني أو كلّمنا على واتساب.",
+      notePre: "بإرسال النموذج، أنت توافق على ",
+      noteLink: "سياسة الخصوصية",
+      noteHref: "/privacy.html",
       services: [
         "تصميم وبرمجة المواقع",
         "مواقع البورتفوليو والمواقع الشخصية",
@@ -76,6 +79,9 @@
       errEmail: "Please enter a valid email address.",
       errRate: "Too many requests. Please wait a minute and try again.",
       errNetwork: "Something went wrong. Please try again or message us on WhatsApp.",
+      notePre: "By sending this form, you agree to our ",
+      noteLink: "Privacy Policy",
+      noteHref: "/en/privacy.html",
       services: [
         "Web design & development",
         "Portfolio & personal websites",
@@ -126,6 +132,7 @@
     ".ax-cf-again:hover{border-color:var(--accent)}" +
     ".ax-cf-or{margin:34px auto 0;color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:14px;max-width:520px}" +
     ".ax-cf-or::before,.ax-cf-or::after{content:'';flex:1;height:1px;background:var(--glass-border)}" +
+    ".ax-cf-note{font-size:.8rem;color:var(--muted);text-align:center;margin:0}.ax-cf-note a{color:var(--accent-text);font-weight:600}" +
     ".ax-cf-busy{animation:ax-cf-pulse 1s ease-in-out infinite}@keyframes ax-cf-pulse{50%{opacity:.25;transform:translateX(-4px)}}" +
     "@media (max-width:640px){.ax-cf-grid{grid-template-columns:1fr}}";
 
@@ -195,6 +202,11 @@
     var status = el("div", { class: "ax-cf-status", role: "status", "aria-live": "polite" });
     actions.appendChild(submit);
     actions.appendChild(status);
+    var note = el("p", { class: "ax-cf-note" }, t.notePre);
+    var noteA = el("a", { href: t.noteHref }, t.noteLink);
+    note.appendChild(noteA);
+    note.appendChild(document.createTextNode("."));
+    actions.appendChild(note);
     form.appendChild(actions);
 
     function setErr(input, msg) {
