@@ -126,6 +126,7 @@
     ".ax-cf-again:hover{border-color:var(--accent)}" +
     ".ax-cf-or{margin:34px auto 0;color:var(--muted);font-size:.95rem;display:flex;align-items:center;gap:14px;max-width:520px}" +
     ".ax-cf-or::before,.ax-cf-or::after{content:'';flex:1;height:1px;background:var(--glass-border)}" +
+    ".ax-cf-busy{animation:ax-cf-pulse 1s ease-in-out infinite}@keyframes ax-cf-pulse{50%{opacity:.25;transform:translateX(-4px)}}" +
     "@media (max-width:640px){.ax-cf-grid{grid-template-columns:1fr}}";
 
   function lang() {
@@ -231,7 +232,7 @@
       if (!validate()) return;
       submit.disabled = true;
       label.textContent = t.sending;
-      icon.className = "fas fa-spinner fa-spin";
+      icon.className = "fas fa-paper-plane ax-cf-busy";
       var payload = {
         service: service.value,
         details: details.value.trim(),
@@ -279,7 +280,7 @@
     root.replaceChildren();
     var box = el("div", { class: "ax-cf-success", role: "status", tabindex: "-1" });
     var ic = el("div", { class: "icon", "aria-hidden": "true" });
-    ic.appendChild(el("i", { class: "fas fa-check" }));
+    ic.appendChild(el("i", { class: "fas fa-check-circle" }));
     box.appendChild(ic);
     box.appendChild(el("h3", null, t.successTitle));
     box.appendChild(el("p", null, t.successText.replace("{name}", personName.split(/\s+/)[0] || personName)));
