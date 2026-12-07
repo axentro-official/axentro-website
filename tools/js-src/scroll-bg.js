@@ -1,0 +1,149 @@
+/* Axentro scroll-scrubbed cinematic background.
+   A fixed canvas behind the page draws one frame of the film per scroll position:
+   scrolling down plays it forward, scrolling up plays it back. */
+(function () {
+  "use strict";
+  if (window.__axScrollBg) return;
+  window.__axScrollBg = true;
+
+  var BASE = "/assets/video/scroll/";
+  var SETS = { d: { dir: "d/", count: 239 }, m: { dir: "m/", count: 120 } };
+
+  var conn = navigator.connection || {};
+  var small = window.matchMedia("(max-width: 767px)").matches;
+  var set = (small || conn.saveData) ? SETS.m : SETS.d;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var css =
+    "#ax-sbg,#ax-sbg-veil{position:fixed;inset:0;pointer-events:none}" +
+    "#ax-sbg{z-index:-3;opacity:0;transition:opacity 1s ease}" +
+    "#ax-sbg.ready{opacity:1}" +
+    "#ax-sbg canvas{width:100%;height:100%;display:block}" +
+    /* veil: light enough to see the robot, dark enough for text */
+    "#ax-sbg-veil{z-index:-2;transition:background .4s ease;" +
+    "background:radial-gradient(ellipse at center,rgba(8,8,10,.38) 0%,rgba(8,8,10,.62) 70%,rgba(8,8,10,.8) 100%)}" +
+    "[data-theme=\"light\"] #ax-sbg-veil{background:radial-gradient(ellipse at center,rgba(237,238,245,.62) 0%,rgba(237,238,245,.78) 70%,rgba(237,238,245,.88) 100%)}" +
+    "body.ax-sbg-on{background-color:transparent}" +
+    "html.ax-sbg-html{background-color:var(--bg-base)}" +
+    /* stronger, crisper text over the film */
+    "body.ax-sbg-on main h1,body.ax-sbg-on main h2,body.ax-sbg-on main h3{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}" +
+    "body.ax-sbg-on main p,body.ax-sbg-on main li,body.ax-sbg-on main summary,body.ax-sbg-on .hero-services{color:#f1f1f3;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}" +
+    "body.ax-sbg-on main p{font-weight:500}" +
+    "[data-theme=\"light\"] body.ax-sbg-on main h1,[data-theme=\"light\"] body.ax-sbg-on main h2,[data-theme=\"light\"] body.ax-sbg-on main h3{color:#050507;text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}" +
+    "[data-theme=\"light\"] body.ax-sbg-on main p,[data-theme=\"light\"] body.ax-sbg-on main li,[data-theme=\"light\"] body.ax-sbg-on main summary,[data-theme=\"light\"] body.ax-sbg-on .hero-services{color:#15151a;text-shadow:0 1px 10px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}" +
+    /* glass cards: see-through but solid enough to read */
+    "body.ax-sbg-on .card{background:rgba(14,14,18,.5);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-color:rgba(255,255,255,.14)}" +
+    "[data-theme=\"light\"] body.ax-sbg-on .card{background:rgba(255,255,255,.62);border-color:rgba(0,0,0,.08)}" +
+    "body.ax-sbg-on .card p,body.ax-sbg-on .card li{text-shadow:none}" +
+    "body.ax-sbg-on .hero-title .muted{color:#fff}" +
+    "[data-theme=\"light\"] body.ax-sbg-on .hero-title{color:#050507}" +
+    "[data-theme=\"light\"] body.ax-sbg-on .hero-title .muted{color:#15151a}" +
+    "body.ax-sbg-on footer{background:rgba(10,10,12,.55)}" +
+    "[data-theme=\"light\"] body.ax-sbg-on footer{background:rgba(255,255,255,.6)}" +
+    "body.ax-sbg-on #particles-canvas{opacity:.5}";
+
+  var style = document.createElement("style");
+  style.id = "ax-sbg-style";
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  var wrap = document.createElement("div");
+  wrap.id = "ax-sbg";
+  wrap.setAttribute("aria-hidden", "true");
+  var cv = document.createElement("canvas");
+  wrap.appendChild(cv);
+  var veil = document.createElement("div");
+  veil.id = "ax-sbg-veil";
+  veil.setAttribute("aria-hidden", "true");
+
+  function mount() {
+    document.body.insertBefore(veil, document.body.firstChild);
+    document.body.insertBefore(wrap, document.body.firstChild);
+    document.documentElement.classList.add("ax-sbg-html");
+    document.body.classList.add("ax-sbg-on");
+    start();
+  }
+
+  var ctx = cv.getContext("2d");
+  var COUNT = set.count;
+  var imgs = new Array(COUNT), ok = new Array(COUNT);
+  var target = 0, current = 0, drawn = -1, running = false;
+
+  function src(i) { return BASE + set.dir + "f" + ("00" + (i + 1)).slice(-3) + ".webp"; }
+
+  // Coarse-to-fine load order so the whole film is scrubbable quickly, then sharpens.
+  var order = [], seen = {};
+  [16, 8, 4, 2, 1].forEach(function (step) {
+    for (var i = 0; i < COUNT; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
+  });
+  var next = 0, inflight = 0, MAXP = 4;
+
+  function pump() {
+    while (inflight < MAXP && next < order.length) load(order[next++]);
+  }
+  function load(i) {
+    inflight++;
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function () {
+      imgs[i] = im; ok[i] = true; inflight--; drawn = -1;
+      if (i === 0 || !wrap.classList.contains("ready")) wrap.classList.add("ready");
+      kick(); pump();
+    };
+    im.onerror = function () { inflight--; pump(); };
+    im.src = src(i);
+  }
+
+  function nearest(i) {
+    if (ok[i]) return i;
+    for (var d = 1; d < COUNT; d++) {
+      if (i - d >= 0 && ok[i - d]) return i - d;
+      if (i + d < COUNT && ok[i + d]) return i + d;
+    }
+    return -1;
+  }
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width = Math.round(innerWidth * dpr);
+    cv.height = Math.round(innerHeight * dpr);
+    drawn = -1; kick();
+  }
+  function draw(i) {
+    var k = nearest(i);
+    if (k < 0 || k === drawn) return;
+    drawn = k;
+    var im = imgs[k], cw = cv.width, ch = cv.height;
+    var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+    var w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+  function measure() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || pageYOffset) / max)) : 0;
+    target = p * (COUNT - 1);
+  }
+  function tick() {
+    if (reduce) current = target;
+    else current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.02) current = target;
+    draw(Math.round(current));
+    if (current !== target) requestAnimationFrame(tick);
+    else running = false;
+  }
+  function kick() {
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function onScroll() { measure(); kick(); }
+
+  function start() {
+    resize(); measure();
+    addEventListener("resize", function () { resize(); measure(); }, { passive: true });
+    addEventListener("scroll", onScroll, { passive: true });
+    // Page height can change after images/fonts load.
+    addEventListener("load", onScroll);
+    pump();
+  }
+
+  if (document.body) mount();
+  else document.addEventListener("DOMContentLoaded", mount);
+})();

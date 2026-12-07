@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v28-mascot';
+const CACHE_VERSION = 'axentro-v29-responsive';
 const PRECACHE_URLS = [
   '/',
   '/en/',
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   '/assets/js/particles.js',
   '/assets/js/scroll-bg.js',
   '/assets/js/ax-mascot.js',
+  '/assets/js/protect.js',
   '/assets/js/ga.js',
   '/assets/js/ai-assistant.js',
   '/assets/js/contact-form.js',

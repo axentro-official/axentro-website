@@ -50,7 +50,28 @@
 .fa-address-card:before{content:"\f2bb"}.fa-bolt:before{content:"\f0e7"}.fa-boxes-stacked:before{content:"\f468"}.fa-chart-line:before{content:"\f201"}.fa-check-circle:before{content:"\f058"}.fa-circle-info:before{content:"\f05a"}.fa-cogs:before{content:"\f085"}.fa-diagram-project:before{content:"\f542"}.fa-home:before{content:"\f015"}.fa-pen-ruler:before{content:"\f5ae"}.fa-phone-alt:before{content:"\f879"}.fa-times:before{content:"\f00d"}
 /* render below-the-fold sections lazily: less layout/paint work on load */
 main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.ax-hash main>section,.ax-hash footer{content-visibility:visible}</style>
+.ax-hash main>section,.ax-hash footer{content-visibility:visible}
+/* ===== Responsive polish: no sideways scroll, clear nav on every screen ===== */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,video,canvas,iframe{max-width:100%}
+@media (min-width:768px) and (max-width:1100px){nav.navbar{padding:1rem 1rem;gap:.5rem}.nav-links{gap:2px;padding:6px}.nav-link{padding:9px 12px;gap:6px}.nav-controls{gap:6px}.nav-controls .nav-btn{padding:9px 11px}.nav-controls .nav-btn span.text-btn{display:none}}
+@media (min-width:768px) and (max-width:860px){.nav-brand{font-size:1.1rem}.nav-link{padding:8px 9px;font-size:.78rem}}
+@media (max-width:767px){
+nav.navbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(to bottom,var(--nav-bg) 60%,transparent);padding:.7rem max(.9rem,env(safe-area-inset-right)) .7rem max(.9rem,env(safe-area-inset-left));flex-wrap:nowrap}
+.nav-brand{font-size:1.15rem}
+.nav-links{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:none;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--nav-bg);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:0;border-top:1px solid var(--glass-border);box-shadow:0 -8px 28px rgba(0,0,0,.28)}
+[data-theme="dark"] .nav-links{background:rgba(10,10,12,.86)}
+[data-theme="light"] .nav-links{background:rgba(245,245,248,.92)}
+.nav-link{flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:7px 2px;min-height:52px;border-radius:12px;font-size:11px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.nav-link span{display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nav-link i{font-size:1.15rem}
+.nav-link.active{background:var(--accent);color:var(--btn-text)}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.floating-wa{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+.ax-ai-fab{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:340px){.nav-link{font-size:10px}.nav-link i{font-size:1rem}}</style>
   <style id="service-css">/* Service landing pages (/services/*, /en/services/*) — loaded after site.css */
 :root{--svc-accent:#3f6b00}
 [data-theme="dark"]{--svc-accent:#9fff00}
@@ -251,5 +272,6 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
   <script type="application/json" id="ax-analytics">{"page": "svc-dashboards-reports", "utm_campaign_default": "axentro", "enable_qr_scan": true, "enable_internal_utm_links": true}</script>
   <script src="/assets/js/page.js" defer></script>
   <script src="/assets/js/scroll-bg.js" defer></script>
+  <script src="/assets/js/protect.js" defer></script>
 </body>
 </html>

@@ -164,7 +164,8 @@ def scripts(page):
   <script src="/assets/js/ax-mascot.js" defer></script>
   <script type="application/json" id="ax-analytics">{json.dumps(cfg, ensure_ascii=False)}</script>
   <script src="/assets/js/page.js" defer></script>
-  <script src="/assets/js/scroll-bg.js" defer></script>'''
+  <script src="/assets/js/scroll-bg.js" defer></script>
+  <script src="/assets/js/protect.js" defer></script>'''
 
 
 def breadcrumb_html(lang, items):
