@@ -6,7 +6,7 @@ import build_service_pages as b
 from work_content import PROJECTS
 
 E = b.E
-PORTFOLIO = "https://ahmed-hamouda-portfolio.pages.dev/"
+PORTFOLIO = "https://ahmed.axentro.site/"
 T = {
     "ar": {
         "title": "أعمالنا — مشاريع ومواقع وأنظمة نفذتها اكسنترو | Axentro",
