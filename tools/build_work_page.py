@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Builds /work/ (Arabic) and /en/work/ (English): the Axentro portfolio of delivered projects.
-Called from build_service_pages.py — edit the projects in work_content.py."""
+Called from build_service_pages.py, edit the projects in work_content.py."""
 import json
 import build_service_pages as b
 from work_content import PROJECTS
@@ -9,7 +9,7 @@ E = b.E
 PORTFOLIO = "https://ahmed.axentro.site/"
 T = {
     "ar": {
-        "title": "أعمالنا — مشاريع ومواقع وأنظمة نفذتها اكسنترو | Axentro",
+        "title": "أعمالنا | مواقع وأنظمة نفذتها اكسنترو Axentro",
         "desc": "أعمال نفذتها اكسنترو: أنظمة مبيعات ومخازن، منصة تراخيص برامج، متجر ملابس إلكتروني، طلبات بالـ QR للمطاعم، منصات حجز، حضور وانصراف ببصمة الوجه، وتحليل بالذكاء الاصطناعي.",
         "tagline": "أعمال اكسنترو", "h1": "أعمالنا",
         "lead": "نماذج مختارة من المواقع والأنظمة التي صممتها وطورتها Axentro لعملائها في قطاعات التجزئة والمطاعم والخدمات والتقنية، من الفكرة حتى الإطلاق.",
@@ -19,7 +19,7 @@ T = {
         "msg": "مرحبًا فريق Axentro،\nشفت صفحة أعمالكم وعايز أعمل مشروع مشابه.\nبانتظار تواصلكم، شكرًا.",
     },
     "en": {
-        "title": "Our Work — Websites & Business Systems Built by Axentro",
+        "title": "Our Work | Websites & Business Systems by Axentro",
         "desc": "Real projects delivered by Axentro: sales and inventory systems, a licensing platform, an e-commerce store, QR restaurant ordering, booking platforms, face-recognition attendance and AI analytics.",
         "tagline": "Axentro Work", "h1": "Our Work",
         "lead": "A selection of websites and business systems designed and built by Axentro for clients in retail, hospitality, services and technology, from idea to launch.",
