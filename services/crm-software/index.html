@@ -97,7 +97,17 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 .final-cta{background:var(--card-bg);border:1px solid var(--accent);border-radius:26px;max-width:900px;margin:0 auto;padding:clamp(28px,5vw,50px)}
 .final-cta p{color:var(--muted);margin:0 0 22px}
 @media (max-width:860px){.svc-hero .container{grid-template-columns:1fr}.svc-hero img{order:-1}}
-.svc-section:nth-of-type(2){content-visibility:visible}</style>
+.svc-section:nth-of-type(2){content-visibility:visible}
+/* homepage-style cards on service pages */
+.svc-section .cards{margin-top:0}
+.svc-cards .card .ico{width:52px;height:52px;border-radius:14px;background:rgba(159,255,0,.12);border:1px solid rgba(159,255,0,.3);display:flex;align-items:center;justify-content:center;color:var(--svc-accent);margin-bottom:16px;font-size:1.2rem}
+[data-theme="dark"] .svc-cards .card .ico{color:#9fff00}
+.svc-cards .card h3,.svc-steps .card h3{font-size:1.1rem;margin:0 0 8px}
+.svc-cards .card p,.svc-steps .card p{margin:0;font-size:.95rem}
+.svc-steps{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.svc-steps .num{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0a0a0c;font-family:'Outfit',sans-serif;font-weight:800;margin-bottom:16px}
+.svc-related h3{font-size:1.1rem;margin:0 0 8px}
+.svc-related p{margin:0;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
   <script id="head-js">/* Runs in <head> before first paint: applies saved theme (and language on dynamic-language pages) to avoid a flash. */
 (function () {
   var d = document.documentElement, ls = null;
@@ -160,13 +170,13 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>ماذا تشمل الخدمة؟</h2>
-      <div class="grid-3">
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>إدارة العملاء المحتملين</h3><p>تجميع العملاء من الموقع والإعلانات وواتساب في قائمة واحدة.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>مسار المبيعات Pipeline</h3><p>متابعة كل صفقة بمراحل واضحة من أول تواصل حتى التعاقد.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>مهام وتذكيرات</h3><p>توزيع العملاء على الفريق وتذكير تلقائي بالمتابعات.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>سجل التواصل</h3><p>تاريخ المكالمات والرسائل والملاحظات لكل عميل.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>ربط واتساب والإيميل</h3><p>إرسال رسائل ومتابعة المحادثات من داخل النظام.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>تقارير الأداء</h3><p>معدلات التحويل ومصادر العملاء وأداء كل موظف مبيعات.</p></div>
+      <div class="cards svc-cards">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>إدارة العملاء المحتملين</h3><p>تجميع العملاء من الموقع والإعلانات وواتساب في قائمة واحدة.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>مسار المبيعات Pipeline</h3><p>متابعة كل صفقة بمراحل واضحة من أول تواصل حتى التعاقد.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>مهام وتذكيرات</h3><p>توزيع العملاء على الفريق وتذكير تلقائي بالمتابعات.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>سجل التواصل</h3><p>تاريخ المكالمات والرسائل والملاحظات لكل عميل.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>ربط واتساب والإيميل</h3><p>إرسال رسائل ومتابعة المحادثات من داخل النظام.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-users-gear" aria-hidden="true"></i></div><h3>تقارير الأداء</h3><p>معدلات التحويل ومصادر العملاء وأداء كل موظف مبيعات.</p></div></div></div>
       </div>
     </div></section>
 
@@ -177,16 +187,16 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>كيف نعمل معك؟</h2>
-      <ol class="steps"><li><strong>جلسة تعارف مجانية</strong><span>نفهم نشاطك وأهدافك واحتياجك بالتفصيل.</span></li><li><strong>عرض سعر واضح</strong><span>نطاق العمل والمزايا والمدة والتكلفة مكتوبة بوضوح.</span></li><li><strong>التصميم والتطوير</strong><span>تنفيذ على مراحل مع نسخ تجريبية تتابعها بنفسك.</span></li><li><strong>الاختبار والإطلاق</strong><span>اختبار شامل للسرعة والأمان والتوافق ثم الإطلاق.</span></li><li><strong>التدريب والدعم</strong><span>تدريب فريقك ودعم فني مستمر بعد التسليم.</span></li></ol>
+      <div class="cards svc-steps"><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">01</span><h3>جلسة تعارف مجانية</h3><p>نتعرف على نشاطك وأهدافك ونحدد احتياجاتك بدقة.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">02</span><h3>عرض واضح ومكتوب</h3><p>نطاق العمل والمميزات والمدة والتكلفة موثقة قبل البدء.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">03</span><h3>التصميم والتطوير</h3><p>ننفذ على مراحل مع نسخ تجريبية تتابعها بنفسك.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">04</span><h3>الاختبار والإطلاق</h3><p>اختبار شامل للأداء والأمان والتوافق، ثم إطلاق منظم.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">05</span><h3>التدريب والدعم</h3><p>ندرب فريقك ونواصل الدعم الفني بعد التسليم.</p></div></div></div></div>
     </div></section>
 
     <section class="svc-section"><div class="container">
       <h2>لماذا اكسنترو؟</h2>
-      <div class="grid-3">
-<div class="tile"><div class="ico"><i class="fas fa-gears" aria-hidden="true"></i></div><h3>حلول مبنية على طريقة عملك</h3><p>لا قوالب جاهزة؛ كل نظام مصمم حول احتياجك الفعلي.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>سرعة وأمان</h3><p>أداء عالٍ وحماية قوية وأفضل ممارسات الأمان.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-comments" aria-hidden="true"></i></div><h3>تواصل سريع</h3><p>واتساب وإيميل ومتابعة مستمرة طوال المشروع.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-headset" aria-hidden="true"></i></div><h3>دعم بعد الإطلاق</h3><p>نبقى معك للتطوير والتحسين مع نمو عملك.</p></div>
+      <div class="cards svc-cards">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-gears" aria-hidden="true"></i></div><h3>حلول مصممة لعملك</h3><p>لا قوالب جاهزة؛ كل نظام نبنيه حول طريقة عملك الفعلية.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>أداء وأمان</h3><p>سرعة عالية وحماية قوية وفق أفضل الممارسات.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-comments" aria-hidden="true"></i></div><h3>تواصل مستمر</h3><p>متابعة منتظمة عبر واتساب والبريد طوال المشروع.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-headset" aria-hidden="true"></i></div><h3>شراكة بعد الإطلاق</h3><p>نواصل التطوير والتحسين مع نمو أعمالك.</p></div></div></div>
       </div>
     </div></section>
 
@@ -202,10 +212,10 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>خدمات ذات صلة</h2>
-      <div class="grid-3">
-<a class="tile rel-card" href="/services/ai-automation/"><img src="/assets/images/services/ai-automation-800.webp" srcset="/assets/images/services/ai-automation-480.webp 480w, /assets/images/services/ai-automation-800.webp 800w, /assets/images/services/ai-automation-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="أتمتة الأعمال بالذكاء الاصطناعي" width="800" height="450" loading="lazy" decoding="async"><h3>أتمتة الأعمال بالذكاء الاصطناعي</h3><span class="more">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
-<a class="tile rel-card" href="/services/dashboards-reports/"><img src="/assets/images/services/dashboards-reports-800.webp" srcset="/assets/images/services/dashboards-reports-480.webp 480w, /assets/images/services/dashboards-reports-800.webp 800w, /assets/images/services/dashboards-reports-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="لوحات البيانات والتقارير الذكية" width="800" height="450" loading="lazy" decoding="async"><h3>لوحات البيانات والتقارير الذكية</h3><span class="more">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
-<a class="tile rel-card" href="/services/systems-integration/"><img src="/assets/images/services/systems-integration-800.webp" srcset="/assets/images/services/systems-integration-480.webp 480w, /assets/images/services/systems-integration-800.webp 800w, /assets/images/services/systems-integration-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="ربط ودمج الأنظمة والـ API" width="800" height="450" loading="lazy" decoding="async"><h3>ربط ودمج الأنظمة والـ API</h3><span class="more">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
+      <div class="cards svc-related">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/services/ai-automation/"><img class="service-img" src="/assets/images/services/ai-automation-800.webp" srcset="/assets/images/services/ai-automation-480.webp 480w, /assets/images/services/ai-automation-800.webp 800w, /assets/images/services/ai-automation-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="أتمتة الأعمال بالذكاء الاصطناعي" width="800" height="450" loading="lazy" decoding="async"><h3>أتمتة الأعمال بالذكاء الاصطناعي</h3><p>حلول أتمتة الأعمال بالذكاء الاصطناعي: شات بوت ذكي لواتساب والموقع، أتمتة خدمة العملاء والمبيعات، معالجة المستندات، وربط سير العمل بين أنظمتك لتوفير الوقت والتكلفة.</p><span class="more-link">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/services/dashboards-reports/"><img class="service-img" src="/assets/images/services/dashboards-reports-800.webp" srcset="/assets/images/services/dashboards-reports-480.webp 480w, /assets/images/services/dashboards-reports-800.webp 800w, /assets/images/services/dashboards-reports-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="لوحات البيانات والتقارير الذكية" width="800" height="450" loading="lazy" decoding="async"><h3>لوحات البيانات والتقارير الذكية</h3><p>تصميم لوحات بيانات وتقارير تفاعلية (Dashboards) تجمع أرقام المبيعات والمخزون والتسويق في شاشة واحدة لحظيًا، لاتخاذ قرارات أسرع وأدق. من Excel إلى تقارير احترافية.</p><span class="more-link">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/services/systems-integration/"><img class="service-img" src="/assets/images/services/systems-integration-800.webp" srcset="/assets/images/services/systems-integration-480.webp 480w, /assets/images/services/systems-integration-800.webp 800w, /assets/images/services/systems-integration-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="ربط ودمج الأنظمة والـ API" width="800" height="450" loading="lazy" decoding="async"><h3>ربط ودمج الأنظمة والـ API</h3><p>خدمات ربط ودمج الأنظمة: تكامل API بين الموقع والمتجر والمخازن والمحاسبة وCRM وبوابات الدفع والشحن وواتساب، لتوحيد البيانات وإلغاء الإدخال اليدوي المتكرر.</p><span class="more-link">تفاصيل الخدمة <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a></div></div></div>
       </div>
     </div></section>
 

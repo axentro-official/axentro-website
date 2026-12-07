@@ -97,7 +97,17 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 .final-cta{background:var(--card-bg);border:1px solid var(--accent);border-radius:26px;max-width:900px;margin:0 auto;padding:clamp(28px,5vw,50px)}
 .final-cta p{color:var(--muted);margin:0 0 22px}
 @media (max-width:860px){.svc-hero .container{grid-template-columns:1fr}.svc-hero img{order:-1}}
-.svc-section:nth-of-type(2){content-visibility:visible}</style>
+.svc-section:nth-of-type(2){content-visibility:visible}
+/* homepage-style cards on service pages */
+.svc-section .cards{margin-top:0}
+.svc-cards .card .ico{width:52px;height:52px;border-radius:14px;background:rgba(159,255,0,.12);border:1px solid rgba(159,255,0,.3);display:flex;align-items:center;justify-content:center;color:var(--svc-accent);margin-bottom:16px;font-size:1.2rem}
+[data-theme="dark"] .svc-cards .card .ico{color:#9fff00}
+.svc-cards .card h3,.svc-steps .card h3{font-size:1.1rem;margin:0 0 8px}
+.svc-cards .card p,.svc-steps .card p{margin:0;font-size:.95rem}
+.svc-steps{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.svc-steps .num{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0a0a0c;font-family:'Outfit',sans-serif;font-weight:800;margin-bottom:16px}
+.svc-related h3{font-size:1.1rem;margin:0 0 8px}
+.svc-related p{margin:0;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
   <script id="head-js">/* Runs in <head> before first paint: applies saved theme (and language on dynamic-language pages) to avoid a flash. */
 (function () {
   var d = document.documentElement, ls = null;
