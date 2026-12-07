@@ -14,7 +14,7 @@ T = {
         "tagline": "أعمال اكسنترو", "h1": "أعمالنا",
         "lead": "نماذج مختارة من المواقع والأنظمة التي صممتها وطورتها Axentro لعملائها في قطاعات التجزئة والمطاعم والخدمات والتقنية، من الفكرة حتى الإطلاق.",
         "challenge": "التحدي", "solution": "الحل", "features": "أهم المميزات", "visit": "زيارة الموقع",
-        "by": "الصور من الأنظمة الفعلية، مع إخفاء بيانات العملاء حفاظًا على خصوصيتهم.",
+        "stats": [(12, "+", "", "مشروع منفذ"), (6, "+", "", "قطاعات أعمال"), (100, "", "%", "تنفيذ ومتابعة عن بُعد")], "lang_v": "AR · EN", "lang_l": "واجهات عربية وإنجليزية",
         "final_t": "عايز مشروع زي ده لشغلك؟", "cta": "اطلب عرض سعر على واتساب", "arrow": "fa-arrow-left",
         "msg": "مرحبًا فريق Axentro،\nشفت صفحة أعمالكم وعايز أعمل مشروع مشابه.\nبانتظار تواصلكم، شكرًا.",
     },
@@ -24,12 +24,12 @@ T = {
         "tagline": "Axentro Work", "h1": "Our Work",
         "lead": "A selection of websites and business systems designed and built by Axentro for clients in retail, hospitality, services and technology, from idea to launch.",
         "challenge": "Challenge", "solution": "Solution", "features": "Key features", "visit": "Visit live site",
-        "by": "Screenshots are taken from the live systems, with client data hidden for privacy.",
+        "stats": [(12, "+", "", "Delivered projects"), (6, "+", "", "Industries served"), (100, "", "%", "Remote delivery and support")], "lang_v": "AR · EN", "lang_l": "Arabic and English interfaces",
         "final_t": "Want a project like this for your business?", "cta": "Get a quote on WhatsApp", "arrow": "fa-arrow-right",
         "msg": "Hello Axentro team,\nI saw your work page and would like a similar project.\nThanks.",
     },
 }
-CSS = """<style>.work-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.work-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--glass-border)}.work-card .wc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.work-tags{display:flex;flex-wrap:wrap;gap:6px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-feats{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--glass-border);display:grid;gap:7px}.work-feats li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.6}.work-feats li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.work-by{margin-top:14px;font-size:.85rem;opacity:.8}</style>"""
+CSS = """<style>.work-cards{margin-top:0;text-align:start}.work-cards .service-img{aspect-ratio:16/10;object-position:top}.work-cards h3{margin:12px 0 8px}.work-cards p{margin:0}.work-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-feats{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--glass-border);display:grid;gap:7px}.work-feats li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.6}.work-feats li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.work-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:860px;margin:30px auto 0}.ws{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;gap:4px;align-items:center}.ws strong{font-family:'Outfit',sans-serif;font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;color:var(--text);line-height:1.1;font-variant-numeric:tabular-nums}.ws span{font-size:.85rem;color:var(--muted)}@media (max-width:700px){.work-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>"""
 
 
 def work_page(lang):
@@ -47,11 +47,11 @@ def work_page(lang):
     cards = []
     for i, p in enumerate(PROJECTS):
         name, desc, feats = p[lang]
-        cards.append(f'''<article class="tile work-card">
-<img src="/assets/images/work/{p["id"]}-640.webp" srcset="/assets/images/work/{p["id"]}-640.webp 640w, /assets/images/work/{p["id"]}-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 560px" alt="{E(name)}" width="640" height="400" loading="{"eager" if i < 2 else "lazy"}" decoding="async">
-<div class="wc-body"><div class="work-tags">{"".join(f"<span>{E(x)}</span>" for x in p["tech"])}</div>
+        cards.append(f'''<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content">
+<img class="service-img" src="/assets/images/work/{p["id"]}-640.webp" srcset="/assets/images/work/{p["id"]}-640.webp 640w, /assets/images/work/{p["id"]}-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="{E(name)}" width="640" height="400" loading="{"eager" if i < 2 else "lazy"}" decoding="async">
 <h3>{E(name)}</h3><p>{E(desc)}</p>
-<ul class="work-feats">{"".join(f"<li>{E(f)}</li>" for f in feats)}</ul></div></article>''')
+<ul class="work-feats">{"".join(f"<li>{E(f)}</li>" for f in feats)}</ul>
+</div></div></div>''')
     body = f'''
 <body>
   <a href="#main-content" class="skip-link">{"تخطي إلى المحتوى" if lang == "ar" else "Skip to content"}</a>
@@ -64,11 +64,11 @@ def work_page(lang):
         <span class="tagline">{E(t["tagline"])}</span>
         <h1>{E(t["h1"])}</h1>
         <p class="lead">{E(t["lead"])}</p>
-        <p class="work-by">{E(t["by"])}</p>
+        <div class="work-stats">{"".join(f'<div class="ws"><strong data-count="{n}" data-prefix="{pre}" data-suffix="{suf}">{pre}{n}{suf}</strong><span>{E(l)}</span></div>' for n, pre, suf, l in t["stats"])}<div class="ws"><strong>{E(t["lang_v"])}</strong><span>{E(t["lang_l"])}</span></div></div>
       </div>
     </div></section>
     <section class="svc-section"><div class="container">
-      <div class="grid-3 work-grid">
+      <div class="cards work-cards">
 {chr(10).join(cards)}
       </div>
     </div></section>
@@ -82,6 +82,7 @@ def work_page(lang):
   </main>
   {b.footer(lang)}
 {b.scripts("work")}
+  <script src="/assets/js/work.js" defer></script>
 </body>
 </html>
 '''
