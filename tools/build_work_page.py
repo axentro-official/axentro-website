@@ -64,7 +64,6 @@ def work_page(lang):
         <span class="tagline">{E(t["tagline"])}</span>
         <h1>{E(t["h1"])}</h1>
         <p class="lead">{E(t["lead"])}</p>
-        <p class="work-by">{E(t["by"])}</p>
       </div>
     </div></section>
     <section class="svc-section"><div class="container">
