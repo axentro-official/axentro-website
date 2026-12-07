@@ -8,7 +8,7 @@
   window.__axMascot = true;
 
   var BASE = "/assets/images/mascot/";
-  var FPS = 16;
+  var FPS = 18;
   var CLIPS = {
     tilt:  { n: 48, cols: 8, w: 161, h: 300 },
     wave:  { n: 48, cols: 8, w: 161, h: 300 },
@@ -150,7 +150,8 @@
     bubble.appendChild(h);
     bubble.appendChild(document.createTextNode(text));
     bubble.classList.add("show");
-    bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms || 4500);
+    // ms === 0 keeps the bubble up until the visitor taps the robot.
+    if (ms !== 0) bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms || 4000);
   }
 
   function panelOpen() {
@@ -160,7 +161,7 @@
 
   function scheduleIdle() {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(idleAct, 3500 + Math.random() * 3000);
+    idleTimer = setTimeout(idleAct, 1500 + Math.random() * 1500);
   }
   function idleAct() {
     if (state !== "idle" || panelOpen() || document.hidden) return scheduleIdle();
@@ -177,7 +178,7 @@
     play("hide", 0, HIDE_HOLD, function () {
       state = "hidden";
       fab.classList.add("ax-m-hidden");
-      setTimeout(function () { if (state === "hidden") say(T.peek, 3000); }, 1200);
+      setTimeout(function () { if (state === "hidden") say(T.peek, 0); }, 500);
     });
   }
   function popUp() {
@@ -194,6 +195,25 @@
   }
 
   function interact() { lastInteract = Date.now(); }
+
+  // Chat box: wrap long messages onto new lines and grow with the text.
+  function autoGrow(e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains("ax-ai-textarea")) return;
+    t.style.height = "auto";
+    var h = Math.min(t.scrollHeight, 140);
+    t.style.height = h + "px";
+    t.style.overflowY = t.scrollHeight > 140 ? "auto" : "hidden";
+  }
+  document.addEventListener("input", autoGrow, true);
+  function resetGrow() {
+    setTimeout(function () {
+      var t = document.querySelector(".ax-ai-textarea");
+      if (t && !t.value) { t.style.height = ""; t.style.overflowY = "hidden"; }
+    }, 80);
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".ax-ai-send-btn,.ax-ai-quick-btn")) resetGrow(); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) resetGrow(); }, true);
 
   function init() {
     fab = document.querySelector(".ax-ai-fab");

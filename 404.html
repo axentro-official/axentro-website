@@ -36,7 +36,28 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .floating-wa{bottom:calc(78px + env(safe-area-inset-bottom))!important}
 .ax-ai-fab{bottom:calc(72px + env(safe-area-inset-bottom))!important}
 }
-@media (max-width:340px){.nav-link{font-size:10px}.nav-link i{font-size:1rem}}</style>
+@media (max-width:340px){.nav-link{font-size:10px}.nav-link i{font-size:1rem}}
+/* ===== Links page: see-through list, solid readable buttons ===== */
+body .links-container{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;box-shadow:none;padding:.5rem 0;gap:12px}
+body .links-container .link-btn{background:rgba(10,10,14,.62);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 22px rgba(0,0,0,.28);color:#fff;font-weight:700;font-size:1.02rem}
+body .links-container .link-btn .text{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+body .links-container .link-btn .arrow{color:#e4e4e7}
+body .links-container .link-btn:hover{background:rgba(10,10,14,.78);border-color:var(--accent);transform:translateY(-2px)}
+[data-theme="light"] body .links-container .link-btn{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.08);color:#0d0d10;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+[data-theme="light"] body .links-container .link-btn .text{color:#0d0d10;text-shadow:none}
+[data-theme="light"] body .links-container .link-btn .arrow{color:#333}
+[data-theme="light"] body .links-container .link-btn:hover{background:#fff;border-color:#4d7c0f}
+/* ===== Assistant chat: wrapping, growing message box ===== */
+.ax-ai-textarea{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;overflow-y:hidden;min-height:42px;max-height:140px;line-height:1.5;scrollbar-width:thin}
+.ax-ai-composer{align-items:flex-end}
+/* ===== Assistant chat on phones: compact window, not full screen ===== */
+@media (max-width:768px){
+.ax-ai-panel{top:auto;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-width:none;height:min(68dvh,520px);max-height:min(68dvh,520px);border-radius:18px;border:1px solid var(--glass-border);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+html[dir="rtl"] .ax-ai-panel{left:10px;right:10px}
+.ax-ai-header{padding-top:14px}
+.ax-ai-composer{padding-bottom:12px}
+}
+@media (max-width:768px) and (max-height:560px){.ax-ai-panel{height:calc(100dvh - 96px);max-height:calc(100dvh - 96px)}}</style>
   <meta charset="UTF-8">
   <title>Axentro | 404 Page Not Found</title>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-700-latin.woff2" crossorigin>

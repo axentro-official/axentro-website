@@ -22,14 +22,13 @@
     if (t && (t.tagName === "IMG" || t.tagName === "CANVAS" || t.tagName === "VIDEO")) e.preventDefault();
   });
 
-  // Block the usual developer / save / source shortcuts.
+  // Block the save / view-source / print shortcuts.
   document.addEventListener("keydown", function (e) {
     var k = (e.key || "").toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
-    if (k === "f12" ||
-        (mod && e.shiftKey && (k === "i" || k === "j" || k === "c" || k === "k")) ||
-        (mod && e.altKey && (k === "i" || k === "j" || k === "c" || k === "u")) ||
-        (mod && (k === "u" || k === "s" || k === "p") && !editable(e.target))) {
+    // Developer tools (F12, Ctrl+Shift+I/J/C/M) stay available; view-source, save and print are blocked.
+    if ((mod && e.altKey && k === "u") ||
+        (mod && !e.shiftKey && (k === "u" || k === "s" || k === "p") && !editable(e.target))) {
       e.preventDefault();
       e.stopPropagation();
     }
