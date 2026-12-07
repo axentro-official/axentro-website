@@ -92,7 +92,7 @@ def nav(lang, active):
 def footer(lang):
     msg = UI[lang]["wa_msg"].format(name="Axentro")
     return f'''<footer>
-    <div class="main" dir="ltr">© 2024 Axentro – All Rights Reserved</div>
+    <div class="main" dir="ltr">© 2024 Axentro, All Rights Reserved</div>
     <div class="by">By Axentro Team</div>
     <div class="footer-icons">
       <a href="#" class="ripple-btn" aria-label="WhatsApp"{wa_attr("footer", msg)}><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
@@ -235,7 +235,7 @@ def service_page(s, lang):
           </div>
           <p class="region">{E(u["region"])}</p>
         </div>
-        <img src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 860px) 92vw, 45vw" alt="{E(c["name"])} — Axentro" width="800" height="450" fetchpriority="high" decoding="async">
+        <img src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 860px) 92vw, 45vw" alt="{E(c["name"])}, Axentro" width="800" height="450" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -310,8 +310,10 @@ def ar_hub():
             for i, s in enumerate(SERVICES)]},
     ]}
     cards = "\n".join(
-        f'''<a class="tile rel-card" href="/services/{s["slug"]}/"><img src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(s["ar"]["name"])}" width="800" height="450" loading="{"eager" if i == 0 else "lazy"}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
-<h3>{E(s["ar"]["name"])}</h3><p>{E(s["ar"]["desc"])}</p><span class="more">{E(u["more"])} <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>'''
+        f'''<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content">
+<a class="card-link" href="/services/{s["slug"]}/"><img class="service-img" src="{img_url(s)}" srcset="{srcset(s)}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(s["ar"]["name"])}" width="800" height="450" loading="{"eager" if i == 0 else "lazy"}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
+<h3>{E(s["ar"]["name"])}</h3><p>{E(s["ar"]["desc"])}</p><span class="more-link">{E(u["more"])} <i class="fas fa-arrow-left" aria-hidden="true"></i></span></a>
+</div></div></div>'''
         for i, s in enumerate(SERVICES))
     body = f'''
 <body>
@@ -330,7 +332,7 @@ def ar_hub():
     </div></section>
     <section class="svc-section"><div class="container">
       <h2>خدماتنا</h2>
-      <div class="grid-3">
+      <div class="cards hub-cards">
 {cards}
       </div>
     </div></section>
@@ -390,7 +392,7 @@ def inline_css(content):
 
 def inline_head_js(content):
     """Inline the tiny theme-init script (avoids a render-blocking request) and allow exactly
-    that script in the CSP through its SHA-256 hash — inline JavaScript stays forbidden."""
+    that script in the CSP through its SHA-256 hash, inline JavaScript stays forbidden."""
     import re, hashlib, base64
     js = open(os.path.join(ROOT, "assets/js/head.js"), encoding="utf-8").read().strip()
     h = "'sha256-" + base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode() + "'"
