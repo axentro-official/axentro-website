@@ -72,6 +72,7 @@ def nav(lang, active):
     <div class="nav-links">
       {link(u["home_url"], "fa-home", "home", u["home"], False)}
       {link(u["services_url"], "fa-cogs", "services", u["services"], active == "services")}
+      {link(u["work_url"], "fa-diagram-project", "work", u["work"], active == "work")}
       {link(u["about_url"], "fa-circle-info", "about", u["about"], False)}
       {link(u["contact_url"], "fa-phone-alt", "contact", u["contact"], False)}
     </div>
@@ -357,6 +358,7 @@ def ar_hub():
 def sitemap():
     pairs = [("/", "/en/", "1.0"), ("/services/", "/en/services.html", "0.9"),
              ("/about.html", "/en/about.html", "0.8"), ("/links.html", "/en/links.html", "0.5")]
+    pairs.insert(2, ("/work/", "/en/work/", "0.9"))
     pairs += [(f"/services/{s['slug']}/", f"/en/services/{s['slug']}/", "0.9") for s in SERVICES]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -412,6 +414,9 @@ if __name__ == "__main__":
         write(f"services/{s['slug']}/index.html", service_page(s, "ar"))
         write(f"en/services/{s['slug']}/index.html", service_page(s, "en"))
     write("services/index.html", ar_hub())
+    from build_work_page import work_page
+    write("work/index.html", work_page("ar"))
+    write("en/work/index.html", work_page("en"))
     write("sitemap.xml", sitemap())
     # refresh the inlined stylesheet/script + CSP hash in the hand-written pages and _headers too
     for rel in ["index.html", "about.html", "links.html", "404.html", "en/index.html", "en/about.html",

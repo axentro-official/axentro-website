@@ -619,7 +619,7 @@ SERVICES = [
 
 UI = {
   "ar": {
-    "home": "الرئيسية", "services": "الخدمات", "about": "من نحن", "contact": "اتصل بنا",
+    "home": "الرئيسية", "services": "الخدمات", "work": "أعمالنا", "work_url": "/work/", "about": "من نحن", "contact": "اتصل بنا",
     "home_url": "/", "services_url": "/services/", "about_url": "/about.html", "contact_url": "/#contact",
     "lang_btn": "EN", "tagline": "خدمات اكسنترو", "region": "نقدّم خدماتنا لعملائنا في مصر والسعودية والإمارات والكويت وقطر وعُمان والبحرين والأردن وحول العالم، بتنفيذ كامل عن بُعد ودعم باللغتين العربية والإنجليزية.",
     "cta_wa": "اطلب عرض سعر على واتساب", "cta_all": "كل الخدمات",
@@ -636,7 +636,7 @@ UI = {
     "more": "تفاصيل الخدمة", "breadcrumb": "مسار التنقل"
   },
   "en": {
-    "home": "Home", "services": "Services", "about": "About", "contact": "Contact",
+    "home": "Home", "services": "Services", "work": "Our Work", "work_url": "/en/work/", "about": "About", "contact": "Contact",
     "home_url": "/en/", "services_url": "/en/services.html", "about_url": "/en/about.html", "contact_url": "/en/#contact",
     "lang_btn": "AR", "tagline": "Axentro Services", "region": "Serving clients across the USA, the UK, Canada, Europe, Australia, Saudi Arabia, the UAE, Qatar, Kuwait, Egypt and beyond, with fully remote delivery and support in English and Arabic.",
     "cta_wa": "Get a quote on WhatsApp", "cta_all": "All services",

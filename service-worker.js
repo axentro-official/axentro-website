@@ -1,8 +1,10 @@
-const CACHE_VERSION = 'axentro-v22-contact-form';
+const CACHE_VERSION = 'axentro-v23-work-page';
 const PRECACHE_URLS = [
   '/',
   '/en/',
   '/services/',
+  '/work/',
+  '/en/work/',
   '/about.html',
   '/en/about.html',
   '/en/services.html',
