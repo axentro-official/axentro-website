@@ -12,9 +12,9 @@ T = {
         "title": "أعمالنا — مشاريع ومواقع وأنظمة نفذتها اكسنترو | Axentro",
         "desc": "أعمال نفذتها اكسنترو: أنظمة مبيعات ومخازن، منصة تراخيص برامج، متجر ملابس إلكتروني، طلبات بالـ QR للمطاعم، منصات حجز، حضور وانصراف ببصمة الوجه، وتحليل بالذكاء الاصطناعي.",
         "tagline": "أعمال اكسنترو", "h1": "أعمالنا",
-        "lead": "مواقع وأنظمة أعمال نفذناها لعملاء في مجالات مختلفة. الصور من المنتجات الفعلية، مع إخفاء بيانات العملاء.",
+        "lead": "نماذج مختارة من المواقع والأنظمة التي صممتها وطورتها Axentro لعملائها في قطاعات التجزئة والمطاعم والخدمات والتقنية، من الفكرة حتى الإطلاق.",
         "challenge": "التحدي", "solution": "الحل", "features": "أهم المميزات", "visit": "زيارة الموقع",
-        "by": "كل المشاريع من تنفيذ أحمد حمودة، مؤسس اكسنترو.", "by_link": "شاهد البورتفوليو",
+        "by": "الصور من الأنظمة الفعلية، مع إخفاء بيانات العملاء حفاظًا على خصوصيتهم.",
         "final_t": "عايز مشروع زي ده لشغلك؟", "cta": "اطلب عرض سعر على واتساب", "arrow": "fa-arrow-left",
         "msg": "مرحبًا فريق Axentro،\nشفت صفحة أعمالكم وعايز أعمل مشروع مشابه.\nبانتظار تواصلكم، شكرًا.",
     },
@@ -22,14 +22,14 @@ T = {
         "title": "Our Work — Websites & Business Systems Built by Axentro",
         "desc": "Real projects delivered by Axentro: sales and inventory systems, a licensing platform, an e-commerce store, QR restaurant ordering, booking platforms, face-recognition attendance and AI analytics.",
         "tagline": "Axentro Work", "h1": "Our Work",
-        "lead": "Real websites and business systems we delivered for clients across different industries. Screenshots come from the live products; client data is blurred.",
+        "lead": "A selection of websites and business systems designed and built by Axentro for clients in retail, hospitality, services and technology, from idea to launch.",
         "challenge": "Challenge", "solution": "Solution", "features": "Key features", "visit": "Visit live site",
-        "by": "Every project is built by Ahmed Hamouda, founder of Axentro.", "by_link": "View portfolio",
+        "by": "Screenshots are taken from the live systems, with client data hidden for privacy.",
         "final_t": "Want a project like this for your business?", "cta": "Get a quote on WhatsApp", "arrow": "fa-arrow-right",
         "msg": "Hello Axentro team,\nI saw your work page and would like a similar project.\nThanks.",
     },
 }
-CSS = """<style>.work-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.work-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--glass-border)}.work-card .wc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.work-tags{display:flex;flex-wrap:wrap;gap:6px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-feats{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--glass-border);display:grid;gap:7px}.work-feats li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.6}.work-feats li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.work-by{margin-top:18px}.work-by a{color:var(--text);font-weight:700}</style>"""
+CSS = """<style>.work-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.work-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--glass-border)}.work-card .wc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.work-tags{display:flex;flex-wrap:wrap;gap:6px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-feats{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--glass-border);display:grid;gap:7px}.work-feats li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.6}.work-feats li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.work-by{margin-top:14px;font-size:.85rem;opacity:.8}</style>"""
 
 
 def work_page(lang):
@@ -64,7 +64,7 @@ def work_page(lang):
         <span class="tagline">{E(t["tagline"])}</span>
         <h1>{E(t["h1"])}</h1>
         <p class="lead">{E(t["lead"])}</p>
-        <p class="work-by">{E(t["by"])} <a href="{PORTFOLIO}" target="_blank" rel="noopener">{E(t["by_link"])}</a></p>
+        <p class="work-by">{E(t["by"])}</p>
       </div>
     </div></section>
     <section class="svc-section"><div class="container">
