@@ -10,9 +10,9 @@ PORTFOLIO = "https://ahmed-hamouda-portfolio.pages.dev/"
 T = {
     "ar": {
         "title": "أعمالنا — مشاريع ومواقع وأنظمة نفذتها اكسنترو | Axentro",
-        "desc": "مشاريع حقيقية نفذتها اكسنترو: أنظمة مبيعات ومخازن، نظام تراخيص، متجر إلكتروني، طلبات بالـ QR للمطاعم، منصات حجز، حضور وانصراف ببصمة الوجه، وتحليل بالذكاء الاصطناعي.",
+        "desc": "أعمال نفذتها اكسنترو: أنظمة مبيعات ومخازن، منصة تراخيص برامج، متجر ملابس إلكتروني، طلبات بالـ QR للمطاعم، منصات حجز، حضور وانصراف ببصمة الوجه، وتحليل بالذكاء الاصطناعي.",
         "tagline": "أعمال اكسنترو", "h1": "أعمالنا",
-        "lead": "مواقع وأنظمة حقيقية نفذناها لعملاء في مجالات مختلفة. الصور من المنتجات الفعلية، مع إخفاء بيانات العملاء.",
+        "lead": "مواقع وأنظمة أعمال نفذناها لعملاء في مجالات مختلفة. الصور من المنتجات الفعلية، مع إخفاء بيانات العملاء.",
         "challenge": "التحدي", "solution": "الحل", "features": "أهم المميزات", "visit": "زيارة الموقع",
         "by": "كل المشاريع من تنفيذ أحمد حمودة، مؤسس اكسنترو.", "by_link": "شاهد البورتفوليو",
         "final_t": "عايز مشروع زي ده لشغلك؟", "cta": "اطلب عرض سعر على واتساب", "arrow": "fa-arrow-left",
@@ -29,7 +29,7 @@ T = {
         "msg": "Hello Axentro team,\nI saw your work page and would like a similar project.\nThanks.",
     },
 }
-CSS = """<style>.work-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.work-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--glass-border)}.work-card .wc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.work-tags{display:flex;flex-wrap:wrap;gap:6px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-card details{margin-top:auto;padding-top:12px;border-top:1px solid var(--glass-border)}.work-card summary{cursor:pointer;font-weight:700;font-family:'Outfit',sans-serif;color:var(--text);font-size:.92rem}.work-card details p{margin-top:10px;font-size:.9rem}.work-card details strong{color:var(--text)}.work-live{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent);width:fit-content}.work-by{margin-top:18px}.work-by a{color:var(--text);font-weight:700}</style>"""
+CSS = """<style>.work-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.work-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.work-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--glass-border)}.work-card .wc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}.work-tags{display:flex;flex-wrap:wrap;gap:6px}.work-tags span{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--glass-border);color:var(--muted)}.work-feats{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--glass-border);display:grid;gap:7px}.work-feats li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.6}.work-feats li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}.work-by{margin-top:18px}.work-by a{color:var(--text);font-weight:700}</style>"""
 
 
 def work_page(lang):
@@ -46,15 +46,12 @@ def work_page(lang):
     ]}
     cards = []
     for i, p in enumerate(PROJECTS):
-        name, desc, need, sol, feat = p[lang]
-        live = (f'<a class="work-live" href="{p["live"]}" target="_blank" rel="noopener">{E(t["visit"])} '
-                f'<i class="fas {t["arrow"]}" aria-hidden="true"></i></a>') if p.get("live") else ""
-        cards.append(f'''<article class="tile work-card" id="{p["id"]}">
+        name, desc, feats = p[lang]
+        cards.append(f'''<article class="tile work-card">
 <img src="/assets/images/work/{p["id"]}-640.webp" srcset="/assets/images/work/{p["id"]}-640.webp 640w, /assets/images/work/{p["id"]}-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 560px" alt="{E(name)}" width="640" height="400" loading="{"eager" if i < 2 else "lazy"}" decoding="async">
 <div class="wc-body"><div class="work-tags">{"".join(f"<span>{E(x)}</span>" for x in p["tech"])}</div>
 <h3>{E(name)}</h3><p>{E(desc)}</p>
-<details><summary>{E(t["challenge"])} · {E(t["solution"])} · {E(t["features"])}</summary>
-<p><strong>{E(t["challenge"])}:</strong> {E(need)}</p><p><strong>{E(t["solution"])}:</strong> {E(sol)}</p><p><strong>{E(t["features"])}:</strong> {E(feat)}</p></details>{live}</div></article>''')
+<ul class="work-feats">{"".join(f"<li>{E(f)}</li>" for f in feats)}</ul></div></article>''')
     body = f'''
 <body>
   <a href="#main-content" class="skip-link">{"تخطي إلى المحتوى" if lang == "ar" else "Skip to content"}</a>
