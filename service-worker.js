@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v23-work-page';
+const CACHE_VERSION = 'axentro-v24-favicon';
 const PRECACHE_URLS = [
   '/',
   '/en/',
