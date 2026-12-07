@@ -236,10 +236,20 @@
       fab.insertBefore(cv, fab.firstChild);
       size();
       toIdle();
-      // Greet once the page has settled, then warm up the other clips.
-      setTimeout(greet, reduce ? 600 : 1200);
-      var warm = function () { ["wave", "tilt", "knock", "hide"].forEach(load); };
-      if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 2000);
+      // Greet once the page has fully loaded; fetch the other clips only when the visitor engages.
+      var afterLoad = function (fn) {
+        if (document.readyState === "complete") setTimeout(fn, 300);
+        else addEventListener("load", function () { setTimeout(fn, 300); }, { once: true });
+      };
+      afterLoad(function () { load("wave").then(function () { setTimeout(greet, reduce ? 200 : 600); }); });
+      var warmed = false, warm = function () {
+        if (warmed) return; warmed = true;
+        ["tilt", "knock", "hide"].forEach(load);
+      };
+      ["scroll", "pointerdown", "touchstart", "mousemove", "keydown"].forEach(function (ev) {
+        addEventListener(ev, warm, { passive: true, once: true });
+      });
+      afterLoad(function () { setTimeout(warm, 9000); });
     };
     still.src = BASE + "still.webp";
 
