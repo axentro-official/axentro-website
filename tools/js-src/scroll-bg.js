@@ -77,9 +77,17 @@
     for (var i = 0; i < COUNT; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
   });
   var next = 0, inflight = 0, MAXP = 4;
+  // Until the visitor scrolls, only a light preview set (every 16th frame) is fetched,
+  // and only after the page has finished loading, so first paint stays instant.
+  var PREVIEW = Math.ceil(COUNT / 16), limit = PREVIEW, ready = false;
 
   function pump() {
-    while (inflight < MAXP && next < order.length) load(order[next++]);
+    if (!ready) return;
+    while (inflight < MAXP && next < Math.min(limit, order.length)) load(order[next++]);
+  }
+  function unlock() {
+    if (limit === order.length) return;
+    limit = order.length; pump();
   }
   function load(i) {
     inflight++;
@@ -133,15 +141,22 @@
   function kick() {
     if (!running) { running = true; requestAnimationFrame(tick); }
   }
-  function onScroll() { measure(); kick(); }
+  function onScroll() { measure(); kick(); unlock(); }
 
   function start() {
     resize(); measure();
     addEventListener("resize", function () { resize(); measure(); }, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     // Page height can change after images/fonts load.
-    addEventListener("load", onScroll);
-    pump();
+    addEventListener("pointerdown", unlock, { passive: true, once: true });
+    addEventListener("touchstart", unlock, { passive: true, once: true });
+    addEventListener("keydown", unlock, { once: true });
+    function go() {
+      ready = true; measure(); pump();
+      if (window.scrollY > 0) unlock();
+    }
+    if (document.readyState === "complete") setTimeout(go, 50);
+    else addEventListener("load", function () { setTimeout(go, 50); }, { once: true });
   }
 
   if (document.body) mount();
