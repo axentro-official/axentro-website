@@ -627,8 +627,8 @@ UI = {
     "process_t": "كيف نعمل معك؟", "why_t": "لماذا اكسنترو؟", "faq_t": "أسئلة شائعة", "related_t": "خدمات ذات صلة",
     "final_t": "جاهز تبدأ مشروعك؟", "final_p": "تواصل معنا الآن واحصل على استشارة مجانية وعرض سعر واضح خلال 24 ساعة.",
     "wa_msg": "مرحبًا فريق Axentro،\nأرغب في الاستفسار عن خدمة: {name}.\nبانتظار تواصلكم، شكرًا.",
-    "process": [["جلسة تعارف مجانية", "نفهم نشاطك وأهدافك واحتياجك بالتفصيل."], ["عرض سعر واضح", "نطاق العمل والمزايا والمدة والتكلفة مكتوبة بوضوح."], ["التصميم والتطوير", "تنفيذ على مراحل مع نسخ تجريبية تتابعها بنفسك."], ["الاختبار والإطلاق", "اختبار شامل للسرعة والأمان والتوافق ثم الإطلاق."], ["التدريب والدعم", "تدريب فريقك ودعم فني مستمر بعد التسليم."]],
-    "why": [["حلول مبنية على طريقة عملك", "لا قوالب جاهزة؛ كل نظام مصمم حول احتياجك الفعلي."], ["سرعة وأمان", "أداء عالٍ وحماية قوية وأفضل ممارسات الأمان."], ["تواصل سريع", "واتساب وإيميل ومتابعة مستمرة طوال المشروع."], ["دعم بعد الإطلاق", "نبقى معك للتطوير والتحسين مع نمو عملك."]],
+    "process": [["جلسة تعارف مجانية", "نتعرف على نشاطك وأهدافك ونحدد احتياجاتك بدقة."], ["عرض واضح ومكتوب", "نطاق العمل والمميزات والمدة والتكلفة موثقة قبل البدء."], ["التصميم والتطوير", "ننفذ على مراحل مع نسخ تجريبية تتابعها بنفسك."], ["الاختبار والإطلاق", "اختبار شامل للأداء والأمان والتوافق، ثم إطلاق منظم."], ["التدريب والدعم", "ندرب فريقك ونواصل الدعم الفني بعد التسليم."]],
+    "why": [["حلول مصممة لعملك", "لا قوالب جاهزة؛ كل نظام نبنيه حول طريقة عملك الفعلية."], ["أداء وأمان", "سرعة عالية وحماية قوية وفق أفضل الممارسات."], ["تواصل مستمر", "متابعة منتظمة عبر واتساب والبريد طوال المشروع."], ["شراكة بعد الإطلاق", "نواصل التطوير والتحسين مع نمو أعمالك."]],
     "hub_title": "خدمات تصميم المواقع والبرمجيات وأتمتة الأعمال | اكسنترو Axentro",
     "hub_desc": "كل خدمات اكسنترو: تصميم مواقع ومتاجر إلكترونية، أنظمة حجز وعيادات ومخازن وCRM، منيو QR، منصات عقارات، أتمتة بالذكاء الاصطناعي، ربط أنظمة، لوحات بيانات، وبرمجة مخصصة.",
     "hub_h1": "خدمات تصميم المواقع والبرمجيات وأتمتة الأعمال",
@@ -644,8 +644,8 @@ UI = {
     "process_t": "How we work", "why_t": "Why Axentro", "faq_t": "Frequently asked questions", "related_t": "Related services",
     "final_t": "Ready to start your project?", "final_p": "Contact us today for a free consultation and a clear quote within 24 hours.",
     "wa_msg": "Hello Axentro team,\nI'd like to ask about your {name} service.\nLooking forward to your reply. Thank you.",
-    "process": [["Free discovery call", "We learn about your business, goals and requirements in detail."], ["Clear proposal", "Scope, features, timeline and cost, all in writing."], ["Design & development", "Phased delivery with demo versions you can review."], ["Testing & launch", "Thorough speed, security and compatibility testing, then launch."], ["Training & support", "Team training and ongoing technical support after delivery."]],
-    "why": [["Built around your workflow", "No generic templates, every system fits how you actually work."], ["Fast and secure", "High performance, strong protection and security best practices."], ["Responsive communication", "WhatsApp, email and continuous updates throughout the project."], ["Post-launch support", "We stay with you to improve and extend as you grow."]],
+    "process": [["Free discovery call", "We learn about your business and goals and define your needs precisely."], ["Clear written proposal", "Scope, features, timeline and cost documented before we start."], ["Design & development", "Delivered in stages with preview versions you can follow."], ["Testing & launch", "Thorough performance, security and compatibility testing, then a smooth launch."], ["Training & support", "We train your team and keep supporting you after delivery."]],
+    "why": [["Built for your business", "No templates; every system is built around how you actually work."], ["Performance & security", "Fast, well protected and built on best practices."], ["Constant communication", "Regular updates on WhatsApp and email throughout the project."], ["Partnership after launch", "We keep improving and extending as your business grows."]],
     "more": "Service details", "breadcrumb": "Breadcrumb"
   }
 }

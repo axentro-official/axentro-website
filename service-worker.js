@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v25-about-polish';
+const CACHE_VERSION = 'axentro-v26-service-cards';
 const PRECACHE_URLS = [
   '/',
   '/en/',

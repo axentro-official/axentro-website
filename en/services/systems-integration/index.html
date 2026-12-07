@@ -97,7 +97,17 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 .final-cta{background:var(--card-bg);border:1px solid var(--accent);border-radius:26px;max-width:900px;margin:0 auto;padding:clamp(28px,5vw,50px)}
 .final-cta p{color:var(--muted);margin:0 0 22px}
 @media (max-width:860px){.svc-hero .container{grid-template-columns:1fr}.svc-hero img{order:-1}}
-.svc-section:nth-of-type(2){content-visibility:visible}</style>
+.svc-section:nth-of-type(2){content-visibility:visible}
+/* homepage-style cards on service pages */
+.svc-section .cards{margin-top:0}
+.svc-cards .card .ico{width:52px;height:52px;border-radius:14px;background:rgba(159,255,0,.12);border:1px solid rgba(159,255,0,.3);display:flex;align-items:center;justify-content:center;color:var(--svc-accent);margin-bottom:16px;font-size:1.2rem}
+[data-theme="dark"] .svc-cards .card .ico{color:#9fff00}
+.svc-cards .card h3,.svc-steps .card h3{font-size:1.1rem;margin:0 0 8px}
+.svc-cards .card p,.svc-steps .card p{margin:0;font-size:.95rem}
+.svc-steps{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.svc-steps .num{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0a0a0c;font-family:'Outfit',sans-serif;font-weight:800;margin-bottom:16px}
+.svc-related h3{font-size:1.1rem;margin:0 0 8px}
+.svc-related p{margin:0;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
   <script id="head-js">/* Runs in <head> before first paint: applies saved theme (and language on dynamic-language pages) to avoid a flash. */
 (function () {
   var d = document.documentElement, ls = null;
@@ -160,13 +170,13 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>What&#x27;s included</h2>
-      <div class="grid-3">
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>API integration</h3><p>Connect two or more systems through secure, reliable APIs.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Store, inventory &amp; accounting</h3><p>Automatic sync of orders, stock levels and invoices.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Payments &amp; shipping</h3><p>Payment gateways and couriers with live order status updates.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>WhatsApp &amp; email</h3><p>Automatic notifications to customers and staff on every key event.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Data migration</h3><p>Move and clean data from legacy systems.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Monitoring &amp; alerts</h3><p>Integration monitoring with instant alerts on any failure.</p></div>
+      <div class="cards svc-cards">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>API integration</h3><p>Connect two or more systems through secure, reliable APIs.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Store, inventory &amp; accounting</h3><p>Automatic sync of orders, stock levels and invoices.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Payments &amp; shipping</h3><p>Payment gateways and couriers with live order status updates.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>WhatsApp &amp; email</h3><p>Automatic notifications to customers and staff on every key event.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Data migration</h3><p>Move and clean data from legacy systems.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></div><h3>Monitoring &amp; alerts</h3><p>Integration monitoring with instant alerts on any failure.</p></div></div></div>
       </div>
     </div></section>
 
@@ -177,16 +187,16 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>How we work</h2>
-      <ol class="steps"><li><strong>Free discovery call</strong><span>We learn about your business, goals and requirements in detail.</span></li><li><strong>Clear proposal</strong><span>Scope, features, timeline and cost, all in writing.</span></li><li><strong>Design &amp; development</strong><span>Phased delivery with demo versions you can review.</span></li><li><strong>Testing &amp; launch</strong><span>Thorough speed, security and compatibility testing, then launch.</span></li><li><strong>Training &amp; support</strong><span>Team training and ongoing technical support after delivery.</span></li></ol>
+      <div class="cards svc-steps"><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">01</span><h3>Free discovery call</h3><p>We learn about your business and goals and define your needs precisely.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">02</span><h3>Clear written proposal</h3><p>Scope, features, timeline and cost documented before we start.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">03</span><h3>Design &amp; development</h3><p>Delivered in stages with preview versions you can follow.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">04</span><h3>Testing &amp; launch</h3><p>Thorough performance, security and compatibility testing, then a smooth launch.</p></div></div></div><div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">05</span><h3>Training &amp; support</h3><p>We train your team and keep supporting you after delivery.</p></div></div></div></div>
     </div></section>
 
     <section class="svc-section"><div class="container">
       <h2>Why Axentro</h2>
-      <div class="grid-3">
-<div class="tile"><div class="ico"><i class="fas fa-gears" aria-hidden="true"></i></div><h3>Built around your workflow</h3><p>No generic templates, every system fits how you actually work.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>Fast and secure</h3><p>High performance, strong protection and security best practices.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-comments" aria-hidden="true"></i></div><h3>Responsive communication</h3><p>WhatsApp, email and continuous updates throughout the project.</p></div>
-<div class="tile"><div class="ico"><i class="fas fa-headset" aria-hidden="true"></i></div><h3>Post-launch support</h3><p>We stay with you to improve and extend as you grow.</p></div>
+      <div class="cards svc-cards">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-gears" aria-hidden="true"></i></div><h3>Built for your business</h3><p>No templates; every system is built around how you actually work.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>Performance &amp; security</h3><p>Fast, well protected and built on best practices.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-comments" aria-hidden="true"></i></div><h3>Constant communication</h3><p>Regular updates on WhatsApp and email throughout the project.</p></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas fa-headset" aria-hidden="true"></i></div><h3>Partnership after launch</h3><p>We keep improving and extending as your business grows.</p></div></div></div>
       </div>
     </div></section>
 
@@ -202,10 +212,10 @@ main>section:not(:first-of-type),footer{content-visibility:auto;contain-intrinsi
 
     <section class="svc-section"><div class="container">
       <h2>Related services</h2>
-      <div class="grid-3">
-<a class="tile rel-card" href="/en/services/ai-automation/"><img src="/assets/images/services/ai-automation-800.webp" srcset="/assets/images/services/ai-automation-480.webp 480w, /assets/images/services/ai-automation-800.webp 800w, /assets/images/services/ai-automation-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="AI Business Automation" width="800" height="450" loading="lazy" decoding="async"><h3>AI Business Automation</h3><span class="more">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-<a class="tile rel-card" href="/en/services/dashboards-reports/"><img src="/assets/images/services/dashboards-reports-800.webp" srcset="/assets/images/services/dashboards-reports-480.webp 480w, /assets/images/services/dashboards-reports-800.webp 800w, /assets/images/services/dashboards-reports-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="Business Dashboards &amp; Reporting" width="800" height="450" loading="lazy" decoding="async"><h3>Business Dashboards &amp; Reporting</h3><span class="more">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-<a class="tile rel-card" href="/en/services/custom-software-development/"><img src="/assets/images/services/custom-applications-800.webp" srcset="/assets/images/services/custom-applications-480.webp 480w, /assets/images/services/custom-applications-800.webp 800w, /assets/images/services/custom-applications-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="Custom Software &amp; Web Application Development" width="800" height="450" loading="lazy" decoding="async"><h3>Custom Software &amp; Web Application Development</h3><span class="more">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
+      <div class="cards svc-related">
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/en/services/ai-automation/"><img class="service-img" src="/assets/images/services/ai-automation-800.webp" srcset="/assets/images/services/ai-automation-480.webp 480w, /assets/images/services/ai-automation-800.webp 800w, /assets/images/services/ai-automation-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="AI Business Automation" width="800" height="450" loading="lazy" decoding="async"><h3>AI Business Automation</h3><p>AI automation services: AI chatbots for WhatsApp and websites, automated customer service and lead qualification, document processing and workflow automation that cut costs.</p><span class="more-link">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/en/services/dashboards-reports/"><img class="service-img" src="/assets/images/services/dashboards-reports-800.webp" srcset="/assets/images/services/dashboards-reports-480.webp 480w, /assets/images/services/dashboards-reports-800.webp 800w, /assets/images/services/dashboards-reports-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="Business Dashboards &amp; Reporting" width="800" height="450" loading="lazy" decoding="async"><h3>Business Dashboards &amp; Reporting</h3><p>Custom business dashboards and reporting: real-time KPIs for sales, inventory, marketing and finance in one interactive screen. Turn spreadsheets into automated reports.</p><span class="more-link">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a></div></div></div>
+<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="/en/services/custom-software-development/"><img class="service-img" src="/assets/images/services/custom-applications-800.webp" srcset="/assets/images/services/custom-applications-480.webp 480w, /assets/images/services/custom-applications-800.webp 800w, /assets/images/services/custom-applications-1200.webp 1200w" sizes="(max-width: 700px) 92vw, 380px" alt="Custom Software &amp; Web Application Development" width="800" height="450" loading="lazy" decoding="async"><h3>Custom Software &amp; Web Application Development</h3><p>Custom software and web application development built around your workflow: internal tools, customer platforms, SaaS products and startup MVPs, with full source-code ownership.</p><span class="more-link">Service details <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a></div></div></div>
       </div>
     </div></section>
 

@@ -200,20 +200,20 @@ def service_page(s, lang):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faqs"]]},
     ]}
     features = "\n".join(
-        f'<div class="tile"><div class="ico"><i class="{s["icon"]}" aria-hidden="true"></i></div><h3>{E(t)}</h3><p>{E(d)}</p></div>'
+        f'<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="{s["icon"]}" aria-hidden="true"></i></div><h3>{E(t)}</h3><p>{E(d)}</p></div></div></div>'
         for t, d in c["features"])
     audience = "".join(f"<li>{E(a)}</li>" for a in c["audience"])
-    steps = "".join(f"<li><strong>{E(t)}</strong><span>{E(d)}</span></li>" for t, d in u["process"])
+    steps = "".join(f'<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><span class="num">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div></div></div>' for i, (t, d) in enumerate(u["process"]))
     why_icons = ["fa-gears", "fa-bolt", "fa-comments", "fa-headset"]
     why = "\n".join(
-        f'<div class="tile"><div class="ico"><i class="fas {why_icons[i]}" aria-hidden="true"></i></div><h3>{E(t)}</h3><p>{E(d)}</p></div>'
+        f'<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><div class="ico"><i class="fas {why_icons[i]}" aria-hidden="true"></i></div><h3>{E(t)}</h3><p>{E(d)}</p></div></div></div>'
         for i, (t, d) in enumerate(u["why"]))
     faqs = "\n".join(
         f'<details class="faq-item"><summary>{E(q)} <i class="fas fa-chevron-down chev" aria-hidden="true"></i></summary><div class="ans">{E(a)}</div></details>'
         for q, a in c["faqs"])
     rel = "\n".join(
-        f'<a class="tile rel-card" href="{url(lang, r)[len(SITE):]}"><img src="{img_url(BY_SLUG[r])}" srcset="{srcset(BY_SLUG[r])}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(BY_SLUG[r][lang]["name"])}" width="800" height="450" loading="lazy" decoding="async">'
-        f'<h3>{E(BY_SLUG[r][lang]["name"])}</h3><span class="more">{E(u["more"])} <i class="fas {arrow}" aria-hidden="true"></i></span></a>'
+        f'<div class="card-wrapper"><div class="card"><div class="glare-card"></div><div class="card-content"><a class="card-link" href="{url(lang, r)[len(SITE):]}"><img class="service-img" src="{img_url(BY_SLUG[r])}" srcset="{srcset(BY_SLUG[r])}" sizes="(max-width: 700px) 92vw, 380px" alt="{E(BY_SLUG[r][lang]["name"])}" width="800" height="450" loading="lazy" decoding="async">'
+        f'<h3>{E(BY_SLUG[r][lang]["name"])}</h3><p>{E(BY_SLUG[r][lang]["desc"])}</p><span class="more-link">{E(u["more"])} <i class="fas {arrow}" aria-hidden="true"></i></span></a></div></div></div>'
         for r in RELATED[s["slug"]])
 
     body = f'''
@@ -241,7 +241,7 @@ def service_page(s, lang):
 
     <section class="svc-section"><div class="container">
       <h2>{E(u["features_t"])}</h2>
-      <div class="grid-3">
+      <div class="cards svc-cards">
 {features}
       </div>
     </div></section>
@@ -253,12 +253,12 @@ def service_page(s, lang):
 
     <section class="svc-section"><div class="container">
       <h2>{E(u["process_t"])}</h2>
-      <ol class="steps">{steps}</ol>
+      <div class="cards svc-steps">{steps}</div>
     </div></section>
 
     <section class="svc-section"><div class="container">
       <h2>{E(u["why_t"])}</h2>
-      <div class="grid-3">
+      <div class="cards svc-cards">
 {why}
       </div>
     </div></section>
@@ -272,7 +272,7 @@ def service_page(s, lang):
 
     <section class="svc-section"><div class="container">
       <h2>{E(u["related_t"])}</h2>
-      <div class="grid-3">
+      <div class="cards svc-related">
 {rel}
       </div>
     </div></section>
