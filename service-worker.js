@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v26-service-cards';
+const CACHE_VERSION = 'axentro-v27-scroll-bg';
 const PRECACHE_URLS = [
   '/',
   '/en/',
@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   '/assets/js/theme.js',
   '/assets/js/language.js',
   '/assets/js/particles.js',
+  '/assets/js/scroll-bg.js',
   '/assets/js/ga.js',
   '/assets/js/ai-assistant.js',
   '/assets/js/contact-form.js',
