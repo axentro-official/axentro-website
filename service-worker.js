@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v29-responsive';
+const CACHE_VERSION = 'axentro-v30-links-chat';
 const PRECACHE_URLS = [
   '/',
   '/en/',
