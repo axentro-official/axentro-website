@@ -8,48 +8,79 @@
   var CLIP = { tilt: 1, wave: 1, knock: 1, hide: 1 }, CW = 161, CH = 300, COLS = 8;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(pointer: fine)').matches;
-  var AR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
 
   /* ---------- where are we ---------- */
+  var PAGE_AR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
+  var NAV_AR = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ar'])
+    .some(function (l) { return /^ar\b/i.test(l); });
+  /* Arabic pages talk Egyptian Arabic unless the visitor's browser is not Arabic; English pages talk English */
+  var AR = PAGE_AR && NAV_AR;
   var path = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/index\.html$/, '').replace(/\.html$/, '');
   if (!path) path = '/';
   var slug = (path.match(/^\/services\/([^/]+)/) || [])[1] || '';
-  var PAGE = path === '/' ? 'home' : slug ? 'service' : /^\/services\/?$/.test(path) ? 'services'
+  var NOTFOUND = /404/.test(document.title);
+  var PAGE = NOTFOUND ? 'notfound' : path === '/' ? 'home' : slug ? 'service' : /^\/services\/?$/.test(path) ? 'services'
     : /^\/about/.test(path) ? 'about' : /^\/links/.test(path) ? 'links' : /^\/privacy/.test(path) ? 'privacy' : 'other';
   var SVC = {
     'ai-automation': ['أتمتة الأعمال', 'business automation'],
-    'booking-systems': ['أنظمة الحجز', 'booking systems'],
-    'clinic-management-software': ['نظام إدارة العيادات', 'clinic management'],
+    'booking-systems': ['نظام الحجز', 'a booking system'],
+    'clinic-management-software': ['نظام إدارة العيادات', 'clinic management software'],
     'crm-software': ['نظام إدارة العملاء CRM', 'CRM software'],
     'custom-software-development': ['البرمجيات المخصصة', 'custom software'],
     'dashboards-reports': ['لوحات التحكم والتقارير', 'dashboards & reports'],
-    'ecommerce-development': ['المتاجر الإلكترونية', 'online stores'],
-    'inventory-sales-system': ['نظام المخزون والمبيعات', 'inventory & sales systems'],
-    'portfolio-websites': ['مواقع البورتفوليو', 'portfolio websites'],
-    'qr-menu': ['منيو QR', 'QR menus'],
-    'real-estate-platforms': ['منصات العقارات', 'real-estate platforms'],
+    'ecommerce-development': ['المتجر الإلكتروني', 'an online store'],
+    'inventory-sales-system': ['نظام المخزون والمبيعات', 'an inventory & sales system'],
+    'portfolio-websites': ['موقع البورتفوليو', 'a portfolio website'],
+    'qr-menu': ['منيو QR', 'a QR menu'],
+    'real-estate-platforms': ['منصة العقارات', 'a real-estate platform'],
     'systems-integration': ['ربط الأنظمة', 'systems integration'],
     'web-development': ['تصميم المواقع', 'web development']
   };
-  var svcName = SVC[slug] ? SVC[slug][AR ? 0 : 1] : (AR ? 'الخدمة دي' : 'this service');
-  var servicesHref = AR ? '/services/' : '/en/services.html';
+  var S = SVC[slug] ? SVC[slug][AR ? 0 : 1] : (AR ? 'الخدمة دي' : 'this service');
+  var EN_HREF = { home: '/en/', about: '/en/about.html', services: '/en/services.html', service: '/en/services/' + slug + '/', links: '/en/links.html', privacy: '/en/privacy.html' };
+  var AR_HREF = { home: '/', about: '/about.html', services: '/services/', service: '/services/' + slug + '/', links: '/links.html', privacy: '/privacy.html' };
+  /* offer the other language when page and visitor don't match */
+  var LANG_SWITCH = PAGE_AR && !NAV_AR ? { label: 'Switch to English 🇬🇧', href: EN_HREF[PAGE] || '/en/' }
+    : !PAGE_AR && NAV_AR ? { label: 'اقرأ الموقع بالعربي 🇪🇬', href: AR_HREF[PAGE] || '/' } : null;
+  var homeHref = PAGE_AR ? '/' : '/en/';
+  var servicesHref = PAGE_AR ? '/services/' : '/en/services.html';
 
   /* ---------- copy ---------- */
   var T = AR ? {
     name: 'مساعد Axentro', status: 'متصل الآن', close: 'إغلاق', sndOn: 'كتم الصوت', sndOff: 'تشغيل الصوت',
-    chat: 'ابدأ محادثة', services: 'شوف الخدمات', ask: 'اسأل عن ' + svcName,
-    askText: 'عايز أعرف تفاصيل أكتر عن ' + svcName,
-    morning: ['صباح الخير ☀️ نورت Axentro! تحب أساعدك في إيه؟', 'صباح الفل ☕ عندك فكرة مشروع؟ احكيلي عنها'],
-    noon: ['أهلاً بيك في Axentro 👋 عندك مشروع في دماغك؟', 'نورتنا 👋 قولي نشاطك وأنا أقولك نبدأ منين'],
-    evening: ['مساء الخير 🌙 بتخطط لمشروعك؟ أنا معاك', 'مساء النور ✨ اسألني عن أي خدمة وأنا أوضحهالك'],
-    back: ['رجعت تاني! 😄 كمّل براحتك، وأنا هنا لو احتجت حاجة', 'أهلاً بيك تاني 👋 وصلت لفين في فكرة مشروعك؟'],
+    chat: 'ابدأ محادثة 💬', services: 'شوف الخدمات', home: 'الرئيسية 🏠',
+    morning: ['صباح الخير ☀️ نورت Axentro!', 'صباح الفل ☕ أهلاً بيك في Axentro'],
+    noon: ['أهلاً بيك في Axentro 👋', 'نورتنا 👋 أهلاً بيك'],
+    evening: ['مساء الخير 🌙 نورت Axentro', 'مساء النور ✨ أهلاً بيك'],
+    back: ['رجعت تاني! 😄 وحشتنا', 'أهلاً بيك تاني 👋 مبسوطين إنك رجعت'],
+    hi: {
+      home: ['أنا مساعدك هنا، اسألني عن أي خدمة أو فكرة مشروع 👇', 'قولي نشاطك وأنا أقولك نبدأ منين 👇'],
+      services: ['هنا كل خدماتنا… محتار تختار؟ اسألني 👇', 'قولي نوع شغلك وأنا أرشحلك الأنسب 👇'],
+      service: ['شايفك مهتم بـ' + S + ' 👀 اسألني أي حاجة عنه', 'دي صفحة ' + S + '… عندك سؤال؟ 👇'],
+      about: ['عايز تعرفنا أكتر؟ اسألني أي حاجة عن Axentro 👇', 'هنا هتعرف إحنا مين وبنشتغل إزاي… وأنا أجاوبك 👇'],
+      links: ['كل طرق التواصل معانا في مكان واحد 👇 أو اسألني هنا', 'اختار الطريقة اللي تريحك، أو كلمني على طول 👇'],
+      privacy: ['بياناتك في أمان معانا 🔒 عندك سؤال عن الخصوصية؟', 'لو في أي نقطة مش واضحة في الخصوصية، اسألني 👇'],
+      notfound: ['أوبس! 🤔 الصفحة دي تاهت مني… بس متقلقش، أوصلك للي محتاجه', 'الصفحة دي مش موجودة 😅 خليني أساعدك تلاقي اللي بتدور عليه'],
+      other: ['محتاج مساعدة؟ أنا هنا 👋']
+    },
+    qs: {
+      home: ['إيه الخدمات اللي بتقدموها؟', 'محتاج موقع لشركتي، أبدأ إزاي؟', 'المشروع بياخد وقت قد إيه؟', 'بتعملوا أنظمة للمحلات والشركات؟'],
+      services: ['أنهي خدمة تناسب نشاطي؟', 'ممكن تعملولي نظام مخصص؟', 'بتقدموا دعم بعد التسليم؟', 'الفرق بين الموقع والنظام إيه؟'],
+      service: ['إيه مميزات ' + S + '؟', S + ' بياخد وقت قد إيه؟', 'ينفع أشوف أمثلة على ' + S + '؟', 'التكلفة بتتحدد إزاي في ' + S + '؟'],
+      about: ['مين ورا Axentro؟', 'بتشتغلوا إزاي من الفكرة للتسليم؟', 'إيه اللي يميزكم؟', 'بتشتغلوا مع عملاء برا مصر؟'],
+      links: ['أسرع طريقة أكلمكم بيها إيه؟', 'فين أشوف شغلكم؟', 'بتردوا إمتى عادةً؟'],
+      privacy: ['بتعملوا إيه ببياناتي؟', 'بياناتي بتتشارك مع حد؟', 'إزاي أطلب مسح بياناتي؟'],
+      notfound: ['ساعدني ألاقي اللي بدور عليه', 'إيه الخدمات اللي عندكم؟'],
+      other: ['إيه الخدمات اللي بتقدموها؟', 'عايز أبدأ مشروع']
+    },
     page: {
       home: ['عندك فكرة مشروع؟ احكيلي عنها وأنا أقولك نبدأ منين ✨', 'محتاج موقع أو نظام لشغلك؟ أنا معاك خطوة بخطوة', '💬 اسألني عن أي خدمة وأنا أوضحهالك في ثواني'],
       services: ['🎯 قولي نوع نشاطك وأنا أرشحلك أنسب حل', 'مش لاقي اللي محتاجه؟ بنعمل حلول مخصصة كمان 🛠️', 'كل خدمة هنا معمولة لمشكلة حقيقية في الشغل… دوس على أي واحدة'],
-      service: ['مهتم بـ' + svcName + '؟ اسألني عن المميزات والمدة المتوقعة ⏱️', 'عايز تعرف ' + svcName + ' هتخدم شغلك إزاي؟ احكيلي عن نشاطك', '💡 عندك سؤال عن ' + svcName + '؟ اسألني على طول'],
-      about: ['عايز تعرف بنشتغل إزاي؟ اسألني عن خطوات التنفيذ 🧩', '🤝 هدفنا نبني حاجة تخدم شغلك فعلاً، مش مجرد شكل حلو'],
-      links: ['👋 كل طرق التواصل معانا هنا… أو كلمني أنا على طول'],
-      privacy: ['عندك أي سؤال عن خصوصية بياناتك؟ اسألني 🔒'],
+      service: ['عايز تعرف ' + S + ' هيخدم شغلك إزاي؟ احكيلي عن نشاطك', '💡 عندك سؤال عن ' + S + '؟ اسألني على طول', '⏱️ عايز تعرف المدة المتوقعة لـ' + S + '؟ اسألني'],
+      about: ['🤝 هدفنا نبني حاجة تخدم شغلك فعلاً، مش مجرد شكل حلو', 'عايز تعرف خطوات شغلنا؟ اسألني 🧩'],
+      links: ['📲 دوس على أي لينك وهتوصلنا على طول', 'لو مستعجل، واتساب أسرع طريقة ⚡'],
+      privacy: ['🔒 لو في جزء مش واضح، اسألني وأشرحهولك ببساطة', 'خصوصيتك تهمنا… أي سؤال أنا موجود'],
+      notfound: ['جرب ترجع للرئيسية أو شوف خدماتنا 👇', 'ممكن اللينك فيه غلطة صغيرة… قولي كنت بتدور على إيه 🔍'],
       other: ['محتاج مساعدة؟ أنا هنا 👋']
     },
     sec: {
@@ -62,29 +93,70 @@
     },
     knock: ['طق طق 👀 لسه هنا؟ لو محتاج مساعدة أنا جاهز', 'ممكن أختصرلك وقت؟ اسألني أي سؤال ⚡', 'خبطت عليك 😄 عندك سؤال عن مشروعك؟'],
     peek: ['بخ! 👀 دوس عليّا', 'أنا هنا… 🙈', 'شايفني؟ 😄'],
-    found: ['لقيتني! 🎉 يلا نبدأ كلام؟', 'مسكتني 😅 تحب أساعدك في إيه؟'],
-    wake: ['أوه! كنت بشحن بطاريتي 🔋 أقدر أساعدك في إيه؟'],
-    exit: ['استنى ثانية! ✋ لو عندك أي سؤال قبل ما تمشي، أنا هنا'],
-    fast: ['براحة شوية 😅 بتدور على حاجة معينة؟ قولي وأنا أوصلك لها'],
-    bottom: ['وصلت للآخر! 🏁 عجبك اللي شفته؟ يلا نتكلم عن مشروعك'],
-    ret: ['رجعت! 👋 كنت مستنيك'],
-    cta: ['👌 الزرار ده هيوصلك لينا على طول']
+    found: ['لقيتني! 🎉 يلا نبدأ كلام؟', 'مسكتني 😅 تحب أساعدك في إيه؟', 'تاداا! 🦾 أنا جاهز، اسألني'],
+    wake: ['أوه! كنت بشحن بطاريتي 🔋 أقدر أساعدك في إيه؟', 'صحيت! ⚡ كنت مستنيك'],
+    exit: ['استنى ثانية! ✋ لو عندك أي سؤال قبل ما تمشي، أنا هنا', 'قبل ما تمشي 👋 ممكن أساعدك في حاجة سريعة؟'],
+    fast: ['براحة! 😵‍💫 دوختني… بتدور على حاجة معينة؟', 'إيه السرعة دي 😅 قولي بتدور على إيه وأنا أوصلك'],
+    bottom: ['وصلت لآخر الصفحة! 🏁 عجبك اللي شفته؟ يلا نتكلم', 'برافو وصلت للآخر 🎉 خطوتك الجاية: كلمنا عن فكرتك'],
+    ret: ['رجعت! 👋 كنت مستنيك', 'أهلاً بيك تاني 😄 كمّل من مكان ما وقفت'],
+    cta: ['👌 الزرار ده هيوصلك لينا على طول', 'دوس وماتترددش 😉'],
+    r: {
+      top: ['🚀 رجعنا لفوق! عايز تروح فين؟', 'طيران لفوق ✈️ لو بتدور على حاجة قولي'],
+      copy: ['📋 نسخت حاجة؟ لو محتاج تفاصيل أكتر اسألني', 'نسخت؟ 👀 شكلها معلومة مهمة… عايز أشرحها أكتر؟'],
+      dark: ['🌙 الوضع الليلي! عيونك هترتاح كده', 'الوضع الغامق شكله أشيك 😎'],
+      light: ['☀️ نورت الدنيا!', 'وضع النهار ☀️ كله واضح كده'],
+      formFocus: ['✍️ بتكتب لنا؟ خد راحتك، ولو محتار في حاجة اسألني', 'اكتب فكرتك ببساطة وإحنا هنفهمك 👌'],
+      formLong: ['شكلها فكرة كبيرة 😄 كمّل، أنا متحمس!', 'كل ما تكتب تفاصيل أكتر، نقدر نساعدك أحسن 💡'],
+      formSend: ['🎉 تمام! بنستلم رسالتك وهنرد عليك في أقرب وقت', 'وصلت 🚀 هنكلمك قريب جداً'],
+      wa: ['💚 يلا على واتساب! مستنيينك', 'واتساب أسرع طريقة ⚡ مستنيينك هناك'],
+      tel: ['📞 هتكلمنا؟ مستنيين مكالمتك', 'اتصل وإحنا معاك 📞'],
+      mail: ['📧 ابعتلنا وهنرد عليك في أقرب وقت', 'إيميلك هيوصلنا على طول 📨'],
+      social: ['📸 هتلاقي شغلنا وأخبارنا هناك… تابعنا!', 'تابعنا عشان تشوف الجديد أول بأول 🔔'],
+      vcf: ['📇 احفظ رقمنا عشان توصلنا في أي وقت'],
+      card: ['👀 {t}… عايز تعرف تفاصيلها؟', 'شكلك مهتم بـ{t} 😉 اسألني عنها'],
+      faq: ['سؤال حلو 👌 لو عندك غيره اسألني', '💡 لو الإجابة مش كفاية، اسألني وأوضحلك أكتر'],
+      offline: ['📡 النت فصل! متقلقش، هستناك لما يرجع'],
+      online: ['📶 النت رجع! يلا نكمل 💪'],
+      right: ['🤫 بتدور على حاجة؟ اسألني أسهل'],
+      closed: ['لو احتجت حاجة تانية، أنا هنا 👋', 'كان كلام حلو 😄 أنا موجود في أي وقت'],
+      lang: ['🌍 هتغير اللغة؟ أنا بتكلم الاتنين 😉']
+    }
   } : {
     name: 'Axentro Assistant', status: 'Online now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
-    chat: 'Start a chat', services: 'See services', ask: 'Ask about ' + svcName,
-    askText: 'I would like to know more about ' + svcName,
-    morning: ['Good morning ☀️ Welcome to Axentro! How can I help?', 'Morning ☕ Got a project idea? Tell me about it'],
-    noon: ['Welcome to Axentro 👋 Got a project in mind?', 'Hi there 👋 Tell me about your business and I\'ll suggest where to start'],
-    evening: ['Good evening 🌙 Planning your project? I\'m here', 'Evening ✨ Ask me about any of our services'],
-    back: ['Welcome back! 😄 Take your time, I\'m here if you need me', 'Good to see you again 👋 How\'s your project idea going?'],
+    chat: 'Start a chat 💬', services: 'See services', home: 'Home 🏠',
+    morning: ['Good morning ☀️ Welcome to Axentro!', 'Morning ☕ Great to have you here'],
+    noon: ['Welcome to Axentro 👋', 'Hi there 👋 Glad you stopped by'],
+    evening: ['Good evening 🌙 Welcome to Axentro', 'Evening ✨ Welcome in'],
+    back: ['Welcome back! 😄 We missed you', 'Good to see you again 👋'],
+    hi: {
+      home: ['I\'m your guide here. Ask me about any service or project idea 👇', 'Tell me about your business and I\'ll suggest where to start 👇'],
+      services: ['All our services in one place. Not sure which one? Ask me 👇', 'Tell me what you do and I\'ll suggest the best fit 👇'],
+      service: ['Looks like you\'re interested in ' + S + ' 👀 Ask me anything', 'This page is all about ' + S + '. Any questions? 👇'],
+      about: ['Want to know us better? Ask me anything about Axentro 👇', 'Here\'s who we are and how we work, and I can fill in the gaps 👇'],
+      links: ['Every way to reach us, in one place 👇 Or just ask me', 'Pick whatever suits you, or talk to me right here 👇'],
+      privacy: ['Your data is safe with us 🔒 Any privacy question?', 'If anything here isn\'t clear, just ask me 👇'],
+      notfound: ['Oops! 🤔 This page wandered off… no worries, I\'ll get you back on track', 'This page doesn\'t exist 😅 Let me help you find what you need'],
+      other: ['Need a hand? I\'m right here 👋']
+    },
+    qs: {
+      home: ['What services do you offer?', 'I need a website for my company. Where do I start?', 'How long does a project take?', 'Do you build systems for shops and companies?'],
+      services: ['Which service fits my business?', 'Can you build a custom system for me?', 'Do you offer support after launch?', 'Website vs. system: what\'s the difference?'],
+      service: ['What are the features of ' + S + '?', 'How long does ' + S + ' take?', 'Can I see examples of ' + S + '?', 'How is the cost of ' + S + ' estimated?'],
+      about: ['Who is behind Axentro?', 'How do you work from idea to launch?', 'What makes you different?', 'Do you work with clients worldwide?'],
+      links: ['What\'s the fastest way to reach you?', 'Where can I see your work?', 'When do you usually reply?'],
+      privacy: ['What do you do with my data?', 'Is my data shared with anyone?', 'How do I ask for my data to be deleted?'],
+      notfound: ['Help me find what I\'m looking for', 'What services do you have?'],
+      other: ['What services do you offer?', 'I want to start a project']
+    },
     page: {
       home: ['Got a project idea? Tell me and I\'ll suggest where to start ✨', 'Need a website or a business system? I\'ll guide you step by step', '💬 Ask me about any service, I\'ll explain it in seconds'],
       services: ['🎯 Tell me your business type and I\'ll suggest the best fit', 'Can\'t find what you need? We build custom solutions too 🛠️', 'Each service solves a real business problem. Tap any of them'],
-      service: ['Interested in ' + svcName + '? Ask me about features and timelines ⏱️', 'Wondering how ' + svcName + ' fits your business? Tell me about it', '💡 Any question about ' + svcName + '? Just ask'],
-      about: ['Curious how we work? Ask me about our process 🧩', '🤝 We build things that actually serve your business'],
-      links: ['👋 All the ways to reach us are here, or just talk to me'],
-      privacy: ['Any question about your data privacy? Ask me 🔒'],
-      other: ['Need help? I\'m right here 👋']
+      service: ['Wondering how ' + S + ' fits your business? Tell me about it', '💡 Any question about ' + S + '? Just ask', '⏱️ Curious about timelines for ' + S + '? Ask me'],
+      about: ['🤝 We build things that actually serve your business', 'Curious about our process? Ask me 🧩'],
+      links: ['📲 Tap any link and you\'ll reach us right away', 'In a hurry? WhatsApp is the fastest ⚡'],
+      privacy: ['🔒 If any part is unclear, ask me and I\'ll explain it simply', 'Your privacy matters to us. Ask me anything'],
+      notfound: ['Try going back home or browse our services 👇', 'Maybe the link has a small typo… tell me what you were looking for 🔍'],
+      other: ['Need a hand? I\'m right here 👋']
     },
     sec: {
       services: ['💡 Not sure which service fits? Tell me about your business', 'Tap any service for details, or ask me if you\'re unsure 😉'],
@@ -96,14 +168,39 @@
     },
     knock: ['Knock knock 👀 Still there? I\'m ready to help', 'Want to save time? Ask me anything ⚡', 'Just checking in 😄 Any question about your project?'],
     peek: ['Boo! 👀 Tap me', 'Over here… 🙈', 'See me? 😄'],
-    found: ['You found me! 🎉 Shall we talk?', 'Caught me 😅 How can I help?'],
-    wake: ['Oh! I was recharging 🔋 How can I help?'],
-    exit: ['Wait a sec! ✋ Any question before you go? I\'m here'],
-    fast: ['Whoa, easy 😅 Looking for something? I\'ll take you there'],
-    bottom: ['You made it to the end! 🏁 Liked what you saw? Let\'s talk'],
-    ret: ['You\'re back! 👋 I was waiting'],
-    cta: ['👌 That button takes you straight to us']
+    found: ['You found me! 🎉 Shall we talk?', 'Caught me 😅 How can I help?', 'Ta-da! 🦾 Ready when you are'],
+    wake: ['Oh! I was recharging 🔋 How can I help?', 'I\'m up! ⚡ Was waiting for you'],
+    exit: ['Wait a sec! ✋ Any question before you go? I\'m here', 'Before you go 👋 can I help with something quick?'],
+    fast: ['Whoa! 😵‍💫 You made me dizzy… looking for something?', 'That was fast 😅 Tell me what you\'re after and I\'ll take you there'],
+    bottom: ['You made it to the end! 🏁 Liked what you saw? Let\'s talk', 'Bravo, you reached the bottom 🎉 Next step: tell us your idea'],
+    ret: ['You\'re back! 👋 I was waiting', 'Welcome back 😄 pick up where you left off'],
+    cta: ['👌 That button takes you straight to us', 'Go ahead, tap it 😉'],
+    r: {
+      top: ['🚀 Back to the top! Where to next?', 'Up we go ✈️ Looking for something?'],
+      copy: ['📋 Copied something? Ask me if you need more details', 'Copied 👀 Must be important… want me to explain more?'],
+      dark: ['🌙 Dark mode! Easier on the eyes', 'Dark mode looks sharp 😎'],
+      light: ['☀️ Let there be light!', 'Light mode ☀️ crisp and clear'],
+      formFocus: ['✍️ Writing to us? Take your time, and ask me if you\'re unsure', 'Just describe your idea simply, we\'ll get it 👌'],
+      formLong: ['Sounds like a big idea 😄 Keep going, I\'m excited!', 'The more details you share, the better we can help 💡'],
+      formSend: ['🎉 Great! We\'re getting your message and will reply soon', 'On its way 🚀 We\'ll be in touch very soon'],
+      wa: ['💚 See you on WhatsApp!', 'WhatsApp is the fastest ⚡ See you there'],
+      tel: ['📞 Calling us? We\'re ready', 'Give us a ring 📞'],
+      mail: ['📧 Send it over, we\'ll reply as soon as we can', 'Your email will reach us right away 📨'],
+      social: ['📸 You\'ll find our work and news there. Follow along!', 'Follow us to catch what\'s new 🔔'],
+      vcf: ['📇 Save our contact so you can reach us anytime'],
+      card: ['👀 {t}… want the details?', 'Interested in {t}? 😉 Ask me about it'],
+      faq: ['Good question 👌 Got another one? Ask me', '💡 If the answer isn\'t enough, ask me for more'],
+      offline: ['📡 You\'re offline! No worries, I\'ll wait'],
+      online: ['📶 Back online! Let\'s continue 💪'],
+      right: ['🤫 Looking for something? Just ask me'],
+      closed: ['If you need anything else, I\'m here 👋', 'Nice chat 😄 I\'m around anytime'],
+      lang: ['🌍 Switching languages? I speak both 😉']
+    }
   };
+  /* legacy names used further down */
+  T.ask = AR ? 'اسأل عن ' + S : 'Ask about ' + S;
+  T.askText = AR ? 'عايز أعرف تفاصيل أكتر عن ' + S : 'I would like to know more about ' + S;
+  var svcName = S;
   var used = {};
   function pick(list) {
     if (!list || !list.length) return '';
@@ -174,7 +271,13 @@
       down: function () { tone(660, 110, .55, 'triangle', .16); tone(330, 60, .6, 'sine', .1, .05); },
       up: function () { [330, 495, 660, 990].forEach(function (f, i) { tone(f, f, .12, 'triangle', .13, i * .07); }); },
       startle: function () { tone(480, 1500, .11, 'square', .06); tone(1500, 720, .12, 'square', .05, .11); },
-      click: function () { tone(1250, 1250, .03, 'square', .05); }
+      click: function () { tone(1250, 1250, .03, 'square', .05); },
+      hmm: function () { tone(300, 250, .18, 'triangle', .12); tone(250, 340, .2, 'triangle', .1, .18); },
+      ding: function () { tone(1760, 1760, .35, 'sine', .14); tone(2640, 2640, .3, 'sine', .07, .02); },
+      love: function () { tone(660, 880, .12, 'sine', .1); tone(990, 1320, .16, 'sine', .09, .12); },
+      melody: function () { [523, 659, 784, 659, 880, 784].forEach(function (f, i) { tone(f, f, .14, 'triangle', .1, i * .16); }); },
+      dizzy: function () { for (var i = 0; i < 4; i++) tone(1400 - i * 200, 1600 - i * 200, .08, 'sine', .07, i * .09); },
+      wow: function () { tone(500, 900, .14, 'sine', .12); tone(900, 1200, .1, 'sine', .08, .14); }
     };
     return {
       play: function (n, a) { if (!ready()) return; try { S[n](a); } catch (e) {} },
@@ -210,6 +313,17 @@
     /* surprise mark */
     '.ax-m-bang{position:absolute;left:62%;top:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 14px/1 Outfit,sans-serif;color:#0b0f05;background:#9fff00;box-shadow:0 0 14px rgba(159,255,0,.7);animation:ax-m-bang 1.1s ease forwards}',
     '@keyframes ax-m-bang{0%{transform:scale(0) rotate(-30deg)}25%{transform:scale(1.25) rotate(8deg)}40%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:translateY(-10px);opacity:0}}',
+    /* emotes */
+    '.ax-m-emo{position:absolute;pointer-events:none;font:800 19px/1 Outfit,system-ui,sans-serif;color:#b9ff4d;text-shadow:0 0 10px rgba(159,255,0,.7);animation:ax-m-emo 1.7s cubic-bezier(.2,.8,.3,1) forwards}',
+    '.ax-m-emo svg{display:block;width:20px;height:20px}',
+    '@keyframes ax-m-emo{0%{transform:translate(0,0) scale(.2);opacity:0}15%{transform:translate(calc(var(--dx,0px)*.2),-8px) scale(1.2);opacity:1}100%{transform:translate(var(--dx,0px),-56px) scale(.95) rotate(var(--r,0deg));opacity:0}}',
+    '.ax-m-emo.bulb{animation:ax-m-bulb 1.8s ease forwards}',
+    '@keyframes ax-m-bulb{0%{transform:scale(0) translateY(10px)}20%{transform:scale(1.3) translateY(-10px)}35%{transform:scale(1) translateY(-8px)}80%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-22px)}}',
+    '.ax-m-orb{position:absolute;width:56px;height:20px;margin:-10px -28px;pointer-events:none;animation:ax-m-fade 1.9s ease forwards}',
+    '.ax-m-orb i{position:absolute;left:50%;top:50%;font:800 12px/1 system-ui;font-style:normal;color:#ffe066;text-shadow:0 0 6px #ffb347;animation:ax-m-orbit 0.75s linear infinite}',
+    '.ax-m-orb i:nth-child(2){animation-delay:-.25s}.ax-m-orb i:nth-child(3){animation-delay:-.5s}',
+    '@keyframes ax-m-orbit{0%{transform:translate(-50%,-50%) rotate(0) translateX(24px) rotate(0) scaleY(2.6)}100%{transform:translate(-50%,-50%) rotate(360deg) translateX(24px) rotate(-360deg) scaleY(2.6)}}',
+    '@keyframes ax-m-fade{0%,80%{opacity:1}100%{opacity:0}}',
     /* boot thrusters */
     '.ax-m-jet{position:absolute;width:13px;height:40px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/22% 22% 78% 78%;transform-origin:50% 0;background:radial-gradient(ellipse 40% 30% at 50% 18%,#fff,rgba(255,255,255,0) 70%),linear-gradient(180deg,#eaffd0 0%,#ffe066 22%,#ff9a1f 52%,rgba(255,80,20,.5) 78%,transparent);filter:drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 12px rgba(255,140,40,.6));animation:ax-m-jet .07s linear infinite alternate;opacity:0;transition:opacity .15s}',
     '.ax-m-jet.on{opacity:1}',
@@ -385,8 +499,35 @@
   function chip(label, fn, alt) {
     var b = document.createElement('button'); b.type = 'button';
     b.className = 'ax-m-chip' + (alt ? ' alt' : ''); b.textContent = label;
-    b.addEventListener('click', function (e) { e.stopPropagation(); Snd.play('click'); hideBubble(); fn(); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); Snd.play('click'); hideBubble(); fn(label); });
     chipsEl.appendChild(b);
+  }
+  var langShown = false;
+  function sendChat(q) {
+    openChat();
+    setTimeout(function () {
+      var t = document.querySelector('.ax-ai-textarea'), b = document.querySelector('.ax-ai-send-btn');
+      if (!t) return;
+      t.value = q; t.dispatchEvent(new Event('input', { bubbles: true }));
+      setTimeout(function () { if (b && !b.disabled) b.click(); else t.focus(); }, 80);
+    }, 450);
+  }
+  function go(href) { setTimeout(function () { location.href = href; }, 120); }
+  /* chips: true/'page' -> two page questions + chat; or an array of [label, fn, alt] */
+  function buildChips(c) {
+    if (Array.isArray(c)) c.forEach(function (x) { chip(x[0], x[1], x[2]); });
+    else if (PAGE === 'notfound') {
+      chip(T.home, function () { go(homeHref); });
+      chip(T.services, function () { go(servicesHref); }, true);
+      chip(pick(T.qs.notfound), function (q) { sendChat(q); }, true);
+    } else {
+      var qs = T.qs[PAGE] || T.qs.other, a = pick(qs), b = pick(qs);
+      if (b === a) b = '';
+      chip(a, function (q) { sendChat(q); });
+      if (b) chip(b, function (q) { sendChat(q); });
+      chip(T.chat, function () { openChat(); }, true);
+    }
+    if (LANG_SWITCH && !langShown) { langShown = true; chip(LANG_SWITCH.label, function () { go(LANG_SWITCH.href); }, true); }
   }
   function openChat(prefill) {
     if (!chatOpen()) fab.click();
@@ -417,11 +558,7 @@
         i = Math.min(chars.length, i + 1); span.textContent = chars.slice(0, i).join('');
         if (i >= chars.length) {
           clearInterval(typing); caret.remove();
-          if (o.chips) {
-            if (o.chips === 'svc') { chip(T.ask, function () { openChat(T.askText); }); chip(T.chat, function () { openChat(); }, true); }
-            else { chip(T.chat, function () { openChat(); }); if (PAGE !== 'services') chip(T.services, function () { location.href = servicesHref; }, true); }
-            placeBubble();
-          }
+          if (o.chips) { buildChips(o.chips); placeBubble(); }
           var ms = o.ms || (o.chips ? 9000 : 5200);
           if (ms > 0) {
             requestAnimationFrame(function () {
@@ -465,7 +602,53 @@
       { transform: 'none' }, { transform: 'translateY(-10px) rotate(-4deg)', offset: .25 },
       { transform: 'translateY(0) rotate(3deg)', offset: .55 }, { transform: 'none' }]);
     play('tilt', 8, 20, { fps: 24, done: idle });
-    setTimeout(function () { say(pick(T.fast)); }, 600);
+  }
+  var HEART = '<svg viewBox="0 0 24 24"><path fill="#ff4f8b" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.4.8-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  var BULB = '<svg viewBox="0 0 24 24" style="width:26px;height:26px;filter:drop-shadow(0 0 8px #ffe066)"><path fill="#ffe066" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><rect x="9" y="18" width="6" height="2.2" rx="1" fill="#cfd3d6"/><rect x="10" y="20.6" width="4" height="1.6" rx=".8" fill="#9aa0a6"/></svg>';
+  function emote(kind) {
+    if (RM) return;
+    /* emotes rise beside the head, clear of the bubble above it */
+    var p = at(.9, .14), i;
+    if (kind === 'love') { Snd.play('love'); for (i = 0; i < 4; i++) (function (i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] - 8 + (Math.random() - .5) * 20, p[1], 1800, { '--dx': ((Math.random() - .5) * 50) + 'px', '--r': ((Math.random() - .5) * 40) + 'deg' }); e.innerHTML = HEART; }, i * 170); })(i); }
+    else if (kind === 'think') { Snd.play('hmm'); ['?', '?', '?'].forEach(function (c, i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] + 6 + i * 8, p[1] + 4, 1800, { '--dx': (10 + i * 10) + 'px', '--r': (i * 12) + 'deg' }); e.textContent = c; e.style.fontSize = (15 + i * 4) + 'px'; }, i * 260); }); }
+    else if (kind === 'idea') { Snd.play('ding'); var e = fxEl('ax-m-emo bulb', p[0] - 6, p[1] - 18, 1900); e.innerHTML = BULB; setTimeout(function () { sparkles(6, .95, .08); }, 260); }
+    else if (kind === 'notes') { ['♪', '♫', '♪', '♬'].forEach(function (c, i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] + (i % 2 ? 14 : -18), p[1] + 10, 1800, { '--dx': ((i % 2 ? 1 : -1) * (14 + i * 6)) + 'px', '--r': ((i % 2 ? 1 : -1) * 20) + 'deg' }); e.textContent = c; }, i * 300); }); }
+    else if (kind === 'wow') { Snd.play('wow'); ['!', '!'].forEach(function (c, i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] - 10 + i * 18, p[1], 1500, { '--dx': ((i ? 1 : -1) * 16) + 'px' }); e.textContent = c; e.style.fontSize = '22px'; }, i * 120); }); }
+    else if (kind === 'dizzy') { Snd.play('dizzy'); var hp = at(.5, .1), o = fxEl('ax-m-orb', hp[0], hp[1], 1950); o.innerHTML = '<i>★</i><i>✦</i><i>★</i>'; }
+  }
+  /* showy moves */
+  function turn() {
+    if (RM) return;
+    Snd.play('whoosh');
+    move('none', 900, 'ease-in-out', [
+      { transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(-6px) scale(.06,1)', offset: .25 },
+      { transform: 'translateY(-8px) scale(-1,1)', offset: .5 }, { transform: 'translateY(-6px) scale(.06,1)', offset: .75 },
+      { transform: 'translateY(0) scale(1,1)' }]).then(function () { if (mode === 'idle') schedule(); });
+  }
+  function wink() { play('tilt', 10, 16, { fps: 20, done: function () { play('tilt', 16, 10, { fps: 20, done: idle }); } }); }
+  function dance() {
+    if (RM) return;
+    play('wave', 8, 34, { fps: 18, done: idle }); emote('notes'); Snd.play('melody');
+    var k = [{ transform: 'none' }];
+    for (var i = 1; i <= 6; i++) k.push({ transform: 'translateX(' + (i % 2 ? -7 : 7) + 'px) translateY(' + (i % 2 ? -5 : 0) + 'px) rotate(' + (i % 2 ? -7 : 7) + 'deg)', offset: i / 7 });
+    k.push({ transform: 'none' });
+    move('none', 1500, 'ease-in-out', k);
+  }
+  function hop() {
+    if (RM || !img.hide) return;
+    mode = 'playing'; fab.classList.remove('ax-m-idle');
+    frame('hide', 31); jets(true); Snd.play('jet', .95);
+    var t1 = Date.now(), sm = setInterval(function () { puff(1, 18); if (Date.now() - t1 > 800) clearInterval(sm); }, 80);
+    move('none', 1250, 'ease-in-out', [
+      { transform: 'none' }, { transform: 'translateY(-46px) rotate(-3deg)', offset: .35 },
+      { transform: 'translateY(-40px) rotate(3deg)', offset: .65 }, { transform: 'none' }]).then(function () {
+      jets(false); Snd.play('thud'); play('hide', 33, 47, { fps: 22, done: idle });
+    });
+  }
+  function showoff() {
+    if (RM || !img.hide) return jump();
+    if (Math.random() < .5) { mode = 'playing'; stop(); fab.classList.remove('ax-m-idle'); flip(ID).then(function () { sparkles(10, .5, .25); idle(); }); }
+    else hop();
   }
   function sleep() {
     if (mode !== 'idle' || chatOpen()) return;
@@ -478,11 +661,11 @@
       } });
     });
   }
-  function wake() {
+  function wake(silent) {
     clearTimeout(timers.hide); clearTimeout(timers.z);
     fab.classList.remove('ax-m-sleep');
     Snd.play('up');
-    play('knock', 38, 47, { fps: 20, done: function () { idle(); say(pick(T.wake), { chips: true, force: !muted }); } });
+    play('knock', 38, 47, { fps: 20, done: function () { idle(); if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
   }
 
   /* hide behind the left screen edge, then peek from it */
@@ -612,10 +795,16 @@
     var visits = 1;
     try { visits = (+localStorage.getItem('axm-v') || 0) + 1; if (first) localStorage.setItem('axm-v', visits); } catch (e) {}
     var h = new Date().getHours();
-    var greet = first && visits > 1 ? pick(T.back) : first ? pick(h >= 5 && h < 12 ? T.morning : h < 17 && h >= 12 ? T.noon : T.evening) : pick(T.page[PAGE]);
-    var chips = PAGE === 'service' ? 'svc' : true;
-    if (RM) { idle(); setTimeout(function () { say(greet, { chips: chips, force: true }); }, 600); return; }
-    if (first || Math.random() < .5) {
+    var hello = visits > 1 ? pick(T.back) : pick(h >= 5 && h < 12 ? T.morning : h >= 12 && h < 17 ? T.noon : T.evening);
+    var greet = (first && PAGE !== 'notfound' ? hello + '\n' : '') + pick(T.hi[PAGE] || T.hi.other);
+    var opts = { chips: true, force: true, ms: 11000 };
+    var after = function () {
+      if (PAGE === 'notfound') { idle(); emote('think'); play('tilt', 6, 34, { done: idle }); setTimeout(function () { say(greet, opts); }, 700); }
+      else wave(greet, opts);
+    };
+    if (RM) { idle(); setTimeout(function () { say(greet, opts); }, 600); return; }
+    var r = Math.random();
+    if (first || PAGE === 'notfound' || r < .4) {
       /* walk out from behind the screen edge */
       setEdge(true); rig.style.transform = curT = poseOff(); drawStill();
       setTimeout(function () {
@@ -624,26 +813,43 @@
         move(ID, 1300, 'cubic-bezier(.3,.7,.4,1)', [
           { transform: o }, { transform: T3(-W * .62, -6, 3), offset: .35 },
           { transform: T3(-W * .3, 0, -2), offset: .55 }, { transform: T3(-W * .08, -5, 2), offset: .78 },
-          { transform: ID }]).then(function () { setEdge(false); wave(greet, { chips: chips, force: true }); });
+          { transform: ID }]).then(function () { setEdge(false); after(); });
       }, 250);
+    } else if (r < .7) {
+      /* lands from above on boot thrusters */
+      var H = fab.offsetHeight, top = -(fab.getBoundingClientRect().top + H + 20);
+      mode = 'playing'; fab.classList.remove('ax-m-idle');
+      frame('hide', 31); rig.style.transform = curT = T3(0, top, 0); jets(true); Snd.play('jet', 1.3);
+      var t1 = Date.now(), sm = setInterval(function () { puff(1, 20); if (Date.now() - t1 > 1200) clearInterval(sm); }, 80);
+      move(ID, 1450, 'cubic-bezier(.2,.7,.35,1)', [
+        { transform: T3(0, top, 0) }, { transform: T3(8, -H * .5, 4), offset: .7 }, { transform: T3(0, -H * .08, -2), offset: .9 }, { transform: ID }
+      ]).then(function () {
+        jets(false); Snd.play('thud');
+        play('hide', 33, 47, { fps: 22, done: function () { idle(); setTimeout(after, 200); } });
+      });
     } else {
       /* pop up from below */
-      play('hide', 22, 47, { fps: 20, done: function () { idle(); say(greet, { chips: chips, force: true }); } });
+      play('hide', 22, 47, { fps: 20, done: function () { idle(); after(); } });
     }
   }
 
-  /* idle scheduler */
+  /* idle scheduler: small life signs, now and then a show */
   function schedule() { later('idle', tick, 2600 + Math.random() * 2600); }
   function tick() {
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct;
     if (quiet > 22000) return sleep();
     var r = Math.random();
-    if (r < .38) blink();
-    else if (r < .56) curious();
-    else if (r < .66) knock(true);
-    else if (r < .74) wave();
-    else if (r < .88) { curious(); setTimeout(function () { say(pick(T.page[PAGE]), { chips: PAGE === 'service' ? 'svc' : r < .8 }); }, 500); }
+    if (r < .3) blink();
+    else if (r < .43) curious();
+    else if (r < .5) knock(true);
+    else if (r < .56) wave();
+    else if (r < .61) { wink(); emote('love'); }
+    else if (r < .65) turn();
+    else if (r < .68) dance();
+    else if (r < .71) hop();
+    else if (r < .75) { emote('idea'); schedule(); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 600); }
+    else if (r < .87) { curious(); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .81 }); }, 500); }
     else schedule();
   }
 
@@ -660,16 +866,38 @@
     cv.style.rotate = Math.max(-5, Math.min(5, dx / 140)) + 'deg';
     if (dx * dx + dy * dy < 200 * 200 && Date.now() - lastCurious > 9000) { lastCurious = Date.now(); curious(); }
   }
-  var lastY = scrollY, lastT = performance.now(), lastStartle = 0, bottomDone = false;
+
+  /* a reaction to something the visitor did: motion and/or emote, then a short line */
+  var cd = {};
+  function react(kind, o) {
+    o = o || {};
+    if (chatOpen() || document.hidden || mode === 'boot') return;
+    var now = Date.now();
+    if (cd[kind] && now - cd[kind] < (o.cool || 20000)) return;
+    cd[kind] = now;
+    var text = pick((T.r && T.r[kind]) || T[kind]);
+    if (o.t) text = text.replace('{t}', o.t);
+    function run() {
+      if (o.act && mode === 'idle') o.act();
+      if (o.emote) emote(o.emote);
+      if (muted && !o.must) return;
+      setTimeout(function () {
+        if (o.must || Date.now() - lastMsg > 3500) say(text, { force: true, chips: o.chips });
+      }, o.act ? 520 : 200);
+    }
+    if (mode === 'sleep') { wake(true); setTimeout(run, 950); } else run();
+  }
+
+  var lastY = scrollY, lastT = performance.now(), maxY = 0;
   function onScroll() {
     activity();
-    var now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT);
-    lastY = scrollY; lastT = now;
-    if (v > 4.5 && now - lastStartle > 25000 && msgCount > 0) { lastStartle = now; startle(); }
+    var now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT), up = scrollY < lastY;
+    lastY = scrollY; lastT = now; maxY = Math.max(maxY, scrollY);
+    if (v > 4.5 && msgCount > 0) react('fast', { act: startle, emote: 'dizzy', cool: 25000 });
     var doc = document.documentElement;
-    if (!bottomDone && scrollY + innerHeight >= doc.scrollHeight - 40 && doc.scrollHeight > innerHeight * 1.6) {
-      bottomDone = true; setTimeout(function () { if (mode === 'idle') jump(pick(T.bottom), { chips: true }); }, 500);
-    }
+    if (scrollY + innerHeight >= doc.scrollHeight - 40 && doc.scrollHeight > innerHeight * 1.6)
+      setTimeout(function () { react('bottom', { act: showoff, chips: true, cool: 90000 }); }, 400);
+    if (up && scrollY < 60 && maxY > innerHeight * 1.5) { maxY = 0; react('top', { act: hop, cool: 60000 }); }
   }
   function watchSections() {
     if (!('IntersectionObserver' in window)) return;
@@ -683,34 +911,90 @@
           if (mode !== 'idle') return;
           var m = pick(T.sec[id]);
           if (id === 'contact') jump(m, { chips: false, force: !muted });
-          else { curious(); setTimeout(function () { say(m, { chips: id === 'services' }); }, 400); }
+          else { curious(); if (id === 'faq') emote('think'); setTimeout(function () { say(m, { chips: id === 'services' || id === 'faq' }); }, 400); }
         }, 1100);
       });
     }, { threshold: .35 });
     Object.keys(T.sec).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
-  var ctaDone = false;
-  function watchCta() {
-    if (!FINE) return;
-    document.addEventListener('mouseover', function (e) {
-      if (ctaDone || mode !== 'idle') return;
-      var a = e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="#contact"],.btn-primary,.floating-wa');
-      if (!a || fab.contains(a)) return;
-      ctaDone = true; curious(); setTimeout(function () { say(pick(T.cta)); }, 300);
+  function cardTitle(card) {
+    var h = card.querySelector('h3,h2,.card-title');
+    if (!h) return '';
+    var parts = h.textContent.split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+    var t = AR ? parts[0] : (parts[1] || parts[0]);
+    return t && t.length > 46 ? t.slice(0, 44) + '…' : t;
+  }
+  function watchActions() {
+    /* links and buttons */
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || fab.contains(e.target) || bub.contains(e.target)) return;
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/wa\.me|whatsapp/i.test(h)) react('wa', { act: wave, emote: 'love', cool: 15000, must: true });
+      else if (/^tel:/i.test(h)) react('tel', { act: wink, emote: 'love', cool: 15000, must: true });
+      else if (/^mailto:/i.test(h)) react('mail', { act: wink, emote: 'love', cool: 15000, must: true });
+      else if (/instagram|tiktok|facebook|linkedin|youtube|x\.com|twitter/i.test(h)) react('social', { act: wave, emote: 'love', cool: 15000 });
+      else if (/\.vcf$/i.test(h)) react('vcf', { act: wink, emote: 'idea', cool: 15000 });
+    }, true);
+    /* hovering a service or feature card */
+    if (FINE) document.addEventListener('mouseover', function (e) {
+      if (mode !== 'idle' || !e.target.closest) return;
+      var card = e.target.closest('.card');
+      if (card) { var t = cardTitle(card); if (t) react('card', { act: curious, t: t, cool: 18000 }); return; }
+      var cta = e.target.closest('a[href*="wa.me"],a[href*="#contact"],.btn-primary,.cta-button,.floating-wa');
+      if (cta && !fab.contains(cta)) react('cta', { act: curious, cool: 60000 });
     }, { passive: true });
+    /* forms (not the chat box) */
+    var typed = 0;
+    document.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (!el.matches || !el.matches('input,textarea,select') || el.closest('#ax-ai-panel')) return;
+      if (el.type === 'hidden' || el.type === 'checkbox' || el.type === 'radio') return;
+      react('formFocus', { act: wink, cool: 180000 });
+    });
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el.matches || !el.matches('textarea,input[type="text"],input:not([type])') || el.closest('#ax-ai-panel')) return;
+      if (el.value.length > 90 && !typed) { typed = 1; react('formLong', { emote: 'wow', cool: 1e9 }); }
+    });
+    document.addEventListener('submit', function (e) {
+      if (e.target.closest && e.target.closest('#ax-ai-panel')) return;
+      react('formSend', { act: showoff, emote: 'love', cool: 30000, must: true });
+    }, true);
+    /* FAQ items opened */
+    document.addEventListener('toggle', function (e) {
+      if (e.target.tagName === 'DETAILS' && e.target.open) react('faq', { act: curious, emote: 'idea', cool: 30000 });
+    }, true);
+    /* copying text */
+    document.addEventListener('copy', function (e) {
+      if (e.target.closest && e.target.closest('#ax-ai-panel')) return;
+      react('copy', { emote: 'idea', act: wink, cool: 30000 });
+    });
+    document.addEventListener('contextmenu', function () { react('right', { emote: 'think', act: curious, cool: 90000 }); });
+    addEventListener('offline', function () { react('offline', { emote: 'think', must: true, cool: 5000 }); });
+    addEventListener('online', function () { react('online', { act: hop, emote: 'love', must: true, cool: 5000 }); });
+    /* theme switch */
+    var themeAt = Date.now() + 2500, lastTheme = document.documentElement.getAttribute('data-theme');
+    new MutationObserver(function () {
+      var th = document.documentElement.getAttribute('data-theme');
+      if (th === lastTheme) return; lastTheme = th;
+      if (Date.now() < themeAt) return;
+      react(th === 'dark' ? 'dark' : 'light', { act: turn, cool: 6000 });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
   var exitDone = false, awayAt = 0, retDone = false, t0 = Date.now();
   function watchExit() {
     if (FINE) document.addEventListener('mouseout', function (e) {
       if (exitDone || e.relatedTarget || e.clientY > 2 || Date.now() - t0 < 8000) return;
-      exitDone = true; if (mode === 'sleep') wake(); else if (mode === 'idle') knock(false);
+      exitDone = true; if (mode === 'sleep') wake(true); else if (mode === 'idle') knock(false);
       setTimeout(function () { say(pick(T.exit), { chips: true, force: !muted }); }, 600);
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { awayAt = Date.now(); return; }
       if (retDone || !awayAt || Date.now() - awayAt < 15000) return;
-      retDone = true; activity();
-      setTimeout(function () { if (mode === 'idle') wave(pick(T.ret), { force: !muted }); }, 400);
+      retDone = true; lastAct = Date.now();
+      setTimeout(function () { if (mode === 'sleep') wake(true); if (mode === 'idle' || mode === 'sleep') { setTimeout(function () { wave(pick(T.ret), { force: !muted }); }, 300); } }, 400);
     });
   }
 
@@ -743,7 +1027,7 @@
     fx = document.createElement('span'); fx.className = 'ax-m-fx';
     rig.appendChild(cv); rig.appendChild(fx);
     edge = document.createElement('div'); edge.className = 'ax-m-edge'; edge.setAttribute('aria-hidden', 'true');
-    bub = document.createElement('div'); bub.className = 'ax-m-bubble'; bub.setAttribute('role', 'status'); bub.setAttribute('aria-live', 'polite');
+    bub = document.createElement('div'); bub.className = 'ax-m-bubble'; bub.dir = AR ? 'rtl' : 'ltr'; bub.setAttribute('role', 'status'); bub.setAttribute('aria-live', 'polite');
     bub.innerHTML = '<button type="button" class="ax-m-snd"></button><button type="button" class="ax-m-x"></button><div class="ax-m-head"><span class="ax-m-av"></span><b></b><i></i></div><p class="ax-m-txt"></p><div class="ax-m-chips"></div><span class="ax-m-bar"></span>';
     bub.querySelector('b').textContent = T.name; bub.querySelector('i').textContent = T.status;
     var x = bub.querySelector('.ax-m-x'); x.textContent = '×'; x.setAttribute('aria-label', T.close);
@@ -775,7 +1059,7 @@
       var warmed = false, warm = function () { if (warmed) return; warmed = true; ['tilt', 'knock'].forEach(load); };
       ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); });
       afterLoad(function () { setTimeout(warm, 6000); });
-      watchSections(); watchCta(); watchExit();
+      watchSections(); watchActions(); watchExit();
     };
     still.src = BASE + 'still.webp';
 
@@ -798,14 +1082,29 @@
       if (bub.classList.contains('show')) placeBubble();
     });
     /* quiet while the chat is open */
-    var mo = new MutationObserver(function () { if (chatOpen()) { hideBubble(); if (mode === 'hidden') found(); } });
+    var wasOpen = false;
+    var mo = new MutationObserver(function () {
+      var open = chatOpen();
+      if (open) { hideBubble(); if (mode === 'hidden') found(); }
+      else if (wasOpen) { lastAct = Date.now(); setTimeout(function () { react('closed', { act: wave, cool: 90000 }); }, 500); }
+      wasOpen = open;
+    });
+    /* close the chat with a click anywhere outside it, or Escape */
+    var closeChat = function () { var p = document.getElementById('ax-ai-panel'), c = p && p.querySelector('.ax-ai-close'); if (c) c.click(); };
+    document.addEventListener('pointerdown', function (e) {
+      if (!chatOpen()) return;
+      var p = document.getElementById('ax-ai-panel');
+      if (p.contains(e.target) || fab.contains(e.target) || bub.contains(e.target)) return;
+      closeChat();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chatOpen()) closeChat(); });
     var watchPanel = function () { var p = document.getElementById('ax-ai-panel'); if (p) mo.observe(p, { attributes: true, attributeFilter: ['class'] }); else setTimeout(watchPanel, 500); };
     watchPanel();
     /* idle for a while -> hide behind the screen edge (also reached through sleep) */
     setInterval(function () {
       if (mode === 'idle' && Date.now() - lastAct > 40000 && !chatOpen()) goHide();
     }, 5000);
-    if (/axm-test/.test(location.search)) window.__axm = { goHide: goHide, peek: peek, found: found, knock: knock, jump: jump, sleep: sleep, wake: wake, startle: startle, say: say, mode: function () { return mode; } };
+    if (/axm-test/.test(location.search)) window.__axm = { goHide: goHide, peek: peek, found: found, knock: knock, jump: jump, sleep: sleep, wake: wake, startle: startle, say: say, emote: emote, turn: turn, dance: dance, hop: hop, wink: wink, showoff: showoff, react: react, mode: function () { return mode; } };
     return true;
   }
   function boot() {
