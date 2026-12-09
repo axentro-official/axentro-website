@@ -47,7 +47,7 @@
 
   /* ---------- copy ---------- */
   var T = AR ? {
-    name: 'مساعد Axentro', status: 'متصل الآن', close: 'إغلاق', sndOn: 'كتم الصوت', sndOff: 'تشغيل الصوت',
+    hush: 'هوووش…', name: 'مساعد Axentro', status: 'متصل الآن', close: 'إغلاق', sndOn: 'كتم الصوت', sndOff: 'تشغيل الصوت',
     chat: 'ابدأ محادثة 💬', services: 'شوف الخدمات', home: 'الرئيسية 🏠',
     morning: ['صباح الخير ☀️ نورت Axentro!', 'صباح الفل ☕ أهلاً بيك في Axentro'],
     noon: ['أهلاً بيك في Axentro 👋', 'نورتنا 👋 أهلاً بيك'],
@@ -122,7 +122,7 @@
       lang: ['🌍 هتغير اللغة؟ أنا بتكلم الاتنين 😉']
     }
   } : {
-    name: 'Axentro Assistant', status: 'Online now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
+    hush: 'Shhhh…', name: 'Axentro Assistant', status: 'Online now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
     chat: 'Start a chat 💬', services: 'See services', home: 'Home 🏠',
     morning: ['Good morning ☀️ Welcome to Axentro!', 'Morning ☕ Great to have you here'],
     noon: ['Welcome to Axentro 👋', 'Hi there 👋 Glad you stopped by'],
@@ -226,9 +226,13 @@
       var d = nb.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       return ac;
     }
-    function arm() { armed = true; var c = ctx(); if (c && c.state === 'suspended') c.resume(); }
-    ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, arm, { passive: true, capture: true }); });
-    function ready() { return on && armed && !document.hidden && ctx() && ac.state === 'running'; }
+    function arm() { armed = true; var c = ctx(); if (c && c.state !== 'running') c.resume(); }
+    /* every gesture that browsers accept as user activation unlocks / re-wakes the audio */
+    ['pointerdown', 'pointerup', 'mousedown', 'click', 'keydown', 'touchend'].forEach(function (ev) { addEventListener(ev, arm, { passive: true, capture: true }); });
+    function activated() { return armed || !!(navigator.userActivation && navigator.userActivation.hasBeenActive); }
+    /* try right away: browsers allow it on sites the visitor already engages with */
+    try { var c0 = ctx(); if (c0) { c0.resume().then(function () { if (c0.state === 'running') armed = true; }).catch(function () {}); c0.onstatechange = function () { if (c0.state !== 'running' && activated() && !document.hidden) c0.resume().catch(function () {}); }; } } catch (e) {}
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && ac && activated()) ac.resume().catch(function () {}); });
     function env(g, t, a, peak, dur) {
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -273,6 +277,10 @@
       startle: function () { tone(480, 1500, .11, 'square', .06); tone(1500, 720, .12, 'square', .05, .11); },
       click: function () { tone(1250, 1250, .03, 'square', .05); },
       shh: function () { hiss(.7, .12, 'highpass', 2500, 0, .6, 0, .2); },
+      hush: function () { /* a whispered "hoooosh" */
+        hiss(.42, .22, 'bandpass', 520, 380, 5, 0, .08); hiss(.42, .12, 'bandpass', 1100, 900, 6, 0, .08);
+        hiss(.75, .2, 'highpass', 2600, 3400, .7, .32, .12);
+      },
       tiptoe: function () { tone(260, 170, .05, 'triangle', .07); },
       hmm: function () { tone(300, 250, .18, 'triangle', .12); tone(250, 340, .2, 'triangle', .1, .18); },
       ding: function () { tone(1760, 1760, .35, 'sine', .14); tone(2640, 2640, .3, 'sine', .07, .02); },
@@ -282,7 +290,14 @@
       wow: function () { tone(500, 900, .14, 'sine', .12); tone(900, 1200, .1, 'sine', .08, .14); }
     };
     return {
-      play: function (n, a) { if (!ready()) return; try { S[n](a); } catch (e) {} },
+      play: function (n, a) {
+        if (!on || document.hidden || !S[n]) return;
+        var c = ctx(); if (!c) return;
+        var run = function () { try { S[n](a); } catch (e) {} };
+        if (c.state === 'running') return run();
+        /* suspended (new page, tab switch...): wake it and still play this sound */
+        if (activated()) c.resume().then(function () { if (c.state === 'running') run(); }).catch(function () {});
+      },
       on: function () { return on; },
       toggle: function () { on = !on; try { localStorage.setItem('axm-sound', on ? 'on' : 'off'); } catch (e) {} if (on) { arm(); S.chime(); } return on; }
     };
@@ -326,6 +341,10 @@
     '.ax-m-orb i:nth-child(2){animation-delay:-.25s}.ax-m-orb i:nth-child(3){animation-delay:-.5s}',
     '@keyframes ax-m-orbit{0%{transform:translate(-50%,-50%) rotate(0) translateX(24px) rotate(0) scaleY(2.6)}100%{transform:translate(-50%,-50%) rotate(360deg) translateX(24px) rotate(-360deg) scaleY(2.6)}}',
     '@keyframes ax-m-fade{0%,80%{opacity:1}100%{opacity:0}}',
+    /* whisper bubble */
+    '.ax-m-say{position:absolute;white-space:nowrap;padding:5px 10px 6px;border-radius:12px 12px 12px 3px;font:700 13px/1.2 Cairo,Outfit,sans-serif;color:#0b0f05;background:#e9ffc9;box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 12px rgba(159,255,0,.35);animation:ax-m-say 1.9s ease forwards;transform-origin:0 100%}',
+    '.ax-m-say::after{content:"";position:absolute;left:6px;top:100%;border:5px solid transparent;border-top-color:#e9ffc9;border-left-color:#e9ffc9}',
+    '@keyframes ax-m-say{0%{transform:scale(.3);opacity:0}12%{transform:scale(1.08);opacity:1}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}',
     /* boot thrusters */
     '.ax-m-jet{position:absolute;width:13px;height:40px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/22% 22% 78% 78%;transform-origin:50% 0;background:radial-gradient(ellipse 40% 30% at 50% 18%,#fff,rgba(255,255,255,0) 70%),linear-gradient(180deg,#eaffd0 0%,#ffe066 22%,#ff9a1f 52%,rgba(255,80,20,.5) 78%,transparent);filter:drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 12px rgba(255,140,40,.6));animation:ax-m-jet .07s linear infinite alternate;opacity:0;transition:opacity .15s}',
     '.ax-m-jet.on{opacity:1}',
@@ -691,7 +710,7 @@
     if (mode === 'hidden' || mode === 'playing' || chatOpen()) return;
     clearTimeout(timers.z); clearTimeout(timers.idle); hideBubble();
     fab.classList.remove('ax-m-sleep', 'ax-m-idle');
-    mode = 'playing'; cv.style.rotate = '0deg';
+    mode = 'playing'; hiding = true; sneakTok++; cv.style.rotate = '0deg';
     setEdge(true);
     drawStill();
     move(poseOff(), 900, 'cubic-bezier(.5,0,.75,0)', [
@@ -701,36 +720,75 @@
     ]).then(function () { mode = 'hidden'; peekShown = false; later('peek', peek, 1400); });
     setTimeout(function () { Snd.play('whoosh'); }, 250);
   }
-  /* after the nap: groggy, checks nobody is watching, tiptoes behind the screen edge */
+  /* real walk cycle from the still pose: legs lift in turn, body bobs and sways */
+  var LEG = { top: .62, l: .28, m: .5, r: .72 };
+  function drawWalk(ph) {
+    var im = still; if (!im) return;
+    var sw = im.naturalWidth, sh = im.naturalHeight, W = cv.width, H = cv.height;
+    var k = Math.min(W / sw, H / sh), w = sw * k, h = sh * k, x0 = (W - w) / 2, y0 = H - h;
+    var s1 = Math.sin(ph), lift = h * .045, dl = Math.max(0, s1) * lift, dr = Math.max(0, -s1) * lift;
+    var stride = w * .018 * Math.cos(ph), bob = (dl + dr) * .45, sway = s1 * .022;
+    var ly = sh * LEG.top, lx = sw * LEG.l, mx = sw * LEG.m, rx = sw * LEG.r, lh = sh - ly;
+    cx.clearRect(0, 0, W, H);
+    cx.save();
+    cx.translate(W / 2, H); cx.rotate(sway); cx.translate(-W / 2, -H);
+    /* legs first (their tops tuck under the hips) */
+    cx.drawImage(im, lx, ly, mx - lx, lh, x0 + lx * k + stride, y0 + ly * k - dl, (mx - lx) * k, lh * k);
+    cx.drawImage(im, mx, ly, rx - mx, lh, x0 + mx * k - stride, y0 + ly * k - dr, (rx - mx) * k, lh * k);
+    /* body: everything except the leg block */
+    cx.beginPath(); cx.rect(0, 0, W, H); cx.rect(x0 + lx * k, y0 + ly * k, (rx - lx) * k, lh * k + 2);
+    cx.clip('evenodd');
+    cx.drawImage(im, 0, 0, sw, sh, x0, y0 - bob, w, h);
+    cx.restore();
+  }
+  var walkRaf = 0, sneakTok = 0, hiding = false;
+  function stopWalk() { if (walkRaf) cancelAnimationFrame(walkRaf); walkRaf = 0; }
+  function curX() { var m = /translate\(([-\d.]+)px/.exec(curT); return m ? +m[1] : 0; }
+  /* walk horizontally to x (px) in ms with sps steps per second, leaning by lean deg */
+  function walkTo(x, ms, sps, lean, tok, stepSound) {
+    return new Promise(function (ok) {
+      stopWalk(); stop();
+      var x0 = curX(), t0 = 0, lastStep = 0;
+      function f(t) {
+        if (tok !== sneakTok) return;
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / ms), ph = (t - t0) / 1000 * sps * Math.PI;
+        var xx = x0 + (x - x0) * p;
+        rig.style.transform = curT = T3(xx, -Math.abs(Math.sin(ph)) * 2, lean);
+        drawWalk(ph);
+        var st = Math.floor(ph / Math.PI);
+        if (st !== lastStep) { lastStep = st; if (stepSound) Snd.play(stepSound); }
+        if (p < 1) walkRaf = requestAnimationFrame(f); else { walkRaf = 0; drawStill(); ok(); }
+      }
+      walkRaf = requestAnimationFrame(f);
+    });
+  }
+  function whisper(text) {
+    var p = at(.78, .02), e = fxEl('ax-m-say', p[0], p[1] - 14, 1950);
+    e.textContent = text; Snd.play('hush');
+  }
+  function playP(n, a, b, fps, tok) { return new Promise(function (ok) { if (tok !== sneakTok) return; play(n, a, b, { fps: fps, done: ok }); }); }
+  function waitP(ms, tok) { return new Promise(function (ok) { setTimeout(function () { if (tok === sneakTok) ok(); }, ms); }); }
+  /* after the nap: wakes up groggy, makes sure nobody is watching, whispers "hoooosh" and walks off behind the edge */
   function sneakHide() {
     if (mode !== 'sleep' || chatOpen()) return;
     clearTimeout(timers.z); clearTimeout(timers.idle);
-    fab.classList.remove('ax-m-sleep'); cv.style.rotate = '0deg';
+    fab.classList.remove('ax-m-sleep', 'ax-m-idle'); cv.style.rotate = '0deg';
     if (RM || !img.tilt) { mode = 'idle'; return goHide(); }
-    mode = 'playing';
+    mode = 'playing'; hiding = true;
+    var tok = ++sneakTok, W = fab.offsetWidth;
     Snd.play('up');
-    play('knock', 38, 47, { fps: 10, done: function () {
-      /* look around: one way, then the other */
-      play('tilt', 8, 22, { fps: 14, done: function () {
-        play('tilt', 22, 8, { fps: 14, done: function () {
-          emote('shh'); setEdge(true);
-          var W = fab.offsetWidth, off = poseOff(), mid = T3(-W * .42, 0, -3), dur = 3400, k = [{ transform: ID }];
-          /* tiptoe: small careful steps with a pause to look back halfway */
-          var steps = [[.08, -.1, -4, -2], [.16, -.18, 0, 2], [.24, -.27, -4, -2], [.32, -.36, 0, 2], [.4, -.42, -3, -3]];
-          steps.forEach(function (st) { k.push({ transform: T3(W * st[1], st[2], st[3]), offset: st[0] }); });
-          k.push({ transform: mid, offset: .62 });
-          k.push({ transform: T3(-W * .5, -4, -4), offset: .72 });
-          k.push({ transform: T3(-W * .64, 0, -2), offset: .8 });
-          k.push({ transform: off });
-          [.08, .24, .4, .72].forEach(function (o) { setTimeout(function () { Snd.play('tiptoe'); }, dur * o); });
-          setTimeout(function () { play('tilt', 8, 18, { fps: 16, done: function () { play('tilt', 18, 8, { fps: 16 }); } }); }, dur * .44);
-          move(off, dur, 'linear', k).then(function () {
-            mode = 'hidden'; peekShown = false; edgeZzz(); later('peek', peek, 6000);
-          });
-        } });
-      } });
-    } });
+    playP('knock', 38, 47, 10, tok)
+      .then(function () { return playP('tilt', 8, 22, 12, tok); })
+      .then(function () { return playP('tilt', 22, 8, 12, tok); })
+      .then(function () { whisper(T.hush); setEdge(true); return waitP(900, tok); })
+      .then(function () { return walkTo(-W * .45, 2300, 2.4, -2, tok, 'tiptoe'); })
+      .then(function () { return playP('tilt', 8, 20, 14, tok); })
+      .then(function () { return playP('tilt', 20, 8, 14, tok); })
+      .then(function () { return walkTo(curXOff(), 2000, 2.6, -3, tok, 'tiptoe'); })
+      .then(function () { rig.style.transform = curT = poseOff(); mode = 'hidden'; peekShown = false; edgeZzz(); later('peek', peek, 6000); });
   }
+  function curXOff() { var r = fab.getBoundingClientRect(); return -(r.width + r.left + 14); }
   function edgeZzz() {
     clearTimeout(timers.ez);
     if (mode !== 'hidden' || RM) return;
@@ -818,10 +876,21 @@
     });
   }
   var stuntN = Math.random() < .5 ? 0 : 1;
+  function liveT() {
+    var m = getComputedStyle(rig).transform, v = m && /matrix\(([^)]+)\)/.exec(m);
+    if (!v) return curT === 'none' ? ID : curT;
+    var a = v[1].split(',').map(parseFloat);
+    return T3(a[4], a[5], Math.atan2(a[1], a[0]) * 180 / Math.PI);
+  }
+  var foundAt = 0;
   function found() {
-    clearTimeout(timers.peek); clearTimeout(timers.ez); stop(); hideBubble();
-    mode = 'playing';
-    var start = curT === 'none' ? ID : curT;
+    clearTimeout(timers.peek); clearTimeout(timers.ez); clearTimeout(timers.hide); clearTimeout(timers.z);
+    sneakTok++; stopWalk(); stop(); hideBubble();
+    var start = liveT();
+    if (rig.getAnimations) rig.getAnimations().forEach(function (an) { an.cancel(); });
+    rig.style.transform = curT = start;
+    fab.classList.remove('ax-m-sleep');
+    hiding = false; mode = 'playing'; foundAt = Date.now();
     var done = function () {
       setEdge(false); idle();
       Snd.play('chatter');
@@ -1112,11 +1181,12 @@
 
     fab.addEventListener('click', function (e) {
       activity();
-      if (mode === 'hidden') { e.stopImmediatePropagation(); e.preventDefault(); found(); }
+      if (hiding || mode === 'hidden') { e.stopImmediatePropagation(); e.preventDefault(); found(); }
+      else if (Date.now() - foundAt < 1600) { e.stopImmediatePropagation(); e.preventDefault(); }
       else hideBubble();
     }, true);
     fab.addEventListener('mouseenter', function () {
-      if (mode === 'hidden' && FINE) { found(); return; }
+      if ((hiding || mode === 'hidden') && FINE) { found(); return; }
       activity(); if (mode === 'idle' && !RM) curious();
     });
     addEventListener('mousemove', onMove, { passive: true });
@@ -1132,7 +1202,7 @@
     var wasOpen = false;
     var mo = new MutationObserver(function () {
       var open = chatOpen();
-      if (open) { hideBubble(); if (mode === 'hidden') found(); }
+      if (open) { hideBubble(); if (hiding || mode === 'hidden') found(); }
       else if (wasOpen) { lastAct = Date.now(); setTimeout(function () { react('closed', { act: wave, cool: 90000 }); }, 500); }
       wasOpen = open;
     });
