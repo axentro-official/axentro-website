@@ -272,6 +272,8 @@
       up: function () { [330, 495, 660, 990].forEach(function (f, i) { tone(f, f, .12, 'triangle', .13, i * .07); }); },
       startle: function () { tone(480, 1500, .11, 'square', .06); tone(1500, 720, .12, 'square', .05, .11); },
       click: function () { tone(1250, 1250, .03, 'square', .05); },
+      shh: function () { hiss(.7, .12, 'highpass', 2500, 0, .6, 0, .2); },
+      tiptoe: function () { tone(260, 170, .05, 'triangle', .07); },
       hmm: function () { tone(300, 250, .18, 'triangle', .12); tone(250, 340, .2, 'triangle', .1, .18); },
       ding: function () { tone(1760, 1760, .35, 'sine', .14); tone(2640, 2640, .3, 'sine', .07, .02); },
       love: function () { tone(660, 880, .12, 'sine', .1); tone(990, 1320, .16, 'sine', .09, .12); },
@@ -582,7 +584,7 @@
       hook: function (f) { if (f === 20 || f === 26) { ripple(.27, .34); Snd.play('glass'); } },
       done: idle
     });
-    if (msg) setTimeout(function () { say(pick(T.knock), { chips: true }); }, 900);
+    if (msg) setTimeout(function () { say(pick(T.knock), { chips: true, force: msg === 'attn' && !muted }); }, 900);
   }
   function wave(msg, o) { play('wave', 0, 47, { done: idle }); setTimeout(function () { Snd.play('chatter'); }, 350); if (msg) setTimeout(function () { say(msg, o); }, 400); }
   function jump(msg, o) {
@@ -614,6 +616,7 @@
     else if (kind === 'idea') { Snd.play('ding'); var e = fxEl('ax-m-emo bulb', p[0] - 6, p[1] - 18, 1900); e.innerHTML = BULB; setTimeout(function () { sparkles(6, .95, .08); }, 260); }
     else if (kind === 'notes') { ['♪', '♫', '♪', '♬'].forEach(function (c, i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] + (i % 2 ? 14 : -18), p[1] + 10, 1800, { '--dx': ((i % 2 ? 1 : -1) * (14 + i * 6)) + 'px', '--r': ((i % 2 ? 1 : -1) * 20) + 'deg' }); e.textContent = c; }, i * 300); }); }
     else if (kind === 'wow') { Snd.play('wow'); ['!', '!'].forEach(function (c, i) { setTimeout(function () { var e = fxEl('ax-m-emo', p[0] - 10 + i * 18, p[1], 1500, { '--dx': ((i ? 1 : -1) * 16) + 'px' }); e.textContent = c; e.style.fontSize = '22px'; }, i * 120); }); }
+    else if (kind === 'shh') { Snd.play('shh'); var sh = fxEl('ax-m-emo', p[0] - 6, p[1], 1900, { '--dx': '6px' }); sh.textContent = '🤫'; sh.style.fontSize = '22px'; }
     else if (kind === 'dizzy') { Snd.play('dizzy'); var hp = at(.5, .1), o = fxEl('ax-m-orb', hp[0], hp[1], 1950); o.innerHTML = '<i>★</i><i>✦</i><i>★</i>'; }
   }
   /* showy moves */
@@ -657,7 +660,7 @@
       Snd.play('down');
       play('knock', 47, 38, { fps: 22, done: function () {
         mode = 'sleep'; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep'); zzz();
-        later('hide', goHide, 26000);
+        later('hide', sneakHide, 7000);
       } });
     });
   }
@@ -697,6 +700,47 @@
       { transform: poseOff() }
     ]).then(function () { mode = 'hidden'; peekShown = false; later('peek', peek, 1400); });
     setTimeout(function () { Snd.play('whoosh'); }, 250);
+  }
+  /* after the nap: groggy, checks nobody is watching, tiptoes behind the screen edge */
+  function sneakHide() {
+    if (mode !== 'sleep' || chatOpen()) return;
+    clearTimeout(timers.z); clearTimeout(timers.idle);
+    fab.classList.remove('ax-m-sleep'); cv.style.rotate = '0deg';
+    if (RM || !img.tilt) { mode = 'idle'; return goHide(); }
+    mode = 'playing';
+    Snd.play('up');
+    play('knock', 38, 47, { fps: 10, done: function () {
+      /* look around: one way, then the other */
+      play('tilt', 8, 22, { fps: 14, done: function () {
+        play('tilt', 22, 8, { fps: 14, done: function () {
+          emote('shh'); setEdge(true);
+          var W = fab.offsetWidth, off = poseOff(), mid = T3(-W * .42, 0, -3), dur = 3400, k = [{ transform: ID }];
+          /* tiptoe: small careful steps with a pause to look back halfway */
+          var steps = [[.08, -.1, -4, -2], [.16, -.18, 0, 2], [.24, -.27, -4, -2], [.32, -.36, 0, 2], [.4, -.42, -3, -3]];
+          steps.forEach(function (st) { k.push({ transform: T3(W * st[1], st[2], st[3]), offset: st[0] }); });
+          k.push({ transform: mid, offset: .62 });
+          k.push({ transform: T3(-W * .5, -4, -4), offset: .72 });
+          k.push({ transform: T3(-W * .64, 0, -2), offset: .8 });
+          k.push({ transform: off });
+          [.08, .24, .4, .72].forEach(function (o) { setTimeout(function () { Snd.play('tiptoe'); }, dur * o); });
+          setTimeout(function () { play('tilt', 8, 18, { fps: 16, done: function () { play('tilt', 18, 8, { fps: 16 }); } }); }, dur * .44);
+          move(off, dur, 'linear', k).then(function () {
+            mode = 'hidden'; peekShown = false; edgeZzz(); later('peek', peek, 6000);
+          });
+        } });
+      } });
+    } });
+  }
+  function edgeZzz() {
+    clearTimeout(timers.ez);
+    if (mode !== 'hidden' || RM) return;
+    if (curT === poseOff()) {
+      var r = fab.getBoundingClientRect(), e = document.createElement('span');
+      e.className = 'ax-m-z'; e.textContent = 'z'; e.style.position = 'fixed'; e.style.zIndex = '9999';
+      e.style.left = '10px'; e.style.top = (r.top + r.height * .25) + 'px'; e.style.fontSize = (12 + Math.random() * 7) + 'px';
+      document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2700);
+    }
+    timers.ez = setTimeout(edgeZzz, 1100);
   }
   function peek() {
     if (mode !== 'hidden') return;
@@ -775,7 +819,7 @@
   }
   var stuntN = Math.random() < .5 ? 0 : 1;
   function found() {
-    clearTimeout(timers.peek); stop(); hideBubble();
+    clearTimeout(timers.peek); clearTimeout(timers.ez); stop(); hideBubble();
     mode = 'playing';
     var start = curT === 'none' ? ID : curT;
     var done = function () {
@@ -838,11 +882,13 @@
   function tick() {
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct;
-    if (quiet > 22000) return sleep();
+    if (quiet > 24000) return sleep();
+    /* nobody is doing anything: knock on the glass to get attention (twice), then nap */
+    if (quiet > 7000 && knocks < 2 && Date.now() - lastKnock > 7500) { knocks++; lastKnock = Date.now(); return knock('attn'); }
     var r = Math.random();
     if (r < .3) blink();
     else if (r < .43) curious();
-    else if (r < .5) knock(true);
+    else if (r < .47) knock(true);
     else if (r < .56) wave();
     else if (r < .61) { wink(); emote('love'); }
     else if (r < .65) turn();
@@ -854,8 +900,9 @@
   }
 
   /* activity, cursor and page awareness */
+  var knocks = 0, lastKnock = 0;
   function activity() {
-    lastAct = Date.now();
+    lastAct = Date.now(); knocks = 0;
     if (mode === 'sleep') wake();
   }
   var lastCurious = 0;
