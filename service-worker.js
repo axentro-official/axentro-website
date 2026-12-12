@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v38-clips';
+const CACHE_VERSION = 'axentro-v39-clips';
 const PRECACHE_URLS = [
   '/',
   '/en/',
