@@ -227,7 +227,7 @@
 
   /* ---------- sound (synthesised, no files) ---------- */
   var Snd = (function () {
-    var ac = null, out = null, nb = null, on = true, unlocked = false;
+    var ac = null, out = null, nb = null, on = true;
     try { on = localStorage.getItem('axm-sound') !== 'off'; } catch (e) {}
     /* the context is created only inside a real user gesture, so browsers never leave it suspended */
     function make() {
@@ -240,14 +240,12 @@
       var d = nb.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       return ac;
     }
+    /* only a real user gesture creates or resumes the context; resume() from a timer just logs a warning */
     function unlock() {
       var c = make(); if (!c) return;
-      if (c.state !== 'running') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-      try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
-      unlocked = true;
+      if (c.state === 'suspended') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
     }
-    ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { addEventListener(ev, unlock, { passive: true, capture: true }); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && ac && unlocked) ac.resume().catch(function () {}); });
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) { addEventListener(ev, unlock, { passive: true, capture: true }); });
 
     function env(g, t, a, peak, dur) {
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a);
@@ -307,10 +305,8 @@
     };
     return {
       play: function (n, a) {
-        if (!on || document.hidden || !S[n] || !ac || !unlocked) return;
-        var run = function () { try { S[n](a); } catch (e) {} };
-        if (ac.state === 'running') return run();
-        ac.resume().then(function () { if (ac.state === 'running') run(); }).catch(function () {});
+        if (!on || document.hidden || !S[n] || !ac || ac.state !== 'running') return;
+        try { S[n](a); } catch (e) {}
       },
       on: function () { return on; },
       toggle: function () { on = !on; try { localStorage.setItem('axm-sound', on ? 'on' : 'off'); } catch (e) {} if (on) { unlock(); if (ac && ac.state === 'running') S.chime(); } return on; }
@@ -320,12 +316,10 @@
   var CSS = [
     '.ax-ai-fab::before{display:none!important}',
     '.ax-ai-fab{background:transparent!important;border:0!important;box-shadow:none!important}',
-    '.ax-m-rig{position:relative;width:100%;height:100%;transform-origin:50% 100%;will-change:transform}',
-    '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:filter .6s ease;transform-origin:50% 100%}',
-    '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:filter .6s ease;transform-origin:50% 100%}',
+    /* no CSS filter on the canvas: a drop-shadow turned the sprite's semi-transparent edges into a grey box */
+    '.ax-m-rig{position:relative;width:100%;height:100%;transform-origin:50% 100%;will-change:transform;transition:transform .8s cubic-bezier(.3,.7,.2,1)}',
+    '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;transform-origin:50% 100%}',
     '@keyframes ax-m-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.012)}}',
-    '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:filter .6s ease;transform-origin:50% 100%}',
-    '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:filter .6s ease;transform-origin:50% 100%}',
     '.ax-m-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}',
     /* glass ripple from the knock */
     /* sparkles */
@@ -381,7 +375,7 @@
   ].join('');
 
   /* ---------- state ---------- */
-  var fab, rig, cv, cx, fx, tab, bub, txtEl, chipsEl, barEl;
+  var fab, rig, cv, cx, fx, bub, txtEl, chipsEl, barEl;
   var img = {}, wait = {};
   var mode = 'boot';           // boot | idle | playing | sleep | hidden
   var raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
@@ -581,12 +575,31 @@
     fab.classList.remove('ax-m-sleep'); mode = 'idle';
     clip('sneak', { keep: true, force: true, done: function () {
       if (mode !== 'playing') return;
-      mode = 'hidden'; hiddenAt = Date.now(); clear(); tab.classList.add('on');
+      mode = 'hidden'; hiddenAt = Date.now();
+      /* behind the screen edge: the body slides out of view and only a head peeks now and then */
+      drawIdle(); setTuck(false);
+      later('peek', peek, 5000 + Math.random() * 4000);
     } });
   }
+  /* how far the rig slides left (px). Tucked hides him; peek shows the head for a moment */
+  function setTuck(peeking) {
+    var r = fab.getBoundingClientRect(), away = r.left + fab.offsetWidth * .75;
+    rig.style.transform = away > 0 ? 'translateX(' + (-away * (peeking ? .42 : 1)).toFixed(1) + 'px)' : '';
+  }
+  function peek() {
+    if (mode !== 'hidden' || chatOpen()) return;
+    setTuck(true);
+    if (!muted && Math.random() < .5) say(pick(T.peek), { force: false });
+    later('peek', function () {
+      if (mode !== 'hidden') return;
+      setTuck(false);
+      later('peek', peek, 16000 + Math.random() * 14000);
+    }, 2600);
+  }
+  /* one tap brings him back out from behind the edge */
   function found() {
-    clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); hideBubble();
-    tab.classList.remove('on'); fab.classList.remove('ax-m-sleep');
+    clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.peek); hideBubble();
+    fab.classList.remove('ax-m-sleep'); setTuck(false);
     mode = 'idle'; foundAt = Date.now();
     clip('walkin', { force: true, at: [[.58, function () { say(pick(T.found), { chips: true, force: true }); }]] });
   }
@@ -616,36 +629,40 @@
 
   /* idle scheduler: small life signs, now and then a hint */
   var knocks = 0, lastKnock = 0, impatient = false, scrollHinted = false, lastIdleClip = '';
-  var PAGEIDLE = {
-    home: ['look', 'present', 'wait', 'amazed'], services: ['search', 'present', 'look', 'think'], service: ['coin', 'present', 'look', 'think'],
-    about: ['read', 'look', 'present'], links: ['phone', 'mail', 'wait'], privacy: ['guard', 'read', 'look'], notfound: ['shrug', 'look', 'think'], other: ['look', 'wait']
-  };
+  /* clips with no click or event behind them: they rotate while he stands, reads or the visitor scrolls */
+  var IDLE_POOL = ['look', 'present', 'wait', 'amazed', 'read', 'think', 'search', 'coin', 'guard', 'shrug', 'listen', 'beckon', 'type', 'bow'];
+  var bag = [];
+  /* shuffled rounds: every clip plays once per round, and never the same clip twice in a row */
   function nextIdle() {
-    var l = PAGEIDLE[PAGE] || PAGEIDLE.other, c = l[Math.floor(Math.random() * l.length)];
-    if (c === lastIdleClip) c = l[(l.indexOf(c) + 1) % l.length];
+    if (!bag.length) {
+      bag = IDLE_POOL.slice();
+      for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+    }
+    var c = bag.pop();
+    if (c === lastIdleClip && bag.length) { bag.unshift(c); c = bag.pop(); }
     return (lastIdleClip = c);
   }
-  function schedule() { later('idle', tick, 6500 + Math.random() * 5500); }
+  function schedule() { later('idle', tick, 4500 + Math.random() * 3500); }
   function tick() {
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct, doc = document.documentElement;
-    if (quiet > 26000) return sleep();
+    if (quiet > 90000) return sleep();
     if (quiet > 17000 && !impatient) { impatient = true; return go('impatient'); }
     if (quiet > 8500 && knocks < 1 && Date.now() - lastKnock > 8000) { knocks++; lastKnock = Date.now(); return knock('attn'); }
     if (!scrollHinted && PAGE !== 'notfound' && scrollY < 40 && doc.scrollHeight > innerHeight * 1.8 && Date.now() - t0 > 12000 && quiet > 4000) {
       scrollHinted = true; return react('scroll', { clip: 'down', cool: 1e9 });
     }
     var r = Math.random();
-    if (r < .45) go(nextIdle());
-    else if (r < .62) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
-    else if (r < .8) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .7 }); }, 1500); }
+    if (r < .7) go(nextIdle());
+    else if (r < .8) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
+    else if (r < .9) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .85 }); }, 1500); }
     else schedule();
   }
 
   function activity() {
     lastAct = Date.now(); knocks = 0; impatient = false;
+    /* a hidden mascot only comes back on a tap (see the click handler), not on every mouse move */
     if (mode === 'sleep') wake();
-    else if (mode === 'hidden' && Date.now() - hiddenAt > 30000 && Date.now() - foundAt > 5000) found();
   }
   function onMove() { activity(); }
 
@@ -812,9 +829,7 @@
     rig = document.createElement('span'); rig.className = 'ax-m-rig'; rig.setAttribute('aria-hidden', 'true');
     cv = document.createElement('canvas'); cv.className = 'ax-mascot-cv'; cx = cv.getContext('2d');
     fx = document.createElement('span'); fx.className = 'ax-m-fx';
-    tab = document.createElement('span'); tab.className = 'ax-m-tab';
-    tab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
-    rig.appendChild(cv); rig.appendChild(fx); rig.appendChild(tab);
+    rig.appendChild(cv); rig.appendChild(fx);
     bub = document.createElement('div'); bub.className = 'ax-m-bubble'; bub.dir = AR ? 'rtl' : 'ltr'; bub.setAttribute('role', 'status'); bub.setAttribute('aria-live', 'polite');
     bub.innerHTML = '<button type="button" class="ax-m-snd"></button><button type="button" class="ax-m-x"></button><div class="ax-m-head"><span class="ax-m-av"></span><b></b><i></i></div><p class="ax-m-txt"></p><div class="ax-m-chips"></div><span class="ax-m-bar"></span>';
     bub.querySelector('b').textContent = T.name; bub.querySelector('i').textContent = T.status;
@@ -859,7 +874,6 @@
       else hideBubble();
     }, true);
     fab.addEventListener('mouseenter', function () {
-      if (mode === 'hidden' && FINE) { found(); return; }
       activity();
       if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 45000) { lastShy = Date.now(); go('shy'); }
     });
