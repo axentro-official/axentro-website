@@ -4,7 +4,7 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 15;
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 16;
   var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"fly":{"n":96,"cols":11,"cw":259,"ch":328,"box":[0,212,720,1122]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"peek2":{"n":57,"cols":10,"cw":63,"ch":109,"box":[136,453,310,755]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"walkoff":{"n":37,"cols":7,"cw":180,"ch":266,"box":[0,422,500,1160]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
@@ -117,6 +117,7 @@
     knock: ['لسه معايا؟ لو عندك سؤال أنا جاهز', 'أقدر أوفر عليك وقت: اسألني أي سؤال عن مشروعك', 'عندك فكرة؟ احكيلي عنها في سطر'],
     watch: ['هبص كده… حد شايفني؟ 👀', 'محدش واخد باله… هستخبى شوية', 'هشش… هروح أريّح ورا الشاشة'],
     peek: ['أنا هنا… دوس عليّا', 'بتدور عليّا؟ 👀', 'لسه موجود، دوس وأرجع'],
+    tapme: ['أنا هنا 👋 اضغط عليّا ونكمل', 'اضغط عليّا وأرجع أساعدك على طول', 'محتاجني؟ اضغط عليّا'],
     found: ['لقيتني! 😄 تحب أساعدك في إيه؟', 'مسكتني! يلا نكمل، اسألني اللي إنت عايزه', 'رجعت ومعاك. نبدأ؟'],
     wake: ['صحيت! أقدر أساعدك في إيه؟', 'أهلاً، كنت بريّح شوية. اسألني أي حاجة'],
     exit: ['قبل ما تمشي: لو عندك سؤال، أنا هنا', 'ممكن أساعدك في حاجة سريعة قبل ما تمشي؟'],
@@ -198,6 +199,7 @@
     knock: ['Still there? I\'m ready if you have a question', 'I can save you time: ask me anything about your project', 'Have an idea? Describe it in one line'],
     watch: ['Let me check… is anyone watching? 👀', 'Nobody\'s looking… time for a quick break', 'Shh… I\'ll rest behind the screen'],
     peek: ['Still here… tap me', 'Looking for me? 👀', 'Tap and I\'ll come right back'],
+    tapme: ['I\'m right here 👋 Tap me to continue', 'Tap me and I\'ll be right with you', 'Need me? Just tap me'],
     found: ['You found me! 😄 How can I help?', 'Caught me! Ask me anything', 'I\'m back. Shall we start?'],
     wake: ['I\'m up! How can I help?', 'Hello again. Ask me anything'],
     exit: ['Before you go: any questions? I\'m here', 'Can I help with something quick before you leave?'],
@@ -349,6 +351,8 @@
     '.ax-m-rig{position:relative;width:100%;height:100%;transform-origin:50% 100%;will-change:transform;transition:transform .8s cubic-bezier(.3,.7,.2,1)}',
     '.ax-mascot-cv{display:block;position:absolute;bottom:0;max-width:none!important;pointer-events:none;transform-origin:50% 100%}',
     '@keyframes ax-m-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.012)}}',
+    '.ax-m-sleep .ax-mascot-cv{animation:ax-m-breathe 3.6s ease-in-out infinite}',
+    '@media (prefers-reduced-motion:reduce){.ax-m-sleep .ax-mascot-cv{animation:none}}',
     '.ax-m-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}',
     /* glass ripple from the knock */
     /* sparkles */
@@ -556,6 +560,8 @@
   function say(text, o) {
     o = o || {};
     if (!text || chatOpen() || document.hidden) return false;
+    /* asleep or hiding: silent, except the "tap me" hint and the one line on his way out */
+    if ((asleep || away) && !o.tapme && !o.story) return false;
     /* quick = hover narration: replaces the text at once, skips the queue, no chime (the visitor closed the bubble -> stays quiet) */
     if (o.quick) { if (muted) return false; hvAt = Date.now(); }
     /* while the visitor is hovering things, other lines wait so they don't cut the explanation off */
@@ -614,12 +620,11 @@
   function sleep() {
     if (mode !== 'idle' || chatOpen()) return;
     hideBubble();
-    clip('yawn', { keep: true, done: function () {
+    clip('yawn', { keep: true, to: 60, done: function () {
       if (mode !== 'playing') return;
       asleep = true; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep');
-      /* asleep: the last second of the yawn (robot asleep, floating z's) plays back and forth, so the z's
-         keep the same size as in the yawn before and the wake after */
-      var n = CL.yawn.n; clip('yawn', { from: n - 14, loop: true, speed: .55 });
+      /* asleep: the yawn stops on frame 60 (eyes closed, before any z appears); the wake clip starts
+         from its frame 10, the same closed-eye pose, so nothing jumps and no z letters show */
       later('hide', sneakAway, 14000);
     } });
   }
@@ -627,7 +632,7 @@
     asleep = false; clearTimeout(timers.hide); clearTimeout(timers.z);
     fab.classList.remove('ax-m-sleep');
     mode = 'idle';
-    clip('wake', { force: true, done: function () { if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
+    clip('wake', { force: true, from: 10, done: function () { if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
   }
   var EDGE = CL.edgeout ? CL.edgeout.box[0] + 4 : 140;
   function sneakAway() {
@@ -637,7 +642,7 @@
     fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
     ['look', 'walkoff', 'peek2', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
     var step = function (id, o) { return function () { if (away) clip(id, o); }; };
-    clip('wake', { force: true, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, ms: 3200 }); }]], done: function () {
+    clip('wake', { force: true, from: 10, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, story: true, ms: 3200 }); }]], done: function () {
       if (!away) return;
       /* he turns and walks to the LEFT, off the screen, behind the thin green line (video "Robot walks and peeks") */
       showEdge(true);
@@ -668,7 +673,7 @@
   function peek() {
     if (!away) return;
     if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 5000);
-    if (!muted && Math.random() < .4 && Date.now() - lastMsg > 25000) setTimeout(function () { if (away) say(pick(T.peek), { force: true, ms: 3400 }); }, 1400);
+    if (!muted && Math.random() < .4 && Date.now() - lastMsg > 25000) setTimeout(function () { if (away) say(pick(T.tapme), { force: true, tapme: true, ms: 3400 }); }, 1400);
     var back = function () { if (!away) return; mode = 'hidden'; clear(); later('peek', peek, 9000 + Math.random() * 8000); };
     if (peekN++ % 3 !== 2) return clip('peek2', { keep: true, force: true, done: back });
     clip('edgepeek', { keep: true, force: true, done: function () {
@@ -759,7 +764,6 @@
   function activity() {
     lastAct = Date.now(); knocks = 0; impatient = false; tiptoed = false;
     /* a hidden mascot only comes back on a tap (see the click handler), not on every mouse move */
-    if (asleep) wake();
   }
   function onMove() { activity(); }
 
@@ -780,7 +784,8 @@
       if (muted && !o.must) return;
       say(text, { force: true, chips: o.chips });
     }
-    if (asleep) { wake(true); setTimeout(run, 1500); } else run();
+    if (asleep) return;
+    run();
   }
 
   var lastY = scrollY, lastT = performance.now(), maxY = 0, bottomY = -1;
@@ -927,8 +932,13 @@
     return null;
   }
   var hvEl = null, hvT = 0, hvAt = 0, hvLast = '', hvClipAt = 0;
+  var tapAt = 0;
   function narrate(e) {
-    if (!e.target.closest || chatOpen() || away || asleep || mode === 'boot') return;
+    if (!e.target.closest || chatOpen() || mode === 'boot') return;
+    if (away || asleep) {
+      if (Date.now() - tapAt > 7000 && describe(e.target)) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); }
+      return;
+    }
     var d = describe(e.target);
     var key = d && d[0];
     if (!d || key === hvLast) return;
@@ -1022,7 +1032,7 @@
     if (FINE) document.addEventListener('mouseout', function (e) {
       if (exitDone || e.relatedTarget || e.clientY > 2 || Date.now() - t0 < 8000 || chatOpen()) return;
       exitDone = true;
-      if (asleep) wake(true); else go('bye');
+      if (asleep) return; go('bye');
       setTimeout(function () { say(pick(T.exit), { chips: true, force: !muted }); }, 900);
     });
     document.addEventListener('visibilitychange', function () {
@@ -1031,7 +1041,7 @@
       retDone = true; lastAct = Date.now();
       setTimeout(function () {
         if (away) return;
-        if (asleep) wake(true);
+        if (asleep) return;
         else if (Math.random() < .5) go('hello'); else go('hide', { rev: true });
         setTimeout(function () { say(pick(T.ret), { force: !muted }); }, 1500);
       }, 400);
@@ -1106,11 +1116,13 @@
     fab.addEventListener('click', function (e) {
       activity();
       if (away) { e.stopImmediatePropagation(); e.preventDefault(); found(); }
+      else if (asleep) { e.stopImmediatePropagation(); e.preventDefault(); wake(); }
       else if (Date.now() - foundAt < 1600) { e.stopImmediatePropagation(); e.preventDefault(); }
       else hideBubble();
     }, true);
     fab.addEventListener('mouseenter', function () {
       activity();
+      if ((asleep || away) && Date.now() - tapAt > 7000) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); return; }
       if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 30000) { lastShy = Date.now(); go(Math.random() < .5 ? 'shy' : 'tilt'); }
     });
     addEventListener('mousemove', onMove, { passive: true });
