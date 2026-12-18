@@ -4,8 +4,8 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 13;
-  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 14;
+  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"fly":{"n":96,"cols":11,"cw":259,"ch":328,"box":[0,212,720,1122]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
   /* sounds tied to moments of a clip: [fraction of the clip, sound] */
@@ -17,7 +17,11 @@
     heart: [[.3, 'love']], dance: [[.1, 'melody']], clap: [[.2, 'sparkle']], spin: [[.2, 'whoosh']], flip: [[.18, 'whoosh'], [.7, 'thud']],
     amazed: [[.2, 'wow']], sad: [[.2, 'down']], bow: [[.25, 'swish']], highfive: [[.3, 'pop']], mail: [[.35, 'swish']], coin: [[.25, 'ding']], present: [[.15, 'chime']],
     celebrate: [[.1, 'sparkle'], [.16, 'pop'], [.3, 'sparkle']], hello: [[.25, 'chatter']], tilt: [[.3, 'hmm']],
-    edgeout: [[.1, 'tiptoe'], [.35, 'tiptoe'], [.6, 'hush']], edgepeek: [[.3, 'pop']], hide: [[.3, 'swish']], hint: [[.4, 'pop']], nod: [[.3, 'pop']]
+    edgeout: [[.1, 'tiptoe'], [.35, 'tiptoe'], [.6, 'hush']], edgepeek: [[.3, 'pop']], hide: [[.3, 'swish']], hint: [[.4, 'pop']], nod: [[.3, 'pop']],
+    /* every clip makes a small sound, so the visitor hears that sound is on */
+    look: [[.25, 'hmm']], present: [[.15, 'chime']], wait: [[.4, 'hmm']], read: [[.3, 'swish']], search: [[.25, 'whoosh']], listen: [[.3, 'pop']], point: [[.3, 'pop']],
+    beckon: [[.3, 'chatter']], type: [[.15, 'tiptoe'], [.3, 'tiptoe'], [.45, 'tiptoe']], guard: [[.3, 'swish']], phone: [[.25, 'ding']], down: [[.35, 'pop']], shrug: [[.35, 'hmm']],
+    decline: [[.3, 'down']], bye: [[.3, 'chatter']], walkin2: [], fly: [[.12, 'whoosh'], [.3, 'whoosh'], [.5, 'sparkle'], [.85, 'thud']]
   };
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(pointer: fine)').matches;
@@ -240,6 +244,7 @@
     return s;
   }
   /* extra lines for the new reactions */
+  T.r.flyup = AR ? ['طالع معاك لفوق 🚀', 'رحلة سريعة لفوق! تحب أوصلك لقسم معين؟'] : ['Flying up with you 🚀', 'Quick trip up! Want me to take you somewhere?'];
   T.r.scroll = AR ? ['كمّل لتحت، فيه تفاصيل أكتر 👇', 'التفاصيل المهمة تحت، كمّل'] : ['Keep scrolling, there\'s more below 👇', 'The key details are further down'];
 
   /* ---------- sound (synthesised, no files) ---------- */
@@ -263,8 +268,11 @@
       if (e && !e.isTrusted) return;
       if (navigator.userActivation && !navigator.userActivation.isActive) return;
       var c = make(); if (!c) return;
-      if (c.state === 'suspended') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      var hi = function () { if (!greeted && on && c.state === 'running') { greeted = true; try { S.chime(); } catch (er) {} } };
+      if (c.state === 'suspended') { try { var p = c.resume(); if (p && p.then) p.then(hi, function () {}); } catch (e) {} }
+      else hi();
     }
+    var greeted = false;
     ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) { addEventListener(ev, unlock, { passive: true, capture: true }); });
 
     function env(g, t, a, peak, dur) {
@@ -321,7 +329,8 @@
       love: function () { tone(660, 880, .12, 'sine', .1); tone(990, 1320, .16, 'sine', .09, .12); },
       melody: function () { [523, 659, 784, 659, 880, 784].forEach(function (f, i) { tone(f, f, .14, 'triangle', .1, i * .16); }); },
       dizzy: function () { for (var i = 0; i < 4; i++) tone(1400 - i * 200, 1600 - i * 200, .08, 'sine', .07, i * .09); },
-      wow: function () { tone(500, 900, .14, 'sine', .12); tone(900, 1200, .1, 'sine', .08, .14); }
+      wow: function () { tone(500, 900, .14, 'sine', .12); tone(900, 1200, .1, 'sine', .08, .14); },
+      tick: function () { tone(2200, 2400, .045, 'sine', .035); }
     };
     return {
       play: function (n, a) {
@@ -356,10 +365,12 @@
     '[data-theme="light"] .ax-m-snd{color:rgba(21,21,26,.5)}',
     '.ax-m-head{padding-inline-end:44px!important}',
     /* screen edge he hides behind */
-    '.ax-m-edge{position:fixed;left:0;width:9px;height:250px;z-index:9999;pointer-events:none;border-radius:0 8px 8px 0;background:linear-gradient(180deg,transparent,rgba(16,22,10,.92) 14%,rgba(16,22,10,.92) 86%,transparent);box-shadow:inset -2px 0 0 rgba(159,255,0,.85),3px 0 14px rgba(159,255,0,.35);opacity:0;transform:translateX(-100%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.3,1.1),bottom .5s ease}',
-    '.ax-m-edge::after{content:"";position:absolute;right:-1px;top:18%;height:18%;width:2px;background:#eaffc7;filter:blur(1px);animation:ax-m-scan 2.8s ease-in-out infinite}',
-    '.ax-m-edge.on{opacity:1;transform:none}',
-    '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,rgba(255,255,255,.95) 14%,rgba(255,255,255,.95) 86%,transparent);box-shadow:inset -2px 0 0 #6bb300,3px 0 12px rgba(77,124,15,.3)}',
+    '.ax-m-edge{position:fixed;left:0;width:3px;height:260px;z-index:9999;pointer-events:none;border-radius:0 3px 3px 0;background:linear-gradient(180deg,transparent,#b6ff3d 14%,#9fff00 50%,#b6ff3d 86%,transparent);box-shadow:0 0 10px 1px rgba(159,255,0,.75),0 0 26px 4px rgba(159,255,0,.3);opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.9,.3,1.1),bottom .5s ease}',
+    '.ax-m-edge.on{opacity:1;transform:none;animation:ax-m-glow 2.6s ease-in-out infinite}',
+    '@keyframes ax-m-glow{50%{box-shadow:0 0 14px 2px rgba(159,255,0,.9),0 0 34px 6px rgba(159,255,0,.4)}}',
+    '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,#6bb300 14%,#4d7c0f 50%,#6bb300 86%,transparent);box-shadow:0 0 10px 1px rgba(77,124,15,.55)}',
+    '@media (prefers-reduced-motion:reduce){.ax-m-edge.on{animation:none}}',
+    '.ax-mascot-cv.ax-m-mirror{transform:scaleX(-1)}',
     /* bubble */
     '.ax-m-bubble{position:fixed;z-index:9999;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px 16px 14px;border-radius:16px 16px 16px 4px;text-align:start;font:500 13.5px/1.7 Cairo,Inter,system-ui,sans-serif;color:#e9ebe6;background:rgba(14,16,13,.9);border:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -16px rgba(0,0,0,.6),0 8px 18px -10px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:16px 100%;transition:opacity .25s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}',
     '.ax-m-bubble::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,#b6ff3d,#7fd400)}',
@@ -407,7 +418,7 @@
   var fab, rig, cv, cx, fx, bub, txtEl, chipsEl, barEl, edgeEl;
   var img = {}, wait = {};
   var mode = 'boot';           // boot | idle | playing | sleep | hidden
-  var away = false, raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
+  var away = false, asleep = false, raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
   var MUTE_KEY = 'axm-mute', muted = false, GAP = 8000, queued = null, typing = 0;
   try { muted = Date.now() - (+sessionStorage.getItem(MUTE_KEY) || 0) < 180000; } catch (e) {}
 
@@ -458,16 +469,20 @@
         if (tok !== ptok) return ok();
         if (!im || (o.soft && Date.now() - asked > 1800)) { if (mode === 'playing') idle(); return ok(); }
         mode = 'playing'; fab.classList.remove('ax-m-idle');
-        var m = CL[id], rv = !!o.rev, fr = function (i) { return rv ? m.n - 1 - i : i; }, step = 1000 / (FPS * (o.speed || 1)), f = 0, t0 = 0, hooks = (SFX[id] || []).concat(o.at || []), fired = [];
+        var m = CL[id], a0 = o.from || 0, a1 = Math.min(m.n - 1, o.to == null ? m.n - 1 : o.to), len = a1 - a0 + 1, rv = !!o.rev, dir = 1,
+          fr = function (i) { return a0 + (rv ? len - 1 - i : i); }, step = 1000 / (FPS * (o.speed || 1)), f = 0, t0 = 0, hooks = (SFX[id] || []).concat(o.at || []), fired = [];
+        cv.classList.toggle('ax-m-mirror', !!o.mirror);
         blit(id, fr(0));
         function tick(t) {
           if (tok !== ptok) return;
           if (!t0) t0 = t;
           if (t - t0 >= step) {
             t0 += step * Math.max(1, Math.floor((t - t0) / step));
-            if (f >= m.n - 1) { raf = 0; if (!o.keep) idle(); return fin(); }
+            /* a loop goes back and forth over its frames until another clip takes over */
+            if (o.loop) { if (f + dir > len - 1 || f + dir < 0) dir = -dir; f += dir; blit(id, fr(f)); raf = requestAnimationFrame(tick); return; }
+            if (f >= len - 1) { raf = 0; cv.classList.remove('ax-m-mirror'); if (!o.keep) idle(); return fin(); }
             f++; blit(id, fr(f));
-            for (var i = 0; i < hooks.length; i++) if (!fired[i] && f / m.n >= hooks[i][0]) { fired[i] = 1; var h = hooks[i][1]; if (typeof h === 'string') Snd.play(h); else h(); }
+            for (var i = 0; i < hooks.length; i++) if (!fired[i] && (a0 + f) / m.n >= hooks[i][0]) { fired[i] = 1; var h = hooks[i][1]; if (typeof h === 'string') Snd.play(h); else h(); }
           }
           raf = requestAnimationFrame(tick);
         }
@@ -481,7 +496,7 @@
     o = o || {}; o.soft = true; clip(id, o); return true;
   }
   function idle() {
-    mode = 'idle';
+    mode = 'idle'; cv.classList.remove('ax-m-mirror');
     fab.classList.add('ax-m-idle'); fab.classList.remove('ax-m-sleep');
     drawIdle(); schedule();
   }
@@ -541,20 +556,24 @@
   function say(text, o) {
     o = o || {};
     if (!text || chatOpen() || document.hidden) return false;
-    if (!o.force && (muted || msgCount >= 8 || Date.now() - lastMsg < 16000)) return false;
+    /* quick = hover narration: replaces the text at once, skips the queue, no chime (the visitor closed the bubble -> stays quiet) */
+    if (o.quick) { if (muted) return false; hvAt = Date.now(); }
+    /* while the visitor is hovering things, other lines wait so they don't cut the explanation off */
+    else if (Date.now() - hvAt < 3500 && !o.must) { if (o.force) { queued = [text, o]; later('q', function () { var a = queued; queued = null; if (a) say(a[0], a[1]); }, 3600); } return false; }
+    else if (!o.force && (muted || msgCount >= 8 || Date.now() - lastMsg < 16000)) return false;
     /* keep a clear gap between two bubbles: a forced one waits its turn (only the newest waits) */
-    var gap = GAP - (Date.now() - lastMsg);
+    var gap = o.quick ? 0 : GAP - (Date.now() - lastMsg);
     if (gap > 0 && lastMsg) {
       if (o.force) { queued = [text, o]; later('q', function () { var a = queued; queued = null; if (a) say(a[0], a[1]); }, gap + 150); }
       return false;
     }
-    lastMsg = Date.now(); msgCount++;
+    if (!o.quick) { lastMsg = Date.now(); msgCount++; }
     clearInterval(typing); clearTimeout(timers.bub);
     txtEl.textContent = ''; chipsEl.textContent = '';
     barEl.style.transition = 'none'; barEl.style.transform = 'scaleX(0)';
     var dots = document.createElement('span'); dots.className = 'ax-m-dots';
     dots.innerHTML = '<i></i><i></i><i></i>'; txtEl.appendChild(dots);
-    placeBubble(); bub.classList.add('show'); Snd.play('chime');
+    placeBubble(); bub.classList.add('show'); if (!o.quick) Snd.play('chime'); else Snd.play('tick');
     var chars = Array.from(text), i = 0;
     later('bub', function () {
       txtEl.textContent = '';
@@ -574,8 +593,8 @@
             later('bub', hideBubble, ms);
           }
         }
-      }, 26);
-    }, RM ? 0 : 650);
+      }, o.quick ? 11 : 26);
+    }, RM || o.quick ? 0 : 650);
     return true;
   }
   function hideBubble() { clearInterval(typing); clearTimeout(timers.bub); bub.classList.remove('show'); }
@@ -597,33 +616,45 @@
     hideBubble();
     clip('yawn', { keep: true, done: function () {
       if (mode !== 'playing') return;
-      mode = 'sleep'; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep'); drawIdle(); zzz();
+      asleep = true; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep');
+      /* asleep: the last second of the yawn (robot asleep, floating z's) plays back and forth, so the z's
+         keep the same size as in the yawn before and the wake after */
+      var n = CL.yawn.n; clip('yawn', { from: n - 14, loop: true, speed: .55 });
       later('hide', sneakAway, 14000);
     } });
   }
   function wake(silent) {
-    clearTimeout(timers.hide); clearTimeout(timers.z);
+    asleep = false; clearTimeout(timers.hide); clearTimeout(timers.z);
     fab.classList.remove('ax-m-sleep');
     mode = 'idle';
     clip('wake', { force: true, done: function () { if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
   }
   var EDGE = CL.edgeout ? CL.edgeout.box[0] + 4 : 140;
   function sneakAway() {
-    if ((mode !== 'sleep' && mode !== 'idle') || chatOpen()) return;
+    if ((!asleep && mode !== 'idle') || chatOpen()) return;
+    asleep = false;
     clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.hide); hideBubble();
     fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
-    ['look', 'sneak', 'edgeout', 'edgepeek'].forEach(load);
+    ['look', 'sneak', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
     var step = function (id, o) { return function () { if (away) clip(id, o); }; };
-    clip('wake', { force: true, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, ms: 3200 }); }]], done:
-      step('sneak', { force: true, speed: 1.1, done: function () {
+    clip('wake', { force: true, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, ms: 3200 }); }]], done: function () {
+      if (!away) return;
+      /* the tiptoe clip mirrored: "shh", then he walks to the LEFT; the rig slides him off the screen
+         edge while he walks, and the clip stops before he turns back to the camera */
+      showEdge(true);
+      clip('sneak', { force: true, keep: true, mirror: true, to: 74, at: [[.4, function () {
         if (!away) return;
-        setTuck(true); showEdge(true);
-        clip('edgeout', { keep: true, force: true, done: function () {
-          if (!away) return;
-          mode = 'hidden'; hiddenAt = Date.now(); clear();
-          later('peek', peek, 4000 + Math.random() * 2500);
-        } });
-      } }) }) });
+        var r = fab.getBoundingClientRect();
+        rig.style.transition = 'transform 3.1s linear';
+        rig.style.transform = 'translateX(' + (-(r.right + 40)).toFixed(0) + 'px)';
+      }]], done: function () {
+        if (!away) return;
+        mode = 'hidden'; hiddenAt = Date.now(); clear(); cv.classList.remove('ax-m-mirror');
+        rig.style.transition = 'none'; setTuck(true);
+        requestAnimationFrame(function () { rig.style.transition = ''; });
+        later('peek', peek, 4000 + Math.random() * 2500);
+      } });
+    } }) });
   }
   /* the glowing edge board he hides behind */
   function showEdge(on) {
@@ -636,7 +667,7 @@
     if (!on) { rig.style.transform = ''; return; }
     var r = fab.getBoundingClientRect(), x = r.left + fab.offsetWidth / 2 + (EDGE - (IDLE[0] + IDLE[2]) / 2) * K;
     /* the hard cut of the video frame sits just under the glowing board, so the whole face shows when he peeks */
-    var lip = edgeEl ? Math.max(0, edgeEl.offsetWidth - 2) : 0;
+    var lip = edgeEl ? Math.max(0, edgeEl.offsetWidth - 1) : 0;
     rig.style.transform = 'translateX(' + (lip - x).toFixed(1) + 'px)';
   }
   function peek() {
@@ -658,10 +689,19 @@
   /* one tap brings him back: he walks in from the same edge */
   function found() {
     clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.peek); hideBubble();
-    fab.classList.remove('ax-m-sleep'); setTuck(false); showEdge(false);
+    fab.classList.remove('ax-m-sleep'); showEdge(false);
     away = false; mode = 'idle'; foundAt = Date.now();
-    clip('walkin', { force: true, at: [[.58, function () { say(pick(T.found), { chips: true, force: true }); }]] });
+    var how = ['walkin', 'flip', 'fly'][foundN++ % 3], line = function () { say(pick(T.found), { chips: true, force: true }); };
+    rig.style.transition = 'none'; rig.style.transform = '';
+    if (how === 'walkin') return clip('walkin', { force: true, at: [[.58, line]] });
+    /* flip or fly: he starts just off the left edge and travels to his spot while the clip plays */
+    var r = fab.getBoundingClientRect();
+    rig.style.transform = 'translateX(' + (-(r.right + 30)).toFixed(0) + 'px)';
+    var travel = function (ms) { return function () { rig.style.transition = 'transform ' + ms + 'ms cubic-bezier(.25,.8,.3,1)'; rig.style.transform = ''; }; };
+    if (how === 'flip') clip('flip', { force: true, at: [[.12, travel(900)], [.8, line]], done: function () { rig.style.transition = ''; } });
+    else clip('fly', { force: true, at: [[.14, travel(1700)], [.85, line]], done: function () { rig.style.transition = ''; } });
   }
+  var foundN = Math.floor(Math.random() * 3);
   function knock(msg) {
     go('knock');
     if (msg) setTimeout(function () { say(pick(T.knock), { chips: true, force: msg === 'attn' && !muted }); }, 1400);
@@ -691,20 +731,25 @@
   var knocks = 0, lastKnock = 0, impatient = false, tiptoed = false, scrollHinted = false, lastIdleClip = '';
   /* clips with no click or event behind them: they rotate while he stands, reads or the visitor scrolls */
   var PAGE_IDLE = { service: ['coin'], services: ['coin'], privacy: ['guard'], notfound: ['shrug'], work: ['amazed'], about: ['heart'], links: ['phone'] };
-  var IDLE_POOL = ['look', 'present', 'wait', 'read', 'think', 'search', 'listen', 'tilt'].concat(PAGE_IDLE[PAGE] || []);
+  /* the show: all the clips that are not tied to an event, in an order that flows */
+  var PLAYLIST = ['look', 'present', 'think', 'idea', 'read', 'search', 'point', 'beckon', 'hello', 'thumbs', 'nod', 'listen', 'tilt', 'coin', 'type',
+    'clap', 'highfive', 'heart', 'amazed', 'spin', 'dance', 'flip', 'celebrate', 'fly', 'bow', 'shy', 'guard', 'phone', 'mail', 'hint', 'down', 'shrug', 'startle', 'wait'];
+  var IDLE_POOL = PLAYLIST;
   var bag = [];
   /* shuffled rounds: every clip plays once per round, and never the same clip twice in a row */
+  var plI = 0;
+  try { plI = +sessionStorage.getItem('axm-pl') || 0; } catch (e) {}
   function nextIdle() {
-    if (!bag.length) {
-      bag = IDLE_POOL.filter(function (c) { return !LITE || img[c]; });
-      if (!bag.length) bag = ['look'];
-      for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+    /* the page's own clip first, then the show continues where the last page left it */
+    var own = PAGE_IDLE[PAGE] && PAGE_IDLE[PAGE][0];
+    if (own && !lastIdleClip) return (lastIdleClip = own);
+    for (var k = 0; k < PLAYLIST.length; k++) {
+      var c = PLAYLIST[plI % PLAYLIST.length]; plI++;
+      if (c !== lastIdleClip && (!LITE || img[c])) { try { sessionStorage.setItem('axm-pl', plI % PLAYLIST.length); } catch (e) {} load(PLAYLIST[plI % PLAYLIST.length]); return (lastIdleClip = c); }
     }
-    var c = bag.pop();
-    if (c === lastIdleClip && bag.length) { bag.unshift(c); c = bag.pop(); }
-    return (lastIdleClip = c);
+    return (lastIdleClip = 'look');
   }
-  function schedule() { later('idle', tick, 4500 + Math.random() * 3500); }
+  function schedule() { later('idle', tick, 2600 + Math.random() * 2200); }
   function tick() {
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct, doc = document.documentElement;
@@ -715,16 +760,16 @@
       scrollHinted = true; return react('scroll', { clip: ['down', 'hint'], cool: 1e9 });
     }
     var r = Math.random();
-    if (r < .55) go(nextIdle());
-    else if (r < .75) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
-    else if (r < .9) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .85 }); }, 1500); }
+    if (r < .72) go(nextIdle());
+    else if (r < .84) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
+    else if (r < .96) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .85 }); }, 1500); }
     else schedule();
   }
 
   function activity() {
     lastAct = Date.now(); knocks = 0; impatient = false; tiptoed = false;
     /* a hidden mascot only comes back on a tap (see the click handler), not on every mouse move */
-    if (mode === 'sleep') wake();
+    if (asleep) wake();
   }
   function onMove() { activity(); }
 
@@ -745,10 +790,10 @@
       if (muted && !o.must) return;
       say(text, { force: true, chips: o.chips });
     }
-    if (mode === 'sleep') { wake(true); setTimeout(run, 1500); } else run();
+    if (asleep) { wake(true); setTimeout(run, 1500); } else run();
   }
 
-  var lastY = scrollY, lastT = performance.now(), maxY = 0;
+  var lastY = scrollY, lastT = performance.now(), maxY = 0, bottomY = -1;
   function onScroll() {
     activity();
     var now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT), up = scrollY < lastY;
@@ -757,6 +802,8 @@
     var doc = document.documentElement;
     if (scrollY + innerHeight >= doc.scrollHeight - 40 && doc.scrollHeight > innerHeight * 1.6)
       setTimeout(function () { react('bottom', { clip: ['bow', 'clap'], chips: true, cool: 90000 }); }, 400);
+    if (scrollY + innerHeight >= doc.scrollHeight - 300) bottomY = scrollY;
+    if (up && bottomY > 0 && bottomY - scrollY > innerHeight * .6) { bottomY = -1; react('flyup', { clip: 'fly', cool: 40000, must: true }); }
     if (up && scrollY < 60 && maxY > innerHeight * 1.5) { maxY = 0; react('top', { clip: 'flip', cool: 60000 }); }
   }
   var SECCLIP = { services: 'search', contact: 'beckon', faq: 'look', process: 'look', 'what-we-do': 'present', values: 'heart' };
@@ -785,6 +832,124 @@
     var t = AR ? parts[0] : (parts[1] || parts[0]);
     return t && t.length > 46 ? t.slice(0, 44) + '…' : t;
   }
+  /* ---------- hover narration: whatever the mouse rests on, he explains it ---------- */
+  var HV = AR ? {
+    svc: {
+      'web-development': 'تصميم المواقع: موقع سريع واحترافي يعرض شغلك ويجيبلك عملاء جداد',
+      'portfolio-websites': 'موقع شخصي يقدّمك باحترافية لأصحاب الشغل والعملاء',
+      'booking-systems': 'نظام حجز أونلاين: عملاؤك يحجزوا بنفسهم في أي وقت، وإنت تتابع المواعيد من مكان واحد',
+      'clinic-management-software': 'نظام العيادات: المواعيد وملفات المرضى والفواتير في شاشة واحدة',
+      'ecommerce-development': 'متجر إلكتروني: اعرض منتجاتك واستقبل الطلبات أونلاين على مدار اليوم',
+      'inventory-sales-system': 'نظام المخزون والمبيعات: تعرف رصيدك ومكسبك لحظة بلحظة',
+      'crm-software': 'نظام CRM: كل عملائك ومتابعاتهم في مكان واحد، ومفيش فرصة بيع تضيع',
+      'qr-menu': 'منيو QR: العميل يمسح الكود ويطلب من موبايله في ثواني',
+      'real-estate-platforms': 'منصة عقارات: اعرض الوحدات بالصور والفلاتر واستقبل استفسارات جادة',
+      'ai-automation': 'أتمتة الأعمال: المهام المتكررة تخلص لوحدها، وإنت تركز على اللي يكبّر شغلك',
+      'systems-integration': 'ربط الأنظمة: برامجك تكلم بعضها والبيانات تتنقل تلقائياً من غير نسخ ولصق',
+      'dashboards-reports': 'لوحات البيانات: أرقام شغلك كلها قدامك في شاشة واحدة واضحة',
+      'custom-software-development': 'برمجيات مخصصة: نظام متفصّل على طريقة شغلك بالظبط'
+    },
+    nav: { home: 'الرئيسية: نظرة سريعة على كل اللي بنقدمه', services: 'الخدمات: كل حلولنا بالتفصيل', work: 'أعمالنا: مشاريع حقيقية نفذناها لعملائنا', about: 'من نحن: تعرف علينا وعلى طريقة شغلنا', contact: 'تواصل معانا: ابعتلنا فكرتك ونرجعلك بسرعة', brand: 'Axentro: ارجع للصفحة الرئيسية' },
+    cta: 'احجز استشارتك: احكيلنا عن مشروعك ونرجعلك بخطة واضحة',
+    quote: 'اطلب عرض سعر: ابعت تفاصيل مشروعك على واتساب ونرجعلك بالتكلفة والمدة',
+    wa: 'واتساب: أسرع طريقة توصل لنا بيها، وبنرد في أسرع وقت',
+    tel: 'اتصال مباشر: كلّم فريق Axentro دلوقتي',
+    mail: 'البريد الإلكتروني: ابعتلنا تفاصيل فكرتك وهنرد عليك',
+    instagram: 'انستجرام: أحدث شغلنا وكواليس المشاريع', tiktok: 'تيك توك: فيديوهات قصيرة عن شغلنا ونصايح للبيزنس', facebook: 'فيسبوك: أخبارنا وعروضنا أول بأول',
+    vcf: 'احفظ بياناتنا في جهات الاتصال بضغطة واحدة',
+    site: 'الموقع الرئيسي: استكشف كل خدماتنا وشغلنا',
+    privacy: 'سياسة الخصوصية: اعرف إزاي بنتعامل مع بياناتك',
+    optout: 'الإضافة دي بتوقف قياس الزيارات من متصفحك تماماً',
+    allsvc: 'كل الخدمات: شوف حلولنا كلها في صفحة واحدة',
+    theme: 'بدّل بين الوضع الليلي والنهاري', lang: 'Switch to English: اقرأ الموقع بالإنجليزي',
+    copy: 'انسخ رابط الصفحة وشاركه مع أي حد',
+    faq: 'دوس على السؤال عشان تظهر الإجابة',
+    work: '{t}: مشروع حقيقي نفذناه، تحب نعملك حاجة زيه؟',
+    card: '{t}'
+  } : {
+    svc: {
+      'web-development': 'Web development: a fast, professional site that showcases your work and brings in clients',
+      'portfolio-websites': 'Portfolio website: present yourself professionally to employers and clients',
+      'booking-systems': 'Online booking: clients book themselves anytime, you manage every appointment in one place',
+      'clinic-management-software': 'Clinic system: appointments, patient files and invoices on one screen',
+      'ecommerce-development': 'Online store: show your products and take orders around the clock',
+      'inventory-sales-system': 'Inventory & sales: know your stock and profit in real time',
+      'crm-software': 'CRM: every client and follow-up in one place, no lost deals',
+      'qr-menu': 'QR menu: guests scan and order from their phone in seconds',
+      'real-estate-platforms': 'Real-estate platform: list units with photos and filters, get serious enquiries',
+      'ai-automation': 'Business automation: repetitive tasks run themselves so you can focus on growth',
+      'systems-integration': 'Systems integration: your tools talk to each other, data moves automatically',
+      'dashboards-reports': 'Dashboards: all your business numbers on one clear screen',
+      'custom-software-development': 'Custom software: a system built around exactly how you work'
+    },
+    nav: { home: 'Home: a quick look at everything we offer', services: 'Services: all our solutions in detail', work: 'Our work: real projects built for real clients', about: 'About us: who we are and how we work', contact: 'Contact: send us your idea and we\'ll get back fast', brand: 'Axentro: back to the home page' },
+    cta: 'Book a consultation: tell us about your project and get a clear plan',
+    quote: 'Request a quote: send your project details on WhatsApp for cost and timeline',
+    wa: 'WhatsApp: the fastest way to reach us',
+    tel: 'Direct call: talk to the Axentro team now',
+    mail: 'Email: send us the details of your idea',
+    instagram: 'Instagram: our latest work and behind the scenes', tiktok: 'TikTok: short videos about our work and business tips', facebook: 'Facebook: our news and offers',
+    vcf: 'Save our contact details in one tap',
+    site: 'Main website: explore all our services and work',
+    privacy: 'Privacy policy: how we handle your data',
+    optout: 'This add-on stops visit measurement in your browser',
+    allsvc: 'All services: every solution on one page',
+    theme: 'Switch between dark and light mode', lang: 'اقرأ الموقع بالعربي: switch to Arabic',
+    copy: 'Copy this page\'s link and share it',
+    faq: 'Click the question to reveal the answer',
+    work: '{t}: a real project we built. Want something similar?',
+    card: '{t}'
+  };
+  /* what is this element? -> [text, clip] */
+  function describe(el) {
+    if (el.closest('#ax-ai-panel,.ax-m-bubble,.ax-ai-fab')) return null;
+    if (el.closest('#theme-toggle,.theme-toggle')) return [HV.theme, 'spin'];
+    if (el.closest('#lang-switcher,.lang-switcher')) return [HV.lang, 'hello'];
+    if (el.closest('.copy-link')) return [HV.copy, 'idea'];
+    var sum = el.closest('summary'); if (sum) return [HV.faq, 'read'];
+    var a = el.closest('a[href],button'); var card = el.closest('.card');
+    var h = a && a.getAttribute('href') || '', txt = a ? a.textContent.replace(/\s+/g, ' ').trim() : '', cls = a ? a.className || '' : '';
+    var svc = (h.match(/\/services\/([a-z-]+)\/?/) || [])[1] || (card && card.querySelector('a[href*="/services/"]') && (card.querySelector('a[href*="/services/"]').getAttribute('href').match(/\/services\/([a-z-]+)/) || [])[1]);
+    if (svc && HV.svc[svc]) return [HV.svc[svc], 'present'];
+    if (a) {
+      if (/btn-wa|floating-wa|wa\.me|whatsapp|واتساب/i.test(cls + h + txt)) return [/عرض سعر|quote/i.test(txt) ? HV.quote : HV.wa, 'thumbs'];
+      if (/^tel:/i.test(h)) return [HV.tel, 'phone'];
+      if (/^mailto:/i.test(h)) return [HV.mail, 'mail'];
+      if (/instagram/i.test(h)) return [HV.instagram, 'highfive'];
+      if (/tiktok/i.test(h)) return [HV.tiktok, 'highfive'];
+      if (/facebook/i.test(h)) return [HV.facebook, 'highfive'];
+      if (/\.vcf$/i.test(h)) return [HV.vcf, 'nod'];
+      if (/gaoptout/i.test(h)) return [HV.optout, 'guard'];
+      if (/privacy/i.test(h)) return [HV.privacy, 'guard'];
+      if (/#contact/i.test(h)) return [/cta-button|btn-primary/.test(cls) ? HV.cta : HV.nav.contact, 'beckon'];
+      if (/nav-brand/.test(cls)) return [HV.nav.brand, 'point'];
+      if (/btn-ghost/.test(cls) && /\/services\/?$|services\.html/.test(h)) return [HV.allsvc, 'search'];
+      if (/link-btn/.test(cls) && /index\.html|^\/(en\/)?$/.test(h)) return [HV.site, 'point'];
+      if (/\/work\/?/.test(h)) return [HV.nav.work, 'amazed'];
+      if (/about/.test(h)) return [HV.nav.about, 'point'];
+      if (/\/services\/?$|services\.html/.test(h)) return [HV.nav.services, 'search'];
+      if (/^(\/|\/en\/|index\.html|\/index\.html)(#home)?$/.test(h)) return [HV.nav.home, 'point'];
+    }
+    if (card) {
+      var t = cardTitle(card);
+      if (t) return PAGE === 'work' ? [HV.work.replace('{t}', t), 'amazed'] : [HV.card.replace('{t}', t), 'present'];
+    }
+    return null;
+  }
+  var hvEl = null, hvT = 0, hvAt = 0, hvLast = '', hvClipAt = 0;
+  function narrate(e) {
+    if (!e.target.closest || chatOpen() || away || asleep || mode === 'boot') return;
+    var d = describe(e.target);
+    var key = d && d[0];
+    if (!d || key === hvLast) return;
+    clearTimeout(hvT);
+    hvT = setTimeout(function () {
+      hvLast = key; activity();
+      say(d[0], { quick: true, ms: 4200 });
+      /* a matching gesture now and then, never one on top of another */
+      if (mode === 'idle' && Date.now() - hvClipAt > 5000) { hvClipAt = Date.now(); go(d[1]); }
+    }, 260);
+  }
   function watchActions() {
     /* links and buttons */
     document.addEventListener('click', function (e) {
@@ -798,14 +963,11 @@
       else if (/instagram|tiktok|facebook|linkedin|youtube|x\.com|twitter/i.test(h)) react('social', { clip: 'highfive', cool: 15000 });
       else if (/\.vcf$/i.test(h)) react('vcf', { clip: 'thumbs', cool: 15000 });
     }, true);
-    /* hovering a service or feature card */
-    if (FINE) document.addEventListener('mouseover', function (e) {
-      if (mode !== 'idle' || !e.target.closest) return;
-      var card = e.target.closest('.card');
-      if (card) { var t = cardTitle(card); if (t) { if (PAGE === 'work') react('work', { clip: 'amazed', cool: 18000 }); else react('card', { clip: 'present', t: t, cool: 18000 }); } return; }
-      var cta = e.target.closest('a[href*="wa.me"],a[href*="#contact"],.btn-primary,.cta-button,.floating-wa');
-      if (cta && !fab.contains(cta)) react('cta', { clip: 'point', cool: 60000 });
-    }, { passive: true });
+    /* hovering anything meaningful: he tells you what it is */
+    if (FINE) {
+      document.addEventListener('mouseover', narrate, { passive: true });
+      document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('a,button,summary')) narrate(e); });
+    }
     /* forms (not the chat box) */
     var typed = 0;
     document.addEventListener('focusin', function (e) {
@@ -870,7 +1032,7 @@
     if (FINE) document.addEventListener('mouseout', function (e) {
       if (exitDone || e.relatedTarget || e.clientY > 2 || Date.now() - t0 < 8000 || chatOpen()) return;
       exitDone = true;
-      if (mode === 'sleep') wake(true); else go('bye');
+      if (asleep) wake(true); else go('bye');
       setTimeout(function () { say(pick(T.exit), { chips: true, force: !muted }); }, 900);
     });
     document.addEventListener('visibilitychange', function () {
@@ -879,7 +1041,7 @@
       retDone = true; lastAct = Date.now();
       setTimeout(function () {
         if (away) return;
-        if (mode === 'sleep') wake(true);
+        if (asleep) wake(true);
         else if (Math.random() < .5) go('hello'); else go('hide', { rev: true });
         setTimeout(function () { say(pick(T.ret), { force: !muted }); }, 1500);
       }, 400);
@@ -966,7 +1128,7 @@
     ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, activity, { passive: true }); });
     addEventListener('resize', function () {
       size();
-      if (mode === 'idle' || mode === 'sleep') drawIdle();
+      if (mode === 'idle') drawIdle();
       if (bub.classList.contains('show')) placeBubble();
     });
     /* quiet while the chat is open; a wave goodbye when it closes */
