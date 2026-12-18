@@ -4,8 +4,8 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 8;
-  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":88,"cols":13,"cw":195,"ch":307,"box":[80,266,622,1120]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 9;
+  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
   /* sounds tied to moments of a clip: [fraction of the clip, sound] */
@@ -336,6 +336,10 @@
     '[data-theme="light"] .ax-m-snd{color:rgba(21,21,26,.5)}',
     '.ax-m-head{padding-inline-end:44px!important}',
     /* screen edge he hides behind */
+    '.ax-m-edge{position:fixed;left:0;width:9px;height:250px;z-index:9999;pointer-events:none;border-radius:0 8px 8px 0;background:linear-gradient(180deg,transparent,rgba(16,22,10,.92) 14%,rgba(16,22,10,.92) 86%,transparent);box-shadow:inset -2px 0 0 rgba(159,255,0,.85),3px 0 14px rgba(159,255,0,.35);opacity:0;transform:translateX(-100%);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.3,1.1),bottom .5s ease}',
+    '.ax-m-edge::after{content:"";position:absolute;right:-1px;top:18%;height:18%;width:2px;background:#eaffc7;filter:blur(1px);animation:ax-m-scan 2.8s ease-in-out infinite}',
+    '.ax-m-edge.on{opacity:1;transform:none}',
+    '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,rgba(255,255,255,.95) 14%,rgba(255,255,255,.95) 86%,transparent);box-shadow:inset -2px 0 0 #6bb300,3px 0 12px rgba(77,124,15,.3)}',
     /* bubble */
     '.ax-m-bubble{position:fixed;z-index:9999;width:max-content;max-width:min(272px,calc(100vw - 24px));padding:11px 14px 12px;border-radius:18px 18px 18px 6px;text-align:start;font:500 13.5px/1.65 Cairo,Inter,system-ui,sans-serif;color:#f4f4f5;background:linear-gradient(160deg,rgba(26,30,20,.93),rgba(9,10,12,.95)) padding-box,conic-gradient(from var(--ax-a,0deg),rgba(159,255,0,.9),rgba(80,220,255,.55),rgba(159,255,0,.15),rgba(159,255,0,.9)) border-box;border:1.5px solid transparent;box-shadow:0 18px 40px -8px rgba(0,0,0,.55),0 0 26px rgba(159,255,0,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.92);transform-origin:12% 100%;transition:opacity .3s ease,transform .38s cubic-bezier(.2,.9,.3,1.25),visibility 0s .3s;animation:ax-m-spin 5s linear infinite}',
     '@property --ax-a{syntax:"<angle>";inherits:false;initial-value:0deg}',
@@ -375,7 +379,7 @@
   ].join('');
 
   /* ---------- state ---------- */
-  var fab, rig, cv, cx, fx, bub, txtEl, chipsEl, barEl;
+  var fab, rig, cv, cx, fx, bub, txtEl, chipsEl, barEl, edgeEl;
   var img = {}, wait = {};
   var mode = 'boot';           // boot | idle | playing | sleep | hidden
   var raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
@@ -573,13 +577,20 @@
     if ((mode !== 'sleep' && mode !== 'idle') || chatOpen()) return;
     clearTimeout(timers.z); clearTimeout(timers.idle); hideBubble();
     fab.classList.remove('ax-m-sleep'); mode = 'idle';
-    clip('sneak', { keep: true, force: true, done: function () {
+    clip('hide', { keep: true, force: true, done: function () {
       if (mode !== 'playing') return;
       mode = 'hidden'; hiddenAt = Date.now();
-      /* behind the screen edge: the body slides out of view and only a head peeks now and then */
-      drawIdle(); setTuck(false);
+      /* he has sunk out of the frame: the last frame is empty, and the glowing edge marks where he went */
+      blit('hide', HIDE_OUT); setTuck(false); showEdge(true);
       later('peek', peek, 5000 + Math.random() * 4000);
     } });
+  }
+  /* the glowing edge board that he hides behind */
+  var HIDE_OUT = 28, HIDE_HEAD = 23;
+  function showEdge(on) {
+    if (!edgeEl) return;
+    if (on) { var r = fab.getBoundingClientRect(); edgeEl.style.bottom = Math.max(0, innerHeight - r.bottom - 20) + 'px'; }
+    edgeEl.classList.toggle('on', !!on);
   }
   /* how far the rig slides left (px). Tucked hides him; peek shows the head for a moment */
   function setTuck(peeking) {
@@ -588,18 +599,18 @@
   }
   function peek() {
     if (mode !== 'hidden' || chatOpen()) return;
-    setTuck(true);
+    blit('hide', HIDE_HEAD); setTuck(true);
     if (!muted && Math.random() < .5) say(pick(T.peek), { force: false });
     later('peek', function () {
       if (mode !== 'hidden') return;
-      setTuck(false);
+      blit('hide', HIDE_OUT); setTuck(false);
       later('peek', peek, 16000 + Math.random() * 14000);
     }, 2600);
   }
   /* one tap brings him back out from behind the edge */
   function found() {
     clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.peek); hideBubble();
-    fab.classList.remove('ax-m-sleep'); setTuck(false);
+    fab.classList.remove('ax-m-sleep'); setTuck(false); showEdge(false);
     mode = 'idle'; foundAt = Date.now();
     clip('walkin', { force: true, at: [[.58, function () { say(pick(T.found), { chips: true, force: true }); }]] });
   }
@@ -630,7 +641,7 @@
   /* idle scheduler: small life signs, now and then a hint */
   var knocks = 0, lastKnock = 0, impatient = false, scrollHinted = false, lastIdleClip = '';
   /* clips with no click or event behind them: they rotate while he stands, reads or the visitor scrolls */
-  var IDLE_POOL = ['look', 'present', 'wait', 'amazed', 'read', 'think', 'search', 'coin', 'guard', 'shrug', 'listen', 'beckon', 'type', 'bow'];
+  var IDLE_POOL = ['look', 'present', 'wait', 'read', 'think', 'search', 'listen'];
   var bag = [];
   /* shuffled rounds: every clip plays once per round, and never the same clip twice in a row */
   function nextIdle() {
@@ -653,8 +664,8 @@
       scrollHinted = true; return react('scroll', { clip: 'down', cool: 1e9 });
     }
     var r = Math.random();
-    if (r < .7) go(nextIdle());
-    else if (r < .8) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
+    if (r < .55) go(nextIdle());
+    else if (r < .75) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
     else if (r < .9) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .85 }); }, 1500); }
     else schedule();
   }
@@ -763,7 +774,7 @@
     }, true);
     /* FAQ items opened */
     document.addEventListener('toggle', function (e) {
-      if (e.target.tagName === 'DETAILS' && e.target.open) react('faq', { clip: 'idea', cool: 30000 });
+      if (e.target.tagName === 'DETAILS' && e.target.open) react('faq', { clip: 'read', cool: 30000 });
     }, true);
     /* copying text */
     document.addEventListener('copy', function (e) {
@@ -849,6 +860,7 @@
     txtEl = bub.querySelector('.ax-m-txt'); chipsEl = bub.querySelector('.ax-m-chips'); barEl = bub.querySelector('.ax-m-bar');
     bub.addEventListener('click', function (e) { if (e.target === bub || txtEl.contains(e.target)) { hideBubble(); openChat(); } });
     document.body.appendChild(bub);
+    edgeEl = document.createElement('span'); edgeEl.className = 'ax-m-edge'; edgeEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(edgeEl);
 
     /* the standing pose and the entrance clip load first, everything else on demand */
     if (old) old.remove();
