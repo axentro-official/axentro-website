@@ -4,7 +4,7 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 16;
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 17;
   var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"fly":{"n":96,"cols":11,"cw":259,"ch":328,"box":[0,212,720,1122]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"peek2":{"n":57,"cols":10,"cw":63,"ch":109,"box":[136,453,310,755]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"walkoff":{"n":37,"cols":7,"cw":180,"ch":266,"box":[0,422,500,1160]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
@@ -357,8 +357,8 @@
     /* glass ripple from the knock */
     /* sparkles */
     /* sleep */
-    '.ax-m-z{position:absolute;font:800 13px/1 Outfit,Cairo,sans-serif;color:#b9ff4d;text-shadow:0 0 8px rgba(159,255,0,.7);animation:ax-m-z 2.6s ease-out forwards}',
-    '@keyframes ax-m-z{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(22px,-46px) scale(1.25);opacity:0}}',
+    '.ax-m-z{position:absolute;font:700 12px/1 Outfit,Cairo,sans-serif;color:#c6ff6b;text-shadow:0 0 6px rgba(159,255,0,.55);opacity:0;pointer-events:none;animation:ax-m-z 3.2s ease-in-out forwards}.ax-m-z.l{animation-name:ax-m-zl}',
+    '@keyframes ax-m-z{0%{transform:translate(0,0);opacity:0}18%{opacity:.95}50%{transform:translate(9px,-22px)}100%{transform:translate(4px,-46px);opacity:0}}@keyframes ax-m-zl{0%{transform:translate(0,0);opacity:0}18%{opacity:.95}50%{transform:translate(-9px,-22px)}100%{transform:translate(-4px,-46px);opacity:0}}',
     /* surprise mark */
     /* emotes */
     /* whisper bubble */
@@ -369,8 +369,8 @@
     '[data-theme="light"] .ax-m-snd{color:rgba(21,21,26,.5)}',
     '.ax-m-head{padding-inline-end:44px!important}',
     /* screen edge he hides behind */
-    '.ax-m-edge{position:fixed;left:0;width:3px;height:260px;z-index:9999;pointer-events:none;border-radius:0 3px 3px 0;background:linear-gradient(180deg,transparent,#b6ff3d 14%,#9fff00 50%,#b6ff3d 86%,transparent);box-shadow:0 0 10px 1px rgba(159,255,0,.75),0 0 26px 4px rgba(159,255,0,.3);opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.9,.3,1.1),bottom .5s ease}',
-    '.ax-m-edge.on{opacity:1;transform:none;animation:ax-m-glow 2.6s ease-in-out infinite}',
+    '.ax-m-edge{position:fixed;left:0;width:3px;height:260px;z-index:9999;pointer-events:none;border-radius:0 3px 3px 0;background:linear-gradient(180deg,transparent,#b6ff3d 14%,#9fff00 50%,#b6ff3d 86%,transparent);box-shadow:0 0 10px 1px rgba(159,255,0,.75),0 0 26px 4px rgba(159,255,0,.3);opacity:0;transition:opacity 1.2s ease,bottom .5s ease}',
+    '.ax-m-edge.on{opacity:.9;animation:ax-m-glow 3.4s ease-in-out infinite}',
     '@keyframes ax-m-glow{50%{box-shadow:0 0 14px 2px rgba(159,255,0,.9),0 0 34px 6px rgba(159,255,0,.4)}}',
     '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,#6bb300 14%,#4d7c0f 50%,#6bb300 86%,transparent);box-shadow:0 0 10px 1px rgba(77,124,15,.55)}',
     '@media (prefers-reduced-motion:reduce){.ax-m-edge.on{animation:none}}',
@@ -606,12 +606,13 @@
   function hideBubble() { clearInterval(typing); clearTimeout(timers.bub); bub.classList.remove('show'); }
   function chatOpen() { var p = document.getElementById('ax-ai-panel'); return !!(p && p.classList.contains('is-open')); }
   /* ---------- behaviours (all motion comes from the video clips) ---------- */
+  var zSide = 0;
   function zzz() {
-    if (mode !== 'sleep') return;
-    var p = at(.62, .1), e = document.createElement('span');
-    e.className = 'ax-m-z'; e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; e.style.fontSize = (11 + Math.random() * 6) + 'px'; e.textContent = 'z';
-    fx.appendChild(e); setTimeout(function () { e.remove(); }, 2700);
-    later('z', zzz, 900);
+    if (!asleep) return;
+    var right = zSide++ % 2 === 0, p = at(right ? .6 : .36, .13), e = document.createElement('span');
+    e.className = 'ax-m-z' + (right ? '' : ' l'); e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; e.textContent = 'z';
+    fx.appendChild(e); setTimeout(function () { e.remove(); }, 3300);
+    later('z', zzz, 1100);
   }
   /* the nap and hide story, all from the video clips:
      quiet for a minute -> yawns and dozes (zzz) -> wakes and stretches -> looks left and right
@@ -622,7 +623,7 @@
     hideBubble();
     clip('yawn', { keep: true, to: 60, done: function () {
       if (mode !== 'playing') return;
-      asleep = true; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep');
+      asleep = true; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep'); zzz();
       /* asleep: the yawn stops on frame 60 (eyes closed, before any z appears); the wake clip starts
          from its frame 10, the same closed-eye pose, so nothing jumps and no z letters show */
       later('hide', sneakAway, 14000);
@@ -640,11 +641,13 @@
     asleep = false;
     clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.hide); hideBubble();
     fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
-    ['look', 'walkoff', 'peek2', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
+    ['look', 'sneak', 'walkoff', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
     var step = function (id, o) { return function () { if (away) clip(id, o); }; };
     clip('wake', { force: true, from: 10, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, story: true, ms: 3200 }); }]], done: function () {
       if (!away) return;
       /* he turns and walks to the LEFT, off the screen, behind the thin green line (video "Robot walks and peeks") */
+      clip('sneak', { force: true, keep: true, to: 33, at: [[.2, function () { Snd.play('hush'); }]], done: function () {
+      if (!away) return;
       showEdge(true);
       clip('walkoff', { force: true, keep: true, done: function () {
         if (!away) return;
@@ -652,6 +655,7 @@
         rig.style.transition = 'none'; setTuck(true);
         requestAnimationFrame(function () { rig.style.transition = ''; });
         later('peek', peek, 4000 + Math.random() * 2500);
+      } });
       } });
     } }) });
   }
@@ -675,7 +679,6 @@
     if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 5000);
     if (!muted && Math.random() < .4 && Date.now() - lastMsg > 25000) setTimeout(function () { if (away) say(pick(T.tapme), { force: true, tapme: true, ms: 3400 }); }, 1400);
     var back = function () { if (!away) return; mode = 'hidden'; clear(); later('peek', peek, 9000 + Math.random() * 8000); };
-    if (peekN++ % 3 !== 2) return clip('peek2', { keep: true, force: true, done: back });
     clip('edgepeek', { keep: true, force: true, done: function () {
       if (!away) return;
       later('peek', function () { if (away) clip('edgepeek', { rev: true, keep: true, force: true, done: back }); }, 1400);
