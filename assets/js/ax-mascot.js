@@ -4,8 +4,8 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 9;
-  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 12;
+  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":15,"cols":4,"cw":172,"ch":215,"box":[136,460,614,1058]},"edgepeek":{"n":29,"cols":11,"cw":36,"ch":151,"box":[136,586,237,1006]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
   /* sounds tied to moments of a clip: [fraction of the clip, sound] */
@@ -15,10 +15,15 @@
     knock: [[.34, 'glass'], [.46, 'glass']], wake: [[.2, 'up']], yawn: [[.4, 'down']], startle: [[.12, 'startle']],
     impatient: [[.3, 'hmm']], shy: [[.2, 'pop']], thumbs: [[.3, 'pop']], idea: [[.35, 'ding']], think: [[.2, 'hmm']],
     heart: [[.3, 'love']], dance: [[.1, 'melody']], clap: [[.2, 'sparkle']], spin: [[.2, 'whoosh']], flip: [[.18, 'whoosh'], [.7, 'thud']],
-    amazed: [[.2, 'wow']], sad: [[.2, 'down']], bow: [[.25, 'swish']], highfive: [[.3, 'pop']], mail: [[.35, 'swish']], coin: [[.25, 'ding']], present: [[.15, 'chime']]
+    amazed: [[.2, 'wow']], sad: [[.2, 'down']], bow: [[.25, 'swish']], highfive: [[.3, 'pop']], mail: [[.35, 'swish']], coin: [[.25, 'ding']], present: [[.15, 'chime']],
+    celebrate: [[.1, 'sparkle'], [.16, 'pop'], [.3, 'sparkle']], hello: [[.25, 'chatter']], tilt: [[.3, 'hmm']],
+    edgeout: [[.1, 'tiptoe'], [.35, 'tiptoe'], [.6, 'hush']], edgepeek: [[.3, 'pop']], hide: [[.3, 'swish']], hint: [[.4, 'pop']], nod: [[.3, 'pop']]
   };
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(pointer: fine)').matches;
+  /* old phones, Save-Data or a 2G/3G link: no preloading, and only clips that are already downloaded play while idle */
+  var NET = navigator.connection || {};
+  var LITE = !!(NET.saveData || /(^|-)2g|3g/.test(NET.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
 
   /* ---------- where are we ---------- */
   var PAGE_AR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
@@ -31,7 +36,7 @@
   var slug = (path.match(/^\/services\/([^/]+)/) || [])[1] || '';
   var NOTFOUND = /404/.test(document.title);
   var PAGE = NOTFOUND ? 'notfound' : path === '/' ? 'home' : slug ? 'service' : /^\/services\/?$/.test(path) ? 'services'
-    : /^\/about/.test(path) ? 'about' : /^\/links/.test(path) ? 'links' : /^\/privacy/.test(path) ? 'privacy' : 'other';
+    : /^\/about/.test(path) ? 'about' : /^\/links/.test(path) ? 'links' : /^\/privacy/.test(path) ? 'privacy' : /^\/work/.test(path) ? 'work' : 'other';
   var SVC = {
     'ai-automation': ['أتمتة الأعمال', 'business automation'],
     'booking-systems': ['نظام الحجز', 'a booking system'],
@@ -72,6 +77,7 @@
       links: ['كل طرق التواصل معانا في مكان واحد 👇 أو اسألني هنا', 'اختار الطريقة اللي تريحك، أو كلمني على طول 👇'],
       privacy: ['بياناتك في أمان معانا 🔒 عندك سؤال عن الخصوصية؟', 'لو في أي نقطة مش واضحة في الخصوصية، اسألني 👇'],
       notfound: ['أوبس! 🤔 الصفحة دي تاهت مني… بس متقلقش، أوصلك للي محتاجه', 'الصفحة دي مش موجودة 😅 خليني أساعدك تلاقي اللي بتدور عليه'],
+      work: ['دي نماذج من شغلنا 👀 لو عجبك حاجة اسألني عنها', 'شوف المشاريع اللي نفذناها… وقولي تحب نعملك إيه 👇'],
       other: ['محتاج مساعدة؟ أنا هنا 👋']
     },
     qs: {
@@ -82,6 +88,7 @@
       links: ['أسرع طريقة أكلمكم بيها إيه؟', 'فين أشوف شغلكم؟', 'بتردوا إمتى عادةً؟'],
       privacy: ['بتعملوا إيه ببياناتي؟', 'بياناتي بتتشارك مع حد؟', 'إزاي أطلب مسح بياناتي؟'],
       notfound: ['ساعدني ألاقي اللي بدور عليه', 'إيه الخدمات اللي عندكم؟'],
+      work: ['ممكن تعملولي حاجة زي دي؟', 'المشروع ده اتعمل في قد إيه؟', 'إيه الخدمة المناسبة لنشاطي؟'],
       other: ['إيه الخدمات اللي بتقدموها؟', 'عايز أبدأ مشروع']
     },
     page: {
@@ -92,6 +99,7 @@
       links: ['📲 دوس على أي لينك وهتوصلنا على طول', 'لو مستعجل، واتساب أسرع طريقة ⚡'],
       privacy: ['🔒 لو في جزء مش واضح، اسألني وأشرحهولك ببساطة', 'خصوصيتك تهمنا… أي سؤال أنا موجود'],
       notfound: ['جرب ترجع للرئيسية أو شوف خدماتنا 👇', 'ممكن اللينك فيه غلطة صغيرة… قولي كنت بتدور على إيه 🔍'],
+      work: ['✨ كل مشروع هنا اتعمل لعميل حقيقي… دوس على أي واحد', 'عايز حاجة شبه دي لشغلك؟ اسألني 👇'],
       other: ['محتاج مساعدة؟ أنا هنا 👋']
     },
     sec: {
@@ -130,7 +138,9 @@
       online: ['📶 النت رجع! يلا نكمل 💪'],
       right: ['🤫 بتدور على حاجة؟ اسألني أسهل'],
       closed: ['لو احتجت حاجة تانية، أنا هنا 👋', 'كان كلام حلو 😄 أنا موجود في أي وقت'],
-      lang: ['🌍 هتغير اللغة؟ أنا بتكلم الاتنين 😉']
+      lang: ['🌍 هتغير اللغة؟ أنا بتكلم الاتنين 😉'],
+      select: ['🤔 بتنقي جزء معين؟ لو محتاج شرح أكتر اسألني'],
+      work: ['😮 حلو ده؟ نقدر نعملك حاجة زيه', '👀 عجبك المشروع ده؟ اسألني عنه']
     }
   } : {
     hush: 'Shhhh…', name: 'Axentro Assistant', status: 'Online now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
@@ -147,6 +157,7 @@
       links: ['Every way to reach us, in one place 👇 Or just ask me', 'Pick whatever suits you, or talk to me right here 👇'],
       privacy: ['Your data is safe with us 🔒 Any privacy question?', 'If anything here isn\'t clear, just ask me 👇'],
       notfound: ['Oops! 🤔 This page wandered off… no worries, I\'ll get you back on track', 'This page doesn\'t exist 😅 Let me help you find what you need'],
+      work: ['Some of our work 👀 Ask me about anything you like', 'Browse our projects… then tell me what you need 👇'],
       other: ['Need a hand? I\'m right here 👋']
     },
     qs: {
@@ -157,6 +168,7 @@
       links: ['What\'s the fastest way to reach you?', 'Where can I see your work?', 'When do you usually reply?'],
       privacy: ['What do you do with my data?', 'Is my data shared with anyone?', 'How do I ask for my data to be deleted?'],
       notfound: ['Help me find what I\'m looking for', 'What services do you have?'],
+      work: ['Can you build something like this for me?', 'How long did this project take?', 'Which service fits my business?'],
       other: ['What services do you offer?', 'I want to start a project']
     },
     page: {
@@ -167,6 +179,7 @@
       links: ['📲 Tap any link and you\'ll reach us right away', 'In a hurry? WhatsApp is the fastest ⚡'],
       privacy: ['🔒 If any part is unclear, ask me and I\'ll explain it simply', 'Your privacy matters to us. Ask me anything'],
       notfound: ['Try going back home or browse our services 👇', 'Maybe the link has a small typo… tell me what you were looking for 🔍'],
+      work: ['✨ Every project here was built for a real client. Tap any of them', 'Want something like this? Ask me 👇'],
       other: ['Need a hand? I\'m right here 👋']
     },
     sec: {
@@ -205,7 +218,9 @@
       online: ['📶 Back online! Let\'s continue 💪'],
       right: ['🤫 Looking for something? Just ask me'],
       closed: ['If you need anything else, I\'m here 👋', 'Nice chat 😄 I\'m around anytime'],
-      lang: ['🌍 Switching languages? I speak both 😉']
+      lang: ['🌍 Switching languages? I speak both 😉'],
+      select: ['🤔 Highlighting something? Ask me for more detail'],
+      work: ['😮 Like this one? We can build one for you', '👀 Interested in this project? Ask me about it']
     }
   };
   /* legacy names used further down */
@@ -385,7 +400,7 @@
   var fab, rig, cv, cx, fx, bub, txtEl, chipsEl, barEl, edgeEl;
   var img = {}, wait = {};
   var mode = 'boot';           // boot | idle | playing | sleep | hidden
-  var raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
+  var away = false, raf = 0, ptok = 0, timers = {}, lastAct = Date.now(), lastMsg = 0, msgCount = 0, K = 1, DPR = 1, hiddenAt = 0, foundAt = 0;
   var MUTE_KEY = 'axm-mute', muted = false, GAP = 8000, queued = null, typing = 0;
   try { muted = Date.now() - (+sessionStorage.getItem(MUTE_KEY) || 0) < 180000; } catch (e) {}
 
@@ -395,7 +410,8 @@
     if (wait[n]) return wait[n];
     return (wait[n] = new Promise(function (ok) {
       var im = new Image(); im.decoding = 'async';
-      im.onload = function () { img[n] = im; ok(im); };
+      /* decode off the main thread before the first draw, so a big sheet never freezes the page */
+      im.onload = function () { var d = im.decode ? im.decode() : Promise.resolve(); d.catch(function () {}).then(function () { img[n] = im; ok(im); }); };
       im.onerror = function () { delete wait[n]; ok(null); };
       im.src = BASE + n + '.webp?v=' + VER;
     }));
@@ -435,15 +451,15 @@
         if (tok !== ptok) return ok();
         if (!im || (o.soft && Date.now() - asked > 1800)) { if (mode === 'playing') idle(); return ok(); }
         mode = 'playing'; fab.classList.remove('ax-m-idle');
-        var m = CL[id], step = 1000 / (FPS * (o.speed || 1)), f = 0, t0 = 0, hooks = (SFX[id] || []).concat(o.at || []), fired = [];
-        blit(id, 0);
+        var m = CL[id], rv = !!o.rev, fr = function (i) { return rv ? m.n - 1 - i : i; }, step = 1000 / (FPS * (o.speed || 1)), f = 0, t0 = 0, hooks = (SFX[id] || []).concat(o.at || []), fired = [];
+        blit(id, fr(0));
         function tick(t) {
           if (tok !== ptok) return;
           if (!t0) t0 = t;
           if (t - t0 >= step) {
             t0 += step * Math.max(1, Math.floor((t - t0) / step));
             if (f >= m.n - 1) { raf = 0; if (!o.keep) idle(); return fin(); }
-            f++; blit(id, f);
+            f++; blit(id, fr(f));
             for (var i = 0; i < hooks.length; i++) if (!fired[i] && f / m.n >= hooks[i][0]) { fired[i] = 1; var h = hooks[i][1]; if (typeof h === 'string') Snd.play(h); else h(); }
           }
           raf = requestAnimationFrame(tick);
@@ -466,10 +482,14 @@
   /* ---------- bubble ---------- */
   function placeBubble() {
     var r = fab.getBoundingClientRect(), H = window.innerHeight;
-    var left = Math.max(10, r.left + 2), bottom = H - r.top - 4;
+    var left = Math.max(10, r.left + 2), bottom = Math.min(H - 60, Math.max(8, H - r.top - 4));
     bub.style.left = left + 'px'; bub.style.right = 'auto';
-    bub.style.bottom = Math.min(H - 60, Math.max(8, bottom)) + 'px';
+    /* pin the bubble's top edge and lift it by its own height with `translate`: it can grow while the
+       text types in without moving its layout box, so it never counts as a layout shift */
+    if (UPLIFT) { bub.style.bottom = 'auto'; bub.style.top = (H - bottom) + 'px'; bub.style.translate = '0 -100%'; }
+    else bub.style.bottom = bottom + 'px';
   }
+  var UPLIFT = !!(window.CSS && window.CSS.supports && window.CSS.supports('translate', '0 -100%'));  /* window.CSS: a local CSS string shadows the global */
   function chip(label, fn, alt) {
     var b = document.createElement('button'); b.type = 'button';
     b.className = 'ax-m-chip' + (alt ? ' alt' : ''); b.textContent = label;
@@ -491,8 +511,8 @@
   function buildChips(c) {
     if (Array.isArray(c)) c.forEach(function (x) { chip(x[0], x[1], x[2]); });
     else if (PAGE === 'notfound') {
-      chip(T.home, function () { go(homeHref); });
-      chip(T.services, function () { go(servicesHref); }, true);
+      chip(T.home, function () { navTo(homeHref); });
+      chip(T.services, function () { navTo(servicesHref); }, true);
       chip(pick(T.qs.notfound), function (q) { sendChat(q); }, true);
     } else {
       var qs = T.qs[PAGE] || T.qs.other, a = pick(qs), b = pick(qs);
@@ -575,46 +595,53 @@
     mode = 'idle';
     clip('wake', { force: true, done: function () { if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
   }
-  /* he tiptoes off the left edge of the screen; a small tab stays so one tap brings him back */
+  /* he walks to the left edge of the screen and slips behind it (clip 'edgeout'), then peeks out with
+     his head now and then (clip 'edgepeek'); one tap brings him back. Both clips come from the same video,
+     whose frame edge sits at x = EDGE in the 720x1280 source space. */
+  var EDGE = CL.edgeout ? CL.edgeout.box[0] + 4 : 140;
   function sneakAway() {
     if ((mode !== 'sleep' && mode !== 'idle') || chatOpen()) return;
     clearTimeout(timers.z); clearTimeout(timers.idle); hideBubble();
-    fab.classList.remove('ax-m-sleep'); mode = 'idle';
-    clip('hide', { keep: true, force: true, done: function () {
-      if (mode !== 'playing') return;
-      mode = 'hidden'; hiddenAt = Date.now();
-      /* he has sunk out of the frame: the last frame is empty, and the glowing edge marks where he went */
-      blit('hide', HIDE_OUT); setTuck(false); showEdge(true);
-      later('peek', peek, 5000 + Math.random() * 4000);
+    fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
+    setTuck(true); showEdge(true);
+    clip('edgeout', { keep: true, force: true, done: function () {
+      if (!away) return;
+      mode = 'hidden'; hiddenAt = Date.now(); clear();
+      load('edgepeek');
+      later('peek', peek, 3500 + Math.random() * 3000);
     } });
   }
-  /* the glowing edge board that he hides behind */
-  var HIDE_OUT = 28, HIDE_HEAD = 23;
+  /* the glowing edge board he hides behind */
   function showEdge(on) {
     if (!edgeEl) return;
     if (on) { var r = fab.getBoundingClientRect(); edgeEl.style.bottom = Math.max(0, innerHeight - r.bottom - 20) + 'px'; }
     edgeEl.classList.toggle('on', !!on);
   }
-  /* how far the rig slides left (px). Tucked hides him; peek shows the head for a moment */
-  function setTuck(peeking) {
-    var r = fab.getBoundingClientRect(), away = r.left + fab.offsetWidth * .75;
-    rig.style.transform = away > 0 ? 'translateX(' + (-away * (peeking ? .42 : 1)).toFixed(1) + 'px)' : '';
+  /* slide the rig so the clip's frame edge lands exactly on the screen's left edge */
+  function setTuck(on) {
+    if (!on) { rig.style.transform = ''; return; }
+    var r = fab.getBoundingClientRect(), x = r.left + fab.offsetWidth / 2 + (EDGE - (IDLE[0] + IDLE[2]) / 2) * K;
+    /* the hard cut of the video frame sits just under the glowing board, so the whole face shows when he peeks */
+    var lip = edgeEl ? Math.max(0, edgeEl.offsetWidth - 2) : 0;
+    rig.style.transform = 'translateX(' + (lip - x).toFixed(1) + 'px)';
   }
   function peek() {
-    if (mode !== 'hidden' || chatOpen()) return;
-    blit('hide', HIDE_HEAD); setTuck(true);
-    if (!muted && Math.random() < .5) say(pick(T.peek), { force: false });
-    later('peek', function () {
-      if (mode !== 'hidden') return;
-      blit('hide', HIDE_OUT); setTuck(false);
-      later('peek', peek, 16000 + Math.random() * 14000);
-    }, 2600);
+    if (!away) return;
+    if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 6000);
+    if (!muted && Math.random() < .45 && Date.now() - lastMsg > 20000) setTimeout(function () { if (away) say(pick(T.peek), { force: false, ms: 3800 }); }, 900);
+    clip('edgepeek', { keep: true, force: true, done: function () {
+      later('peek', function () {
+        if (!away) return;
+        mode = 'hidden'; clear();
+        later('peek', peek, 12000 + Math.random() * 12000);
+      }, 1600);
+    } });
   }
-  /* one tap brings him back out from behind the edge */
+  /* one tap brings him back: he walks in from the same edge */
   function found() {
     clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.peek); hideBubble();
     fab.classList.remove('ax-m-sleep'); setTuck(false); showEdge(false);
-    mode = 'idle'; foundAt = Date.now();
+    away = false; mode = 'idle'; foundAt = Date.now();
     clip('walkin', { force: true, at: [[.58, function () { say(pick(T.found), { chips: true, force: true }); }]] });
   }
   function knock(msg) {
@@ -632,9 +659,10 @@
     var hello = visits > 1 ? pick(T.back) : pick(h >= 5 && h < 12 ? T.morning : h >= 12 && h < 17 ? T.noon : T.evening);
     var greet = (first && PAGE !== 'notfound' ? hello + '\n' : '') + pick(T.hi[PAGE] || T.hi.other);
     var opts = { chips: true, force: true, ms: 11000 };
-    if (RM) { idle(); setTimeout(function () { say(greet, opts); }, 600); return; }
+    /* reduced motion or a lite device: he is simply there, no entrance clip to download */
+    if (RM || LITE) { idle(); setTimeout(function () { say(greet, opts); }, 600); return; }
     mode = 'idle';
-    clip('walkin', {
+    clip(first ? 'walkin' : 'hello', {
       force: true,
       at: [[.6, function () { if (PAGE !== 'notfound') say(greet, opts); }]],
       done: function () { if (PAGE === 'notfound') { go('shrug'); setTimeout(function () { say(greet, opts); }, 900); } }
@@ -642,14 +670,16 @@
   }
 
   /* idle scheduler: small life signs, now and then a hint */
-  var knocks = 0, lastKnock = 0, impatient = false, scrollHinted = false, lastIdleClip = '';
+  var knocks = 0, lastKnock = 0, impatient = false, tiptoed = false, scrollHinted = false, lastIdleClip = '';
   /* clips with no click or event behind them: they rotate while he stands, reads or the visitor scrolls */
-  var IDLE_POOL = ['look', 'present', 'wait', 'read', 'think', 'search', 'listen'];
+  var PAGE_IDLE = { service: ['coin'], services: ['coin'], privacy: ['guard'], notfound: ['shrug'], work: ['amazed'], about: ['heart'], links: ['phone'] };
+  var IDLE_POOL = ['look', 'present', 'wait', 'read', 'think', 'search', 'listen', 'tilt'].concat(PAGE_IDLE[PAGE] || []);
   var bag = [];
   /* shuffled rounds: every clip plays once per round, and never the same clip twice in a row */
   function nextIdle() {
     if (!bag.length) {
-      bag = IDLE_POOL.slice();
+      bag = IDLE_POOL.filter(function (c) { return !LITE || img[c]; });
+      if (!bag.length) bag = ['look'];
       for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
     }
     var c = bag.pop();
@@ -661,10 +691,11 @@
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct, doc = document.documentElement;
     if (quiet > 90000) return sleep();
+    if (quiet > 45000 && !tiptoed) { tiptoed = true; return go('sneak'); }
     if (quiet > 17000 && !impatient) { impatient = true; return go('impatient'); }
     if (quiet > 8500 && knocks < 1 && Date.now() - lastKnock > 8000) { knocks++; lastKnock = Date.now(); return knock('attn'); }
     if (!scrollHinted && PAGE !== 'notfound' && scrollY < 40 && doc.scrollHeight > innerHeight * 1.8 && Date.now() - t0 > 12000 && quiet > 4000) {
-      scrollHinted = true; return react('scroll', { clip: 'down', cool: 1e9 });
+      scrollHinted = true; return react('scroll', { clip: ['down', 'hint'], cool: 1e9 });
     }
     var r = Math.random();
     if (r < .55) go(nextIdle());
@@ -674,7 +705,7 @@
   }
 
   function activity() {
-    lastAct = Date.now(); knocks = 0; impatient = false;
+    lastAct = Date.now(); knocks = 0; impatient = false; tiptoed = false;
     /* a hidden mascot only comes back on a tap (see the click handler), not on every mouse move */
     if (mode === 'sleep') wake();
   }
@@ -684,7 +715,7 @@
   var cd = {}, lastReact = 0;
   function react(kind, o) {
     o = o || {};
-    if (chatOpen() || document.hidden || mode === 'boot' || mode === 'hidden') return;
+    if (chatOpen() || document.hidden || mode === 'boot' || away) return;
     var now = Date.now();
     if (cd[kind] && now - cd[kind] < (o.cool || 20000)) return;
     if (!o.must && now - lastReact < 5000) return;
@@ -708,7 +739,7 @@
     if (v > 4.5 && msgCount > 0) react('fast', { clip: 'startle', cool: 25000 });
     var doc = document.documentElement;
     if (scrollY + innerHeight >= doc.scrollHeight - 40 && doc.scrollHeight > innerHeight * 1.6)
-      setTimeout(function () { react('bottom', { clip: 'bow', chips: true, cool: 90000 }); }, 400);
+      setTimeout(function () { react('bottom', { clip: ['bow', 'clap'], chips: true, cool: 90000 }); }, 400);
     if (up && scrollY < 60 && maxY > innerHeight * 1.5) { maxY = 0; react('top', { clip: 'flip', cool: 60000 }); }
   }
   var SECCLIP = { services: 'search', contact: 'beckon', faq: 'look', process: 'look', 'what-we-do': 'present', values: 'heart' };
@@ -754,7 +785,7 @@
     if (FINE) document.addEventListener('mouseover', function (e) {
       if (mode !== 'idle' || !e.target.closest) return;
       var card = e.target.closest('.card');
-      if (card) { var t = cardTitle(card); if (t) react('card', { clip: 'present', t: t, cool: 18000 }); return; }
+      if (card) { var t = cardTitle(card); if (t) { if (PAGE === 'work') react('work', { clip: 'amazed', cool: 18000 }); else react('card', { clip: 'present', t: t, cool: 18000 }); } return; }
       var cta = e.target.closest('a[href*="wa.me"],a[href*="#contact"],.btn-primary,.cta-button,.floating-wa');
       if (cta && !fab.contains(cta)) react('cta', { clip: 'point', cool: 60000 });
     }, { passive: true });
@@ -764,7 +795,7 @@
       var el = e.target;
       if (!el.matches || !el.matches('input,textarea,select') || el.closest('#ax-ai-panel')) return;
       if (el.type === 'hidden' || el.type === 'checkbox' || el.type === 'radio') return;
-      react('formFocus', { clip: 'listen', cool: 180000 });
+      react('formFocus', { clip: ['listen', 'nod'], cool: 180000 });
     });
     document.addEventListener('input', function (e) {
       var el = e.target;
@@ -773,7 +804,7 @@
     });
     document.addEventListener('submit', function (e) {
       if (e.target.closest && e.target.closest('#ax-ai-panel')) return;
-      react('formSend', { clip: ['clap', 'highfive'], cool: 30000, must: true });
+      react('formSend', { clip: 'celebrate', cool: 30000, must: true });
     }, true);
     /* FAQ items opened */
     document.addEventListener('toggle', function (e) {
@@ -784,6 +815,27 @@
       if (e.target.closest && e.target.closest('#ax-ai-panel')) return;
       react('copy', { clip: 'idea', cool: 30000 });
     });
+    var selT = 0;
+    document.addEventListener('selectionchange', function () {
+      clearTimeout(selT);
+      selT = setTimeout(function () {
+        var sel = window.getSelection && getSelection(), n = sel && sel.anchorNode;
+        if (!sel || String(sel).trim().length < 25 || (n && n.parentElement && n.parentElement.closest('#ax-ai-panel,.ax-m-bubble'))) return;
+        react('select', { clip: 'tilt', cool: 120000 });
+      }, 700);
+    });
+    /* touch screens have no hover: react when a card scrolls into the middle of the screen */
+    if (!FINE && 'IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting || mode !== 'idle') return;
+          var t = cardTitle(en.target);
+          if (PAGE === 'work') react('work', { clip: 'amazed', cool: 30000 });
+          else if (t) react('card', { clip: 'present', t: t, cool: 30000 });
+        });
+      }, { threshold: .9, rootMargin: '-25% 0px -25% 0px' });
+      document.querySelectorAll('.card').forEach(function (c) { cio.observe(c); });
+    }
     document.addEventListener('contextmenu', function () { react('right', { clip: 'look', cool: 90000 }); });
     addEventListener('offline', function () { react('offline', { clip: 'sad', must: true, cool: 5000 }); });
     addEventListener('online', function () { react('online', { clip: 'dance', must: true, cool: 5000 }); });
@@ -809,9 +861,9 @@
       if (retDone || !awayAt || Date.now() - awayAt < 15000) return;
       retDone = true; lastAct = Date.now();
       setTimeout(function () {
-        if (mode === 'hidden') return found();
+        if (away) return found();
         if (mode === 'sleep') wake(true);
-        else go('wake');
+        else go('hide', { rev: true });
         setTimeout(function () { say(pick(T.ret), { force: !muted }); }, 1500);
       }, 400);
     });
@@ -872,11 +924,11 @@
       if (document.readyState === 'complete') setTimeout(fn, 300);
       else addEventListener('load', function () { setTimeout(fn, 300); }, { once: true });
     };
-    Promise.all([load('idle'), load('walkin')]).then(function (r) {
+    Promise.all([load('idle'), LITE || RM ? null : load((function () { try { return sessionStorage.getItem('axm-in') ? 'hello' : 'walkin'; } catch (e) { return 'walkin'; } })())]).then(function (r) {
       if (!r[0]) { mode = 'idle'; return; }
-      afterLoad(function () { setTimeout(enter, RM ? 200 : 400); });
+      afterLoad(function () { var go2 = function () { setTimeout(enter, RM ? 200 : 400); }; if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 1500 }); else go2(); });
     });
-    var warmed = false, warm = function () { if (warmed) return; warmed = true; ['knock', 'bye', 'thumbs', 'look', 'present', 'startle', 'yawn', 'wake', 'sneak'].forEach(function (n, i) { setTimeout(function () { load(n); }, i * 500); }); };
+    var warmed = false, warm = function () { if (warmed || LITE) return; warmed = true; ['knock', 'look', 'present', 'wait', 'think', 'tilt', 'thumbs', 'edgeout'].forEach(function (n, i) { setTimeout(function () { load(n); }, i * 500); }); };
     ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); });
     afterLoad(function () { setTimeout(warm, 7000); });
     watchSections(); watchActions(); watchExit();
@@ -884,13 +936,13 @@
     var lastShy = 0;
     fab.addEventListener('click', function (e) {
       activity();
-      if (mode === 'hidden') { e.stopImmediatePropagation(); e.preventDefault(); found(); }
+      if (away) { e.stopImmediatePropagation(); e.preventDefault(); found(); }
       else if (Date.now() - foundAt < 1600) { e.stopImmediatePropagation(); e.preventDefault(); }
       else hideBubble();
     }, true);
     fab.addEventListener('mouseenter', function () {
       activity();
-      if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 45000) { lastShy = Date.now(); go('shy'); }
+      if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 30000) { lastShy = Date.now(); go(Math.random() < .5 ? 'shy' : 'tilt'); }
     });
     addEventListener('mousemove', onMove, { passive: true });
     addEventListener('scroll', onScroll, { passive: true });
@@ -904,7 +956,7 @@
     var wasOpen = false;
     var mo = new MutationObserver(function () {
       var open = chatOpen();
-      if (open) { hideBubble(); if (mode === 'hidden') found(); }
+      if (open) { hideBubble(); if (away) found(); }
       else if (wasOpen) { lastAct = Date.now(); setTimeout(function () { react('closed', { clip: 'bye', cool: 90000 }); }, 500); }
       wasOpen = open;
     });

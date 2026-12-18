@@ -326,6 +326,7 @@ html[dir="rtl"] .ax-ai-panel{left:10px;right:10px}
   <!-- Page Specific Styles -->
   <style>
     .tagline { font-family: 'Outfit', sans-serif; margin-bottom: 25px; letter-spacing: 0.2em; font-size: clamp(0.7rem, 1.5vw, 0.9rem); color: var(--accent); text-transform: uppercase; display: inline-block; padding: 8px 24px; border: 1px solid var(--accent); border-radius: 50px; background: rgba(159, 255, 0, 0.05); }
+[data-theme="light"] .tagline { color: #3f6b00; border-color: #4d7c0f; background: rgba(107, 179, 0, 0.1); }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 60px; }
     .stat { position: relative; background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; transition: all .3s; }
     .stat:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); }
@@ -362,11 +363,11 @@ html[dir="rtl"] .ax-ai-panel{left:10px;right:10px}
       AXENTRO
     </a>
     <div class="nav-links">
-      <a href="index.html#home" class="nav-link js-utm-link" aria-label="Home"><i class="fas fa-home" aria-hidden="true"></i> <span data-i18n="nav_home">الرئيسية</span></a>
-      <a href="/services/" class="nav-link js-utm-link" aria-label="Services"><i class="fas fa-cogs" aria-hidden="true"></i> <span data-i18n="nav_services">الخدمات</span></a>
-      <a href="/work/" class="nav-link js-utm-link" aria-label="Our Work"><i class="fas fa-diagram-project" aria-hidden="true"></i> <span data-i18n="nav_work">أعمالنا</span></a>
-      <a href="about.html" class="nav-link js-utm-link active" aria-label="About Us"><i class="fas fa-circle-info" aria-hidden="true"></i> <span data-i18n="nav_about">من نحن</span></a>
-      <a href="index.html#contact" class="nav-link js-utm-link" aria-label="Contact"><i class="fas fa-phone-alt" aria-hidden="true"></i> <span data-i18n="nav_contact">اتصل بنا</span></a>
+      <a href="index.html#home" class="nav-link js-utm-link"><i class="fas fa-home" aria-hidden="true"></i> <span data-i18n="nav_home">الرئيسية</span></a>
+      <a href="/services/" class="nav-link js-utm-link"><i class="fas fa-cogs" aria-hidden="true"></i> <span data-i18n="nav_services">الخدمات</span></a>
+      <a href="/work/" class="nav-link js-utm-link"><i class="fas fa-diagram-project" aria-hidden="true"></i> <span data-i18n="nav_work">أعمالنا</span></a>
+      <a href="about.html" class="nav-link js-utm-link active"><i class="fas fa-circle-info" aria-hidden="true"></i> <span data-i18n="nav_about">من نحن</span></a>
+      <a href="index.html#contact" class="nav-link js-utm-link"><i class="fas fa-phone-alt" aria-hidden="true"></i> <span data-i18n="nav_contact">اتصل بنا</span></a>
     </div>
     <div class="nav-controls">
       <button id="lang-switcher" class="nav-btn ripple-btn" aria-label="Switch Language">
@@ -499,7 +500,7 @@ html[dir="rtl"] .ax-ai-panel{left:10px;right:10px}
   <script src="assets/js/particles.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/ai-assistant.js" defer></script>
-  <script src="/assets/js/ax-mascot.js?v=11" defer></script>
+  <script src="/assets/js/ax-mascot.js?v=12" defer></script>
   
   <script type="application/json" id="ax-analytics">{"page": "about", "utm_campaign_default": "axentro", "enable_qr_scan": true, "enable_internal_utm_links": true, "enable_service_hash_title": true, "service_hash_ids": ["websites", "portfolio", "booking", "clinics", "ecommerce", "inventory", "crm", "qr-menu", "listings"], "service_title_prefix": "تفاصيل الخدمة: "}</script>
   <script src="/assets/js/page.js" defer></script>
