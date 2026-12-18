@@ -4,8 +4,8 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 12;
-  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":15,"cols":4,"cw":172,"ch":215,"box":[136,460,614,1058]},"edgepeek":{"n":29,"cols":11,"cw":36,"ch":151,"box":[136,586,237,1006]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 13;
+  var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
   /* sounds tied to moments of a clip: [fraction of the clip, sound] */
@@ -23,7 +23,7 @@
   var FINE = window.matchMedia('(pointer: fine)').matches;
   /* old phones, Save-Data or a 2G/3G link: no preloading, and only clips that are already downloaded play while idle */
   var NET = navigator.connection || {};
-  var LITE = !!(NET.saveData || /(^|-)2g|3g/.test(NET.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+  var LITE = !!(NET.saveData || /(^|-)2g$/.test(NET.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 1));
 
   /* ---------- where are we ---------- */
   var PAGE_AR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
@@ -63,164 +63,166 @@
 
   /* ---------- copy ---------- */
   var T = AR ? {
-    hush: 'هوووش…', name: 'مساعد Axentro', status: 'متصل الآن', close: 'إغلاق', sndOn: 'كتم الصوت', sndOff: 'تشغيل الصوت',
-    chat: 'ابدأ محادثة 💬', services: 'شوف الخدمات', home: 'الرئيسية 🏠',
-    morning: ['صباح الخير ☀️ نورت Axentro!', 'صباح الفل ☕ أهلاً بيك في Axentro'],
-    noon: ['أهلاً بيك في Axentro 👋', 'نورتنا 👋 أهلاً بيك'],
-    evening: ['مساء الخير 🌙 نورت Axentro', 'مساء النور ✨ أهلاً بيك'],
-    back: ['رجعت تاني! 😄 وحشتنا', 'أهلاً بيك تاني 👋 مبسوطين إنك رجعت'],
+    hush: 'هشش…', name: 'مساعد Axentro', status: 'متاح الآن', close: 'إغلاق', sndOn: 'كتم الصوت', sndOff: 'تشغيل الصوت',
+    chat: 'ابدأ المحادثة', services: 'استعرض الخدمات', home: 'الصفحة الرئيسية',
+    morning: ['صباح الخير، أهلاً بيك في Axentro', 'صباح الخير ☀️ نورت Axentro'],
+    noon: ['أهلاً بيك في Axentro', 'أهلاً بيك 👋 مبسوطين بزيارتك'],
+    evening: ['مساء الخير، أهلاً بيك في Axentro', 'مساء الخير 🌙 نورت Axentro'],
+    back: ['أهلاً بيك تاني 👋 مبسوطين إنك رجعت', 'نورتنا تاني، نكمّل من مكان ما وقفنا؟'],
     hi: {
-      home: ['أنا مساعدك هنا، اسألني عن أي خدمة أو فكرة مشروع 👇', 'قولي نشاطك وأنا أقولك نبدأ منين 👇'],
-      services: ['هنا كل خدماتنا… محتار تختار؟ اسألني 👇', 'قولي نوع شغلك وأنا أرشحلك الأنسب 👇'],
-      service: ['شايفك مهتم بـ' + S + ' 👀 اسألني أي حاجة عنه', 'دي صفحة ' + S + '… عندك سؤال؟ 👇'],
-      about: ['عايز تعرفنا أكتر؟ اسألني أي حاجة عن Axentro 👇', 'هنا هتعرف إحنا مين وبنشتغل إزاي… وأنا أجاوبك 👇'],
-      links: ['كل طرق التواصل معانا في مكان واحد 👇 أو اسألني هنا', 'اختار الطريقة اللي تريحك، أو كلمني على طول 👇'],
-      privacy: ['بياناتك في أمان معانا 🔒 عندك سؤال عن الخصوصية؟', 'لو في أي نقطة مش واضحة في الخصوصية، اسألني 👇'],
-      notfound: ['أوبس! 🤔 الصفحة دي تاهت مني… بس متقلقش، أوصلك للي محتاجه', 'الصفحة دي مش موجودة 😅 خليني أساعدك تلاقي اللي بتدور عليه'],
-      work: ['دي نماذج من شغلنا 👀 لو عجبك حاجة اسألني عنها', 'شوف المشاريع اللي نفذناها… وقولي تحب نعملك إيه 👇'],
-      other: ['محتاج مساعدة؟ أنا هنا 👋']
+      home: ['أنا مساعدك هنا. قولي نشاطك وأنا أرشّحلك الحل المناسب', 'محتاج موقع أو نظام لشغلك؟ اسألني وهوضحلك كل حاجة'],
+      services: ['هنا كل خدماتنا. لو محتار، قولي نشاطك وأرشّحلك الأنسب', 'كل خدمة هنا معمولة لمشكلة حقيقية في الشغل. اسألني عن أي واحدة'],
+      service: ['دي صفحة ' + S + '. اسألني عن المميزات أو المدة أو التكلفة', 'مهتم بـ' + S + '؟ أقدر أوضحلك يناسب شغلك إزاي'],
+      about: ['دي قصتنا وطريقة شغلنا. عندك سؤال عن Axentro؟', 'عايز تعرف بنشتغل إزاي من الفكرة للتسليم؟ اسألني'],
+      links: ['كل طرق التواصل في مكان واحد. اختار اللي يريحك', 'تحب تكلمنا على طول؟ واتساب هو الأسرع'],
+      privacy: ['لو أي جزء في سياسة الخصوصية مش واضح، اسألني وأوضحه', 'بياناتك بنتعامل معاها بمسؤولية. عندك سؤال؟'],
+      notfound: ['الصفحة دي مش موجودة، بس أقدر أوصلك للي بتدور عليه', 'يبدو إن الرابط ده اتغيّر. خليني أساعدك تلاقي اللي محتاجه'],
+      work: ['دي مشاريع نفذناها لعملاء حقيقيين. عجبك حاجة؟ اسألني عنها', 'شوف شغلنا، ولو حابب حاجة شبهه لنشاطك قولي'],
+      other: ['محتاج مساعدة؟ أنا موجود']
     },
     qs: {
-      home: ['إيه الخدمات اللي بتقدموها؟', 'محتاج موقع لشركتي، أبدأ إزاي؟', 'المشروع بياخد وقت قد إيه؟', 'بتعملوا أنظمة للمحلات والشركات؟'],
-      services: ['أنهي خدمة تناسب نشاطي؟', 'ممكن تعملولي نظام مخصص؟', 'بتقدموا دعم بعد التسليم؟', 'الفرق بين الموقع والنظام إيه؟'],
-      service: ['إيه مميزات ' + S + '؟', S + ' بياخد وقت قد إيه؟', 'ينفع أشوف أمثلة على ' + S + '؟', 'التكلفة بتتحدد إزاي في ' + S + '؟'],
-      about: ['مين ورا Axentro؟', 'بتشتغلوا إزاي من الفكرة للتسليم؟', 'إيه اللي يميزكم؟', 'بتشتغلوا مع عملاء برا مصر؟'],
-      links: ['أسرع طريقة أكلمكم بيها إيه؟', 'فين أشوف شغلكم؟', 'بتردوا إمتى عادةً؟'],
-      privacy: ['بتعملوا إيه ببياناتي؟', 'بياناتي بتتشارك مع حد؟', 'إزاي أطلب مسح بياناتي؟'],
+      home: ['إيه الخدمات اللي بتقدموها؟', 'محتاج موقع لشركتي، أبدأ منين؟', 'المشروع بياخد وقت قد إيه؟', 'بتعملوا أنظمة للمحلات والشركات؟'],
+      services: ['أنهي خدمة تناسب نشاطي؟', 'ممكن نظام مخصص لشغلي؟', 'فيه دعم بعد التسليم؟', 'إيه الفرق بين الموقع والنظام؟'],
+      service: ['إيه مميزات ' + S + '؟', S + ' بياخد وقت قد إيه؟', 'ينفع أشوف أمثلة على ' + S + '؟', 'التكلفة بتتحدد إزاي؟'],
+      about: ['مين ورا Axentro؟', 'خطوات الشغل من الفكرة للتسليم؟', 'إيه اللي يميزكم؟', 'بتشتغلوا مع عملاء برا مصر؟'],
+      links: ['أسرع طريقة أتواصل بيها؟', 'فين أشوف شغلكم؟', 'بتردوا في خلال قد إيه؟'],
+      privacy: ['بتستخدموا بياناتي في إيه؟', 'بياناتي بتتشارك مع حد؟', 'إزاي أطلب مسح بياناتي؟'],
       notfound: ['ساعدني ألاقي اللي بدور عليه', 'إيه الخدمات اللي عندكم؟'],
-      work: ['ممكن تعملولي حاجة زي دي؟', 'المشروع ده اتعمل في قد إيه؟', 'إيه الخدمة المناسبة لنشاطي؟'],
+      work: ['ممكن تعملولي حاجة زي دي؟', 'مشروع زي ده بياخد قد إيه؟', 'أنهي خدمة تناسب نشاطي؟'],
       other: ['إيه الخدمات اللي بتقدموها؟', 'عايز أبدأ مشروع']
     },
     page: {
-      home: ['عندك فكرة مشروع؟ احكيلي عنها وأنا أقولك نبدأ منين ✨', 'محتاج موقع أو نظام لشغلك؟ أنا معاك خطوة بخطوة', '💬 اسألني عن أي خدمة وأنا أوضحهالك في ثواني'],
-      services: ['🎯 قولي نوع نشاطك وأنا أرشحلك أنسب حل', 'مش لاقي اللي محتاجه؟ بنعمل حلول مخصصة كمان 🛠️', 'كل خدمة هنا معمولة لمشكلة حقيقية في الشغل… دوس على أي واحدة'],
-      service: ['عايز تعرف ' + S + ' هيخدم شغلك إزاي؟ احكيلي عن نشاطك', '💡 عندك سؤال عن ' + S + '؟ اسألني على طول', '⏱️ عايز تعرف المدة المتوقعة لـ' + S + '؟ اسألني'],
-      about: ['🤝 هدفنا نبني حاجة تخدم شغلك فعلاً، مش مجرد شكل حلو', 'عايز تعرف خطوات شغلنا؟ اسألني 🧩'],
-      links: ['📲 دوس على أي لينك وهتوصلنا على طول', 'لو مستعجل، واتساب أسرع طريقة ⚡'],
-      privacy: ['🔒 لو في جزء مش واضح، اسألني وأشرحهولك ببساطة', 'خصوصيتك تهمنا… أي سؤال أنا موجود'],
-      notfound: ['جرب ترجع للرئيسية أو شوف خدماتنا 👇', 'ممكن اللينك فيه غلطة صغيرة… قولي كنت بتدور على إيه 🔍'],
-      work: ['✨ كل مشروع هنا اتعمل لعميل حقيقي… دوس على أي واحد', 'عايز حاجة شبه دي لشغلك؟ اسألني 👇'],
-      other: ['محتاج مساعدة؟ أنا هنا 👋']
+      home: ['عندك فكرة مشروع؟ احكيلي عنها وأقولك نبدأ منين', 'بنبني مواقع وأنظمة بتوفر وقتك وبتزوّد مبيعاتك. تحب تعرف إزاي؟', 'سؤال واحد كفاية: نشاطك إيه؟ وأنا أرشّحلك الحل'],
+      services: ['قولي نوع نشاطك وأرشّحلك أنسب خدمة', 'مش لاقي اللي محتاجه؟ بنعمل حلول مخصصة كمان', 'دوس على أي خدمة وشوف تفاصيلها، ولو محتار أنا موجود'],
+      service: ['تحب تعرف ' + S + ' هيفرق في شغلك إزاي؟ احكيلي عن نشاطك', 'عندك سؤال عن ' + S + '؟ اسألني مباشرة', 'تحب تعرف المدة المتوقعة لـ' + S + '؟ اسألني'],
+      about: ['هدفنا نبني حاجة بتخدم شغلك فعلاً، مش مجرد شكل حلو', 'تحب تعرف خطوات الشغل معانا؟ اسألني'],
+      links: ['دوس على أي رابط وهتوصلنا على طول', 'لو مستعجل، واتساب هو الأسرع'],
+      privacy: ['أي جزء مش واضح؟ اسألني وأشرحه ببساطة', 'خصوصيتك مهمة لنا. اسأل في أي وقت'],
+      notfound: ['ارجع للرئيسية أو استعرض خدماتنا من هنا', 'قولي كنت بتدور على إيه وأنا أوصلك له'],
+      work: ['كل مشروع هنا اتنفذ لعميل حقيقي. دوس على أي واحد', 'عايز حاجة شبه دي لشغلك؟ اسألني'],
+      other: ['محتاج مساعدة؟ أنا موجود']
     },
     sec: {
-      services: ['💡 مش عارف تختار أنهي خدمة؟ قولي نشاطك وأنا أرشحلك', 'دوس على أي خدمة وشوف تفاصيلها… ولو محتار اسألني 😉'],
-      contact: ['🚀 خطوة واحدة وتبدأ مشروعك! املا الفورم أو كلمني هنا', 'بنرد عليك في أسرع وقت ⚡ ابعتلنا تفاصيل فكرتك'],
-      faq: ['لو سؤالك مش موجود هنا، اسألني أنا مباشرة 😉'],
-      process: ['🧩 دي خطواتنا من الفكرة للتسليم… عايز تعرف مدة مشروعك؟'],
-      'what-we-do': ['قولي محتاج إيه بالظبط وأنا أوصلك للخدمة المناسبة 🎯'],
-      values: ['🤝 الشفافية والجودة أساس شغلنا… جرب تسألني أي حاجة']
+      services: ['مش عارف تختار؟ قولي نشاطك وأرشّحلك الأنسب', 'دوس على أي خدمة لتفاصيلها، ولو محتار اسألني'],
+      contact: ['خطوة واحدة وتبدأ مشروعك. املا النموذج أو كلمني هنا', 'ابعتلنا فكرتك وبنرد عليك في أسرع وقت'],
+      faq: ['لو سؤالك مش موجود هنا، اسألني مباشرة'],
+      process: ['دي خطواتنا من الفكرة للتسليم. تحب تعرف المدة المتوقعة لمشروعك؟'],
+      'what-we-do': ['قولي محتاج إيه بالظبط وأوصلك للخدمة المناسبة'],
+      values: ['الشفافية والجودة أساس شغلنا. اسألني عن أي حاجة']
     },
-    knock: ['طق طق 👀 لسه هنا؟ لو محتاج مساعدة أنا جاهز', 'ممكن أختصرلك وقت؟ اسألني أي سؤال ⚡', 'خبطت عليك 😄 عندك سؤال عن مشروعك؟'],
-    peek: ['بخ! 👀 دوس عليّا', 'أنا هنا… 🙈', 'شايفني؟ 😄'],
-    found: ['لقيتني! 🎉 يلا نبدأ كلام؟', 'مسكتني 😅 تحب أساعدك في إيه؟', 'تاداا! 🦾 أنا جاهز، اسألني'],
-    wake: ['أوه! كنت بشحن بطاريتي 🔋 أقدر أساعدك في إيه؟', 'صحيت! ⚡ كنت مستنيك'],
-    exit: ['استنى ثانية! ✋ لو عندك أي سؤال قبل ما تمشي، أنا هنا', 'قبل ما تمشي 👋 ممكن أساعدك في حاجة سريعة؟'],
-    fast: ['براحة! 😵‍💫 دوختني… بتدور على حاجة معينة؟', 'إيه السرعة دي 😅 قولي بتدور على إيه وأنا أوصلك'],
-    bottom: ['وصلت لآخر الصفحة! 🏁 عجبك اللي شفته؟ يلا نتكلم', 'برافو وصلت للآخر 🎉 خطوتك الجاية: كلمنا عن فكرتك'],
-    ret: ['رجعت! 👋 كنت مستنيك', 'أهلاً بيك تاني 😄 كمّل من مكان ما وقفت'],
-    cta: ['👌 الزرار ده هيوصلك لينا على طول', 'دوس وماتترددش 😉'],
+    knock: ['لسه معايا؟ لو عندك سؤال أنا جاهز', 'أقدر أوفر عليك وقت: اسألني أي سؤال عن مشروعك', 'عندك فكرة؟ احكيلي عنها في سطر'],
+    watch: ['هبص كده… حد شايفني؟ 👀', 'محدش واخد باله… هستخبى شوية', 'هشش… هروح أريّح ورا الشاشة'],
+    peek: ['أنا هنا… دوس عليّا', 'بتدور عليّا؟ 👀', 'لسه موجود، دوس وأرجع'],
+    found: ['لقيتني! 😄 تحب أساعدك في إيه؟', 'مسكتني! يلا نكمل، اسألني اللي إنت عايزه', 'رجعت ومعاك. نبدأ؟'],
+    wake: ['صحيت! أقدر أساعدك في إيه؟', 'أهلاً، كنت بريّح شوية. اسألني أي حاجة'],
+    exit: ['قبل ما تمشي: لو عندك سؤال، أنا هنا', 'ممكن أساعدك في حاجة سريعة قبل ما تمشي؟'],
+    fast: ['بتدور على حاجة معينة؟ قولي وأوصلك لها', 'شكلك مستعجل. اسألني وأوفر عليك الوقت'],
+    bottom: ['وصلت لآخر الصفحة. الخطوة الجاية: احكيلنا عن فكرتك', 'عجبك اللي شفته؟ يلا نتكلم عن مشروعك'],
+    ret: ['أهلاً بيك تاني، نكمّل؟', 'رجعت! أنا موجود لو عندك سؤال'],
+    cta: ['الزرار ده هيوصلك لنا مباشرة', 'دوس ونبدأ على طول'],
     r: {
-      top: ['🚀 رجعنا لفوق! عايز تروح فين؟', 'طيران لفوق ✈️ لو بتدور على حاجة قولي'],
-      copy: ['📋 نسخت حاجة؟ لو محتاج تفاصيل أكتر اسألني', 'نسخت؟ 👀 شكلها معلومة مهمة… عايز أشرحها أكتر؟'],
-      dark: ['🌙 الوضع الليلي! عيونك هترتاح كده', 'الوضع الغامق شكله أشيك 😎'],
-      light: ['☀️ نورت الدنيا!', 'وضع النهار ☀️ كله واضح كده'],
-      formFocus: ['✍️ بتكتب لنا؟ خد راحتك، ولو محتار في حاجة اسألني', 'اكتب فكرتك ببساطة وإحنا هنفهمك 👌'],
-      formLong: ['شكلها فكرة كبيرة 😄 كمّل، أنا متحمس!', 'كل ما تكتب تفاصيل أكتر، نقدر نساعدك أحسن 💡'],
-      formSend: ['🎉 تمام! بنستلم رسالتك وهنرد عليك في أقرب وقت', 'وصلت 🚀 هنكلمك قريب جداً'],
-      wa: ['💚 يلا على واتساب! مستنيينك', 'واتساب أسرع طريقة ⚡ مستنيينك هناك'],
-      tel: ['📞 هتكلمنا؟ مستنيين مكالمتك', 'اتصل وإحنا معاك 📞'],
-      mail: ['📧 ابعتلنا وهنرد عليك في أقرب وقت', 'إيميلك هيوصلنا على طول 📨'],
-      social: ['📸 هتلاقي شغلنا وأخبارنا هناك… تابعنا!', 'تابعنا عشان تشوف الجديد أول بأول 🔔'],
-      vcf: ['📇 احفظ رقمنا عشان توصلنا في أي وقت'],
-      card: ['👀 {t}… عايز تعرف تفاصيلها؟', 'شكلك مهتم بـ{t} 😉 اسألني عنها'],
-      faq: ['سؤال حلو 👌 لو عندك غيره اسألني', '💡 لو الإجابة مش كفاية، اسألني وأوضحلك أكتر'],
-      offline: ['📡 النت فصل! متقلقش، هستناك لما يرجع'],
-      online: ['📶 النت رجع! يلا نكمل 💪'],
-      right: ['🤫 بتدور على حاجة؟ اسألني أسهل'],
-      closed: ['لو احتجت حاجة تانية، أنا هنا 👋', 'كان كلام حلو 😄 أنا موجود في أي وقت'],
-      lang: ['🌍 هتغير اللغة؟ أنا بتكلم الاتنين 😉'],
-      select: ['🤔 بتنقي جزء معين؟ لو محتاج شرح أكتر اسألني'],
-      work: ['😮 حلو ده؟ نقدر نعملك حاجة زيه', '👀 عجبك المشروع ده؟ اسألني عنه']
+      top: ['رجعنا لأول الصفحة. تحب تروح فين؟', 'بتدور على حاجة معينة؟ قولي'],
+      copy: ['نسخت معلومة؟ لو محتاج تفاصيل أكتر اسألني', 'لو محتاج توضيح للجزء ده، أنا موجود'],
+      dark: ['الوضع الليلي مريح أكتر للعين 🌙', 'اختيار موفق، الوضع الليلي'],
+      light: ['الوضع النهاري ☀️', 'كده كل حاجة أوضح'],
+      formFocus: ['اكتب فكرتك ببساطة، وإحنا هنفهمها', 'خد وقتك، ولو محتار في حاجة اسألني'],
+      formLong: ['كل ما التفاصيل تزيد، نقدر نساعدك أحسن', 'فكرة واضحة. كمّل'],
+      formSend: ['رسالتك وصلت 🎉 هنرد عليك في أقرب وقت', 'تمام! استلمنا رسالتك وهنتواصل معاك قريب'],
+      wa: ['نشوفك على واتساب', 'واتساب هو أسرع طريقة، مستنيينك'],
+      tel: ['مستنيين مكالمتك', 'اتصل وإحنا معاك'],
+      mail: ['ابعتلنا وهنرد عليك في أقرب وقت', 'إيميلك هيوصل لنا على طول'],
+      social: ['هتلاقي أحدث شغلنا هناك', 'تابعنا عشان تشوف الجديد أول بأول'],
+      vcf: ['احفظ بياناتنا عشان توصل لنا في أي وقت'],
+      card: ['{t}: تحب تعرف تفاصيلها؟', 'مهتم بـ{t}؟ اسألني عنها'],
+      faq: ['لو الإجابة محتاجة توضيح أكتر، اسألني', 'عندك سؤال تاني؟ أنا موجود'],
+      offline: ['الإنترنت فصل. هستناك لما يرجع'],
+      online: ['الإنترنت رجع، نكمّل'],
+      right: ['بتدور على حاجة؟ اسألني أسهل'],
+      closed: ['لو احتجت حاجة تانية، أنا هنا', 'سعيد إني ساعدتك. موجود في أي وقت'],
+      lang: ['بتكلم العربي والإنجليزي، اختار اللي يريحك'],
+      select: ['محتاج شرح أكتر للجزء ده؟ اسألني'],
+      work: ['عجبك المشروع ده؟ نقدر نعملك حاجة زيه', 'مهتم بمشروع زي ده؟ اسألني عنه']
     }
   } : {
-    hush: 'Shhhh…', name: 'Axentro Assistant', status: 'Online now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
-    chat: 'Start a chat 💬', services: 'See services', home: 'Home 🏠',
-    morning: ['Good morning ☀️ Welcome to Axentro!', 'Morning ☕ Great to have you here'],
-    noon: ['Welcome to Axentro 👋', 'Hi there 👋 Glad you stopped by'],
-    evening: ['Good evening 🌙 Welcome to Axentro', 'Evening ✨ Welcome in'],
-    back: ['Welcome back! 😄 We missed you', 'Good to see you again 👋'],
+    hush: 'Shh…', name: 'Axentro Assistant', status: 'Available now', close: 'Close', sndOn: 'Mute sounds', sndOff: 'Turn sounds on',
+    chat: 'Start a chat', services: 'Browse services', home: 'Home page',
+    morning: ['Good morning, welcome to Axentro', 'Good morning ☀️ Welcome to Axentro'],
+    noon: ['Welcome to Axentro', 'Hello 👋 Great to have you here'],
+    evening: ['Good evening, welcome to Axentro', 'Good evening 🌙 Welcome to Axentro'],
+    back: ['Welcome back 👋 Good to see you again', 'Welcome back. Shall we pick up where we left off?'],
     hi: {
-      home: ['I\'m your guide here. Ask me about any service or project idea 👇', 'Tell me about your business and I\'ll suggest where to start 👇'],
-      services: ['All our services in one place. Not sure which one? Ask me 👇', 'Tell me what you do and I\'ll suggest the best fit 👇'],
-      service: ['Looks like you\'re interested in ' + S + ' 👀 Ask me anything', 'This page is all about ' + S + '. Any questions? 👇'],
-      about: ['Want to know us better? Ask me anything about Axentro 👇', 'Here\'s who we are and how we work, and I can fill in the gaps 👇'],
-      links: ['Every way to reach us, in one place 👇 Or just ask me', 'Pick whatever suits you, or talk to me right here 👇'],
-      privacy: ['Your data is safe with us 🔒 Any privacy question?', 'If anything here isn\'t clear, just ask me 👇'],
-      notfound: ['Oops! 🤔 This page wandered off… no worries, I\'ll get you back on track', 'This page doesn\'t exist 😅 Let me help you find what you need'],
-      work: ['Some of our work 👀 Ask me about anything you like', 'Browse our projects… then tell me what you need 👇'],
-      other: ['Need a hand? I\'m right here 👋']
+      home: ['I\'m your guide here. Tell me about your business and I\'ll suggest the right solution', 'Need a website or a business system? Ask me anything'],
+      services: ['All our services in one place. Not sure? Tell me what you do and I\'ll recommend one', 'Each service solves a real business problem. Ask me about any of them'],
+      service: ['This is our ' + S + ' page. Ask me about features, timelines or cost', 'Interested in ' + S + '? I can explain how it fits your business'],
+      about: ['Our story and how we work. Any questions about Axentro?', 'Want to know how we go from idea to launch? Ask me'],
+      links: ['Every way to reach us, in one place. Pick what suits you', 'Want to talk now? WhatsApp is the fastest'],
+      privacy: ['If any part of this policy is unclear, ask me and I\'ll explain', 'We handle your data responsibly. Any questions?'],
+      notfound: ['This page doesn\'t exist, but I can take you where you need to go', 'Looks like this link has changed. Let me help you find what you need'],
+      work: ['These are projects we built for real clients. Ask me about any of them', 'Browse our work, and tell me if you\'d like something similar'],
+      other: ['Need a hand? I\'m here']
     },
     qs: {
       home: ['What services do you offer?', 'I need a website for my company. Where do I start?', 'How long does a project take?', 'Do you build systems for shops and companies?'],
-      services: ['Which service fits my business?', 'Can you build a custom system for me?', 'Do you offer support after launch?', 'Website vs. system: what\'s the difference?'],
-      service: ['What are the features of ' + S + '?', 'How long does ' + S + ' take?', 'Can I see examples of ' + S + '?', 'How is the cost of ' + S + ' estimated?'],
-      about: ['Who is behind Axentro?', 'How do you work from idea to launch?', 'What makes you different?', 'Do you work with clients worldwide?'],
-      links: ['What\'s the fastest way to reach you?', 'Where can I see your work?', 'When do you usually reply?'],
-      privacy: ['What do you do with my data?', 'Is my data shared with anyone?', 'How do I ask for my data to be deleted?'],
+      services: ['Which service fits my business?', 'Can you build a custom system?', 'Do you offer support after launch?', 'Website vs. system: what\'s the difference?'],
+      service: ['What are the features of ' + S + '?', 'How long does ' + S + ' take?', 'Can I see examples of ' + S + '?', 'How is the cost estimated?'],
+      about: ['Who is behind Axentro?', 'What are your steps from idea to launch?', 'What makes you different?', 'Do you work with clients worldwide?'],
+      links: ['What\'s the fastest way to reach you?', 'Where can I see your work?', 'How quickly do you reply?'],
+      privacy: ['How do you use my data?', 'Is my data shared with anyone?', 'How do I request deletion?'],
       notfound: ['Help me find what I\'m looking for', 'What services do you have?'],
-      work: ['Can you build something like this for me?', 'How long did this project take?', 'Which service fits my business?'],
+      work: ['Can you build something like this for me?', 'How long does a project like this take?', 'Which service fits my business?'],
       other: ['What services do you offer?', 'I want to start a project']
     },
     page: {
-      home: ['Got a project idea? Tell me and I\'ll suggest where to start ✨', 'Need a website or a business system? I\'ll guide you step by step', '💬 Ask me about any service, I\'ll explain it in seconds'],
-      services: ['🎯 Tell me your business type and I\'ll suggest the best fit', 'Can\'t find what you need? We build custom solutions too 🛠️', 'Each service solves a real business problem. Tap any of them'],
-      service: ['Wondering how ' + S + ' fits your business? Tell me about it', '💡 Any question about ' + S + '? Just ask', '⏱️ Curious about timelines for ' + S + '? Ask me'],
-      about: ['🤝 We build things that actually serve your business', 'Curious about our process? Ask me 🧩'],
-      links: ['📲 Tap any link and you\'ll reach us right away', 'In a hurry? WhatsApp is the fastest ⚡'],
-      privacy: ['🔒 If any part is unclear, ask me and I\'ll explain it simply', 'Your privacy matters to us. Ask me anything'],
-      notfound: ['Try going back home or browse our services 👇', 'Maybe the link has a small typo… tell me what you were looking for 🔍'],
-      work: ['✨ Every project here was built for a real client. Tap any of them', 'Want something like this? Ask me 👇'],
-      other: ['Need a hand? I\'m right here 👋']
+      home: ['Have a project idea? Tell me and I\'ll suggest where to start', 'We build websites and systems that save time and grow sales. Curious how?', 'One question is enough: what does your business do?'],
+      services: ['Tell me your business type and I\'ll recommend the best fit', 'Can\'t find what you need? We build custom solutions too', 'Open any service for details, and ask me if you\'re unsure'],
+      service: ['Wondering how ' + S + ' could help your business? Tell me about it', 'Any question about ' + S + '? Ask me directly', 'Want an estimated timeline for ' + S + '? Ask me'],
+      about: ['We build things that genuinely serve your business', 'Curious about our process? Ask me'],
+      links: ['Tap any link to reach us directly', 'In a hurry? WhatsApp is the fastest'],
+      privacy: ['Anything unclear? I\'ll explain it simply', 'Your privacy matters to us. Ask anytime'],
+      notfound: ['Head back home or browse our services from here', 'Tell me what you were looking for and I\'ll take you there'],
+      work: ['Every project here was built for a real client. Open any of them', 'Want something like this for your business? Ask me'],
+      other: ['Need a hand? I\'m here']
     },
     sec: {
-      services: ['💡 Not sure which service fits? Tell me about your business', 'Tap any service for details, or ask me if you\'re unsure 😉'],
-      contact: ['🚀 One step to start your project! Fill the form or chat with me', 'We reply as fast as we can ⚡ Send us your idea'],
-      faq: ['Didn\'t find your question? Ask me directly 😉'],
-      process: ['🧩 That\'s our path from idea to launch. Want a timeline for yours?'],
-      'what-we-do': ['Tell me exactly what you need and I\'ll point you to the right service 🎯'],
-      values: ['🤝 Transparency and quality come first. Try asking me anything']
+      services: ['Not sure which to choose? Tell me what you do', 'Open any service for details, or ask me'],
+      contact: ['One step to start your project. Fill in the form or chat with me', 'Send us your idea and we\'ll reply as soon as possible'],
+      faq: ['Didn\'t find your question? Ask me directly'],
+      process: ['That\'s our path from idea to launch. Want an estimated timeline for yours?'],
+      'what-we-do': ['Tell me exactly what you need and I\'ll point you to the right service'],
+      values: ['Transparency and quality come first. Ask me anything']
     },
-    knock: ['Knock knock 👀 Still there? I\'m ready to help', 'Want to save time? Ask me anything ⚡', 'Just checking in 😄 Any question about your project?'],
-    peek: ['Boo! 👀 Tap me', 'Over here… 🙈', 'See me? 😄'],
-    found: ['You found me! 🎉 Shall we talk?', 'Caught me 😅 How can I help?', 'Ta-da! 🦾 Ready when you are'],
-    wake: ['Oh! I was recharging 🔋 How can I help?', 'I\'m up! ⚡ Was waiting for you'],
-    exit: ['Wait a sec! ✋ Any question before you go? I\'m here', 'Before you go 👋 can I help with something quick?'],
-    fast: ['Whoa! 😵‍💫 You made me dizzy… looking for something?', 'That was fast 😅 Tell me what you\'re after and I\'ll take you there'],
-    bottom: ['You made it to the end! 🏁 Liked what you saw? Let\'s talk', 'Bravo, you reached the bottom 🎉 Next step: tell us your idea'],
-    ret: ['You\'re back! 👋 I was waiting', 'Welcome back 😄 pick up where you left off'],
-    cta: ['👌 That button takes you straight to us', 'Go ahead, tap it 😉'],
+    knock: ['Still there? I\'m ready if you have a question', 'I can save you time: ask me anything about your project', 'Have an idea? Describe it in one line'],
+    watch: ['Let me check… is anyone watching? 👀', 'Nobody\'s looking… time for a quick break', 'Shh… I\'ll rest behind the screen'],
+    peek: ['Still here… tap me', 'Looking for me? 👀', 'Tap and I\'ll come right back'],
+    found: ['You found me! 😄 How can I help?', 'Caught me! Ask me anything', 'I\'m back. Shall we start?'],
+    wake: ['I\'m up! How can I help?', 'Hello again. Ask me anything'],
+    exit: ['Before you go: any questions? I\'m here', 'Can I help with something quick before you leave?'],
+    fast: ['Looking for something specific? Tell me and I\'ll take you there', 'In a hurry? Ask me and save time'],
+    bottom: ['You\'ve reached the end. Next step: tell us about your idea', 'Liked what you saw? Let\'s talk about your project'],
+    ret: ['Welcome back. Shall we continue?', 'You\'re back! I\'m here if you have questions'],
+    cta: ['This button takes you straight to us', 'Tap it and we\'ll get started'],
     r: {
-      top: ['🚀 Back to the top! Where to next?', 'Up we go ✈️ Looking for something?'],
-      copy: ['📋 Copied something? Ask me if you need more details', 'Copied 👀 Must be important… want me to explain more?'],
-      dark: ['🌙 Dark mode! Easier on the eyes', 'Dark mode looks sharp 😎'],
-      light: ['☀️ Let there be light!', 'Light mode ☀️ crisp and clear'],
-      formFocus: ['✍️ Writing to us? Take your time, and ask me if you\'re unsure', 'Just describe your idea simply, we\'ll get it 👌'],
-      formLong: ['Sounds like a big idea 😄 Keep going, I\'m excited!', 'The more details you share, the better we can help 💡'],
-      formSend: ['🎉 Great! We\'re getting your message and will reply soon', 'On its way 🚀 We\'ll be in touch very soon'],
-      wa: ['💚 See you on WhatsApp!', 'WhatsApp is the fastest ⚡ See you there'],
-      tel: ['📞 Calling us? We\'re ready', 'Give us a ring 📞'],
-      mail: ['📧 Send it over, we\'ll reply as soon as we can', 'Your email will reach us right away 📨'],
-      social: ['📸 You\'ll find our work and news there. Follow along!', 'Follow us to catch what\'s new 🔔'],
-      vcf: ['📇 Save our contact so you can reach us anytime'],
-      card: ['👀 {t}… want the details?', 'Interested in {t}? 😉 Ask me about it'],
-      faq: ['Good question 👌 Got another one? Ask me', '💡 If the answer isn\'t enough, ask me for more'],
-      offline: ['📡 You\'re offline! No worries, I\'ll wait'],
-      online: ['📶 Back online! Let\'s continue 💪'],
-      right: ['🤫 Looking for something? Just ask me'],
-      closed: ['If you need anything else, I\'m here 👋', 'Nice chat 😄 I\'m around anytime'],
-      lang: ['🌍 Switching languages? I speak both 😉'],
-      select: ['🤔 Highlighting something? Ask me for more detail'],
-      work: ['😮 Like this one? We can build one for you', '👀 Interested in this project? Ask me about it']
+      top: ['Back at the top. Where to next?', 'Looking for something? Tell me'],
+      copy: ['Copied something? Ask me if you need more detail', 'Need that part explained? I\'m here'],
+      dark: ['Dark mode is easier on the eyes 🌙', 'Good choice: dark mode'],
+      light: ['Light mode ☀️', 'Everything looks crisp now'],
+      formFocus: ['Describe your idea simply, we\'ll understand it', 'Take your time, and ask me if you\'re unsure'],
+      formLong: ['The more detail you share, the better we can help', 'Clear idea. Keep going'],
+      formSend: ['Message received 🎉 We\'ll reply as soon as possible', 'Got it! We\'ll be in touch soon'],
+      wa: ['See you on WhatsApp', 'WhatsApp is the fastest way, we\'re waiting'],
+      tel: ['We\'re ready for your call', 'Call us and we\'ll help right away'],
+      mail: ['Send it over and we\'ll reply as soon as possible', 'Your email will reach us right away'],
+      social: ['You\'ll find our latest work there', 'Follow us to see what\'s new'],
+      vcf: ['Save our contact details to reach us anytime'],
+      card: ['{t}: want the details?', 'Interested in {t}? Ask me about it'],
+      faq: ['If you need more detail, ask me', 'Another question? I\'m here'],
+      offline: ['You\'re offline. I\'ll wait until you\'re back'],
+      online: ['Back online. Let\'s continue'],
+      right: ['Looking for something? Just ask me'],
+      closed: ['If you need anything else, I\'m here', 'Glad I could help. I\'m around anytime'],
+      lang: ['I speak Arabic and English, pick what suits you'],
+      select: ['Need that part explained? Ask me'],
+      work: ['Like this project? We can build something similar for you', 'Interested in a project like this? Ask me about it']
     }
   };
   /* legacy names used further down */
@@ -238,7 +240,7 @@
     return s;
   }
   /* extra lines for the new reactions */
-  T.r.scroll = AR ? ['⬇️ كمّل لتحت وهتلاقي أكتر…', 'في أكتر تحت 👇 اسكرول وشوف'] : ['⬇️ Keep scrolling, there is more below', 'Scroll down for more 👇'];
+  T.r.scroll = AR ? ['كمّل لتحت، فيه تفاصيل أكتر 👇', 'التفاصيل المهمة تحت، كمّل'] : ['Keep scrolling, there\'s more below 👇', 'The key details are further down'];
 
   /* ---------- sound (synthesised, no files) ---------- */
   var Snd = (function () {
@@ -359,41 +361,46 @@
     '.ax-m-edge.on{opacity:1;transform:none}',
     '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,rgba(255,255,255,.95) 14%,rgba(255,255,255,.95) 86%,transparent);box-shadow:inset -2px 0 0 #6bb300,3px 0 12px rgba(77,124,15,.3)}',
     /* bubble */
-    '.ax-m-bubble{position:fixed;z-index:9999;width:max-content;max-width:min(272px,calc(100vw - 24px));padding:11px 14px 12px;border-radius:18px 18px 18px 6px;text-align:start;font:500 13.5px/1.65 Cairo,Inter,system-ui,sans-serif;color:#f4f4f5;background:linear-gradient(160deg,rgba(26,30,20,.93),rgba(9,10,12,.95)) padding-box,conic-gradient(from var(--ax-a,0deg),rgba(159,255,0,.9),rgba(80,220,255,.55),rgba(159,255,0,.15),rgba(159,255,0,.9)) border-box;border:1.5px solid transparent;box-shadow:0 18px 40px -8px rgba(0,0,0,.55),0 0 26px rgba(159,255,0,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.92);transform-origin:12% 100%;transition:opacity .3s ease,transform .38s cubic-bezier(.2,.9,.3,1.25),visibility 0s .3s;animation:ax-m-spin 5s linear infinite}',
-    '@property --ax-a{syntax:"<angle>";inherits:false;initial-value:0deg}',
-    '@keyframes ax-m-spin{to{--ax-a:360deg}}',
-    '.ax-m-bubble.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .38s cubic-bezier(.2,.9,.3,1.25),visibility 0s}',
-    '.ax-m-bubble::after{content:"";position:absolute;top:100%;left:20px;width:14px;height:9px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%);margin-top:-1px;background:rgba(10,11,12,.95)}',
-    '.ax-m-head{display:flex;align-items:center;gap:7px;margin-bottom:3px;padding-inline-end:18px}',
-    '.ax-m-av{position:relative;width:8px;height:8px;border-radius:50%;background:#9fff00;box-shadow:0 0 8px #9fff00;flex:none}',
-    '.ax-m-av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #9fff00;animation:ax-m-ping 1.8s ease-out infinite}',
-    '@keyframes ax-m-ping{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}',
-    '.ax-m-head b{font:700 11.5px/1.3 Outfit,Cairo,sans-serif;letter-spacing:.3px;color:#a8ff1a}',
-    '.ax-m-head i{font:500 10.5px/1.3 Cairo,Inter,sans-serif;font-style:normal;color:rgba(244,244,245,.55)}',
-    '.ax-m-txt{margin:0;min-height:1.65em;white-space:pre-wrap}',
-    '.ax-m-caret{display:inline-block;width:2px;height:1em;margin-inline-start:2px;vertical-align:-2px;background:#9fff00;animation:ax-m-blink .8s steps(1) infinite}',
+    '.ax-m-bubble{position:fixed;z-index:9999;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px 16px 14px;border-radius:16px 16px 16px 4px;text-align:start;font:500 13.5px/1.7 Cairo,Inter,system-ui,sans-serif;color:#e9ebe6;background:rgba(14,16,13,.9);border:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -16px rgba(0,0,0,.6),0 8px 18px -10px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:16px 100%;transition:opacity .25s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}',
+    '.ax-m-bubble::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,#b6ff3d,#7fd400)}',
+    '.ax-m-bubble.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}',
+    '.ax-m-bubble::after{content:"";position:absolute;top:100%;left:16px;width:12px;height:8px;margin-top:-1px;background:rgba(14,16,13,.9);clip-path:polygon(0 0,100% 0,0 100%)}',
+    '.ax-m-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.07);padding-inline-end:18px}',
+    '.ax-m-av{position:relative;width:7px;height:7px;border-radius:50%;background:#9fff00;flex:none}',
+    '.ax-m-av::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(159,255,0,.7);animation:ax-m-ping 2.4s ease-out infinite}',
+    '@keyframes ax-m-ping{from{transform:scale(.6);opacity:.8}to{transform:scale(1.7);opacity:0}}',
+    '.ax-m-head b{font:700 12px/1.3 Outfit,Cairo,sans-serif;letter-spacing:.2px;color:#f4f6f1}',
+    '.ax-m-head i{font:500 11px/1.3 Cairo,Inter,sans-serif;font-style:normal;color:#8fdc1f}',
+    '.ax-m-txt{margin:0;min-height:1.7em;white-space:pre-wrap;color:#dfe2da}',
+    '.ax-m-caret{display:inline-block;width:2px;height:1em;margin-inline-start:2px;vertical-align:-2px;background:#9fff00;animation:ax-m-blink .9s steps(1) infinite}',
     '@keyframes ax-m-blink{50%{opacity:0}}',
-    '.ax-m-dots{display:inline-flex;gap:4px;padding:6px 0 2px}.ax-m-dots i{width:6px;height:6px;border-radius:50%;background:#9fff00;opacity:.4;animation:ax-m-dot 1s ease-in-out infinite}.ax-m-dots i:nth-child(2){animation-delay:.15s}.ax-m-dots i:nth-child(3){animation-delay:.3s}',
-    '@keyframes ax-m-dot{40%{opacity:1;transform:translateY(-3px)}}',
-    '.ax-m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.ax-m-chips:empty{display:none}',
-    '.ax-m-chip{font:600 12px/1 Cairo,Inter,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer;color:#0b0f05;background:linear-gradient(135deg,#c8ff6a,#9fff00);border:0;box-shadow:0 4px 12px rgba(159,255,0,.25);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-flex;align-items:center}',
-    '.ax-m-chip.alt{color:#d9ff9e;background:rgba(159,255,0,.1);box-shadow:inset 0 0 0 1px rgba(159,255,0,.45)}',
-    '.ax-m-chip:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(159,255,0,.35)}',
-    '.ax-m-chip:focus-visible,.ax-m-x:focus-visible{outline:2px solid #fff;outline-offset:2px}',
-    '.ax-m-x{position:absolute;top:6px;inset-inline-end:6px;width:22px;height:22px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;font:400 15px/1 system-ui;color:rgba(244,244,245,.6);background:transparent;transition:background .2s,color .2s}',
-    '.ax-m-x:hover{background:rgba(255,255,255,.1);color:#fff}',
-    '.ax-m-bar{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:rgba(159,255,0,.65);transform-origin:left;transform:scaleX(0)}',
+    '.ax-m-dots{display:inline-flex;gap:4px;padding:7px 0 3px}.ax-m-dots i{width:5px;height:5px;border-radius:50%;background:#cfd4c8;opacity:.35;animation:ax-m-dot 1.1s ease-in-out infinite}.ax-m-dots i:nth-child(2){animation-delay:.15s}.ax-m-dots i:nth-child(3){animation-delay:.3s}',
+    '@keyframes ax-m-dot{40%{opacity:1;transform:translateY(-2px)}}',
+    '.ax-m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.ax-m-chips:empty{display:none}',
+    '.ax-m-chip{font:600 12px/1.25 Cairo,Inter,sans-serif;padding:7px 12px;border-radius:10px;cursor:pointer;color:#e6e9e2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:background .18s,border-color .18s,color .18s;text-decoration:none;display:inline-flex;align-items:center;text-align:start}',
+    '.ax-m-chip:hover{background:rgba(159,255,0,.1);border-color:rgba(159,255,0,.5);color:#fff}',
+    '.ax-m-chip.alt{color:#0b0f05;background:#9fff00;border-color:#9fff00;font-weight:700}',
+    '.ax-m-chip.alt:hover{background:#b6ff3d;border-color:#b6ff3d;color:#0b0f05}',
+    '.ax-m-chip:focus-visible,.ax-m-x:focus-visible{outline:2px solid #9fff00;outline-offset:2px}',
+    '.ax-m-x{position:absolute;top:8px;inset-inline-end:8px;width:22px;height:22px;border:0;border-radius:6px;cursor:pointer;display:grid;place-items:center;font:400 15px/1 system-ui;color:rgba(233,235,230,.5);background:transparent;transition:background .2s,color .2s}',
+    '.ax-m-x:hover{background:rgba(255,255,255,.08);color:#fff}',
+    '.ax-m-bar{position:absolute;inset-inline:16px;bottom:5px;height:2px;border-radius:2px;background:rgba(159,255,0,.45);transform-origin:left;transform:scaleX(0)}',
     'html[dir="rtl"] .ax-m-bar{transform-origin:right}',
-    '[data-theme="light"] .ax-m-bubble{color:#15151a;background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(245,248,239,.97)) padding-box,conic-gradient(from var(--ax-a,0deg),#6bb300,rgba(0,150,200,.5),rgba(107,179,0,.15),#6bb300) border-box;box-shadow:0 16px 34px -8px rgba(0,0,0,.2)}',
-    '[data-theme="light"] .ax-m-bubble::after{background:#fafcf6}',
-    '[data-theme="light"] .ax-m-head b{color:#3f6b00}[data-theme="light"] .ax-m-head i{color:rgba(21,21,26,.5)}',
-    '[data-theme="light"] .ax-m-chip.alt{color:#2f5200;background:rgba(107,179,0,.1);box-shadow:inset 0 0 0 1px rgba(77,124,15,.4)}',
-    '[data-theme="light"] .ax-m-x{color:rgba(21,21,26,.5)}[data-theme="light"] .ax-m-x:hover{background:rgba(0,0,0,.06);color:#000}',
-    '@media (max-width:768px){.ax-m-bubble{font-size:13px;max-width:min(236px,calc(100vw - 24px));padding:10px 12px 11px}}',
-    '@media (prefers-reduced-motion:reduce){.ax-m-bubble{animation:none}.ax-m-av::after,.ax-m-tab{animation:none}}',
-    '.ax-m-tab{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:50%;display:none;place-items:center;color:#0b0f05;background:linear-gradient(135deg,#c8ff6a,#9fff00);box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 0 rgba(159,255,0,.5);animation:ax-m-tab 2s ease-out infinite;pointer-events:none}',
-    '.ax-m-tab svg{width:19px;height:19px}.ax-m-tab.on{display:grid}',
-    '@keyframes ax-m-tab{0%{box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 0 rgba(159,255,0,.5)}100%{box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 14px rgba(159,255,0,0)}}',
+    '[data-theme="light"] .ax-m-bubble{color:#1b1d19;background:rgba(255,255,255,.94);border-color:rgba(20,30,10,.1);box-shadow:0 24px 48px -18px rgba(20,30,10,.28),0 6px 14px -8px rgba(20,30,10,.18)}',
+    '[data-theme="light"] .ax-m-bubble::before{background:linear-gradient(180deg,#6bb300,#3f6b00)}',
+    '[data-theme="light"] .ax-m-bubble::after{background:rgba(255,255,255,.94)}',
+    '[data-theme="light"] .ax-m-head{border-bottom-color:rgba(20,30,10,.08)}',
+    '[data-theme="light"] .ax-m-head b{color:#15170f}[data-theme="light"] .ax-m-head i{color:#3f6b00}',
+    '[data-theme="light"] .ax-m-txt{color:#2a2d26}',
+    '[data-theme="light"] .ax-m-dots i{background:#4a4f44}',
+    '[data-theme="light"] .ax-m-chip{color:#22261d;background:rgba(20,30,10,.03);border-color:rgba(20,30,10,.14)}',
+    '[data-theme="light"] .ax-m-chip:hover{background:rgba(107,179,0,.1);border-color:#6bb300;color:#15170f}',
+    '[data-theme="light"] .ax-m-chip.alt{color:#fff;background:#3f6b00;border-color:#3f6b00}',
+    '[data-theme="light"] .ax-m-chip.alt:hover{background:#4d7c0f;border-color:#4d7c0f;color:#fff}',
+    '[data-theme="light"] .ax-m-x{color:rgba(21,21,26,.45)}[data-theme="light"] .ax-m-x:hover{background:rgba(0,0,0,.05);color:#000}',
+    '[data-theme="light"] .ax-m-bar{background:rgba(63,107,0,.45)}',
+    '@media (max-width:768px){.ax-m-bubble{font-size:13px;max-width:min(260px,calc(100vw - 24px));padding:11px 14px 13px}}',
+    '@media (prefers-reduced-motion:reduce){.ax-m-av::after{animation:none}}',
   ].join('');
 
   /* ---------- state ---------- */
@@ -511,9 +518,9 @@
   function buildChips(c) {
     if (Array.isArray(c)) c.forEach(function (x) { chip(x[0], x[1], x[2]); });
     else if (PAGE === 'notfound') {
-      chip(T.home, function () { navTo(homeHref); });
-      chip(T.services, function () { navTo(servicesHref); }, true);
-      chip(pick(T.qs.notfound), function (q) { sendChat(q); }, true);
+      chip(T.home, function () { navTo(homeHref); }, true);
+      chip(T.services, function () { navTo(servicesHref); });
+      chip(pick(T.qs.notfound), function (q) { sendChat(q); });
     } else {
       var qs = T.qs[PAGE] || T.qs.other, a = pick(qs), b = pick(qs);
       if (b === a) b = '';
@@ -521,7 +528,7 @@
       if (b) chip(b, function (q) { sendChat(q); });
       chip(T.chat, function () { openChat(); }, true);
     }
-    if (LANG_SWITCH && !langShown) { langShown = true; chip(LANG_SWITCH.label, function () { navTo(LANG_SWITCH.href); }, true); }
+    if (LANG_SWITCH && !langShown) { langShown = true; chip(LANG_SWITCH.label, function () { navTo(LANG_SWITCH.href); }); }
   }
   function openChat(prefill) {
     if (!chatOpen()) fab.click();
@@ -581,12 +588,17 @@
     fx.appendChild(e); setTimeout(function () { e.remove(); }, 2700);
     later('z', zzz, 900);
   }
+  /* the nap and hide story, all from the video clips:
+     quiet for a minute -> yawns and dozes (zzz) -> wakes and stretches -> looks left and right
+     ("is anyone watching?") -> tiptoes (shh) -> slips behind the screen edge -> every so often
+     his head peeks out, looks around and ducks back -> one tap: "you found me!" */
   function sleep() {
     if (mode !== 'idle' || chatOpen()) return;
+    hideBubble();
     clip('yawn', { keep: true, done: function () {
       if (mode !== 'playing') return;
       mode = 'sleep'; fab.classList.remove('ax-m-idle'); fab.classList.add('ax-m-sleep'); drawIdle(); zzz();
-      later('hide', sneakAway, 8000);
+      later('hide', sneakAway, 14000);
     } });
   }
   function wake(silent) {
@@ -595,21 +607,23 @@
     mode = 'idle';
     clip('wake', { force: true, done: function () { if (!silent) say(pick(T.wake), { chips: true, force: !muted }); } });
   }
-  /* he walks to the left edge of the screen and slips behind it (clip 'edgeout'), then peeks out with
-     his head now and then (clip 'edgepeek'); one tap brings him back. Both clips come from the same video,
-     whose frame edge sits at x = EDGE in the 720x1280 source space. */
   var EDGE = CL.edgeout ? CL.edgeout.box[0] + 4 : 140;
   function sneakAway() {
     if ((mode !== 'sleep' && mode !== 'idle') || chatOpen()) return;
-    clearTimeout(timers.z); clearTimeout(timers.idle); hideBubble();
+    clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.hide); hideBubble();
     fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
-    setTuck(true); showEdge(true);
-    clip('edgeout', { keep: true, force: true, done: function () {
-      if (!away) return;
-      mode = 'hidden'; hiddenAt = Date.now(); clear();
-      load('edgepeek');
-      later('peek', peek, 3500 + Math.random() * 3000);
-    } });
+    ['look', 'sneak', 'edgeout', 'edgepeek'].forEach(load);
+    var step = function (id, o) { return function () { if (away) clip(id, o); }; };
+    clip('wake', { force: true, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, ms: 3200 }); }]], done:
+      step('sneak', { force: true, speed: 1.1, done: function () {
+        if (!away) return;
+        setTuck(true); showEdge(true);
+        clip('edgeout', { keep: true, force: true, done: function () {
+          if (!away) return;
+          mode = 'hidden'; hiddenAt = Date.now(); clear();
+          later('peek', peek, 4000 + Math.random() * 2500);
+        } });
+      } }) }) });
   }
   /* the glowing edge board he hides behind */
   function showEdge(on) {
@@ -627,14 +641,18 @@
   }
   function peek() {
     if (!away) return;
-    if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 6000);
-    if (!muted && Math.random() < .45 && Date.now() - lastMsg > 20000) setTimeout(function () { if (away) say(pick(T.peek), { force: false, ms: 3800 }); }, 900);
+    if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 5000);
+    if (!muted && Math.random() < .4 && Date.now() - lastMsg > 25000) setTimeout(function () { if (away) say(pick(T.peek), { force: true, ms: 3400 }); }, 1200);
     clip('edgepeek', { keep: true, force: true, done: function () {
+      if (!away) return;
       later('peek', function () {
         if (!away) return;
-        mode = 'hidden'; clear();
-        later('peek', peek, 12000 + Math.random() * 12000);
-      }, 1600);
+        clip('edgepeek', { rev: true, keep: true, force: true, done: function () {
+          if (!away) return;
+          mode = 'hidden'; clear();
+          later('peek', peek, 9000 + Math.random() * 8000);
+        } });
+      }, 1400);
     } });
   }
   /* one tap brings him back: he walks in from the same edge */
@@ -662,7 +680,7 @@
     /* reduced motion or a lite device: he is simply there, no entrance clip to download */
     if (RM || LITE) { idle(); setTimeout(function () { say(greet, opts); }, 600); return; }
     mode = 'idle';
-    clip(first ? 'walkin' : 'hello', {
+    clip('walkin', {
       force: true,
       at: [[.6, function () { if (PAGE !== 'notfound') say(greet, opts); }]],
       done: function () { if (PAGE === 'notfound') { go('shrug'); setTimeout(function () { say(greet, opts); }, 900); } }
@@ -690,8 +708,7 @@
   function tick() {
     if (mode !== 'idle' || chatOpen() || document.hidden) return schedule();
     var quiet = Date.now() - lastAct, doc = document.documentElement;
-    if (quiet > 90000) return sleep();
-    if (quiet > 45000 && !tiptoed) { tiptoed = true; return go('sneak'); }
+    if (quiet > 60000) return sleep();
     if (quiet > 17000 && !impatient) { impatient = true; return go('impatient'); }
     if (quiet > 8500 && knocks < 1 && Date.now() - lastKnock > 8000) { knocks++; lastKnock = Date.now(); return knock('attn'); }
     if (!scrollHinted && PAGE !== 'notfound' && scrollY < 40 && doc.scrollHeight > innerHeight * 1.8 && Date.now() - t0 > 12000 && quiet > 4000) {
@@ -861,9 +878,9 @@
       if (retDone || !awayAt || Date.now() - awayAt < 15000) return;
       retDone = true; lastAct = Date.now();
       setTimeout(function () {
-        if (away) return found();
+        if (away) return;
         if (mode === 'sleep') wake(true);
-        else go('hide', { rev: true });
+        else if (Math.random() < .5) go('hello'); else go('hide', { rev: true });
         setTimeout(function () { say(pick(T.ret), { force: !muted }); }, 1500);
       }, 400);
     });
@@ -924,7 +941,7 @@
       if (document.readyState === 'complete') setTimeout(fn, 300);
       else addEventListener('load', function () { setTimeout(fn, 300); }, { once: true });
     };
-    Promise.all([load('idle'), LITE || RM ? null : load((function () { try { return sessionStorage.getItem('axm-in') ? 'hello' : 'walkin'; } catch (e) { return 'walkin'; } })())]).then(function (r) {
+    Promise.all([load('idle'), LITE || RM ? null : load('walkin')]).then(function (r) {
       if (!r[0]) { mode = 'idle'; return; }
       afterLoad(function () { var go2 = function () { setTimeout(enter, RM ? 200 : 400); }; if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 1500 }); else go2(); });
     });

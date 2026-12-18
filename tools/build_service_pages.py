@@ -161,10 +161,10 @@ def scripts(page):
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/ai-assistant.js" defer></script>
-  <script src="/assets/js/ax-mascot.js?v=12" defer></script>
+  <script src="/assets/js/ax-mascot.js?v=13" defer></script>
   <script type="application/json" id="ax-analytics">{json.dumps(cfg, ensure_ascii=False)}</script>
   <script src="/assets/js/page.js" defer></script>
-  <script src="/assets/js/scroll-bg.js" defer></script>
+  <script src="/assets/js/scroll-bg.js?v=2" defer></script>
   <script src="/assets/js/protect.js" defer></script>'''
 
 
@@ -382,10 +382,13 @@ def sitemap():
 
 
 def inline_css(content):
-    """Inline site.css (and service.css) into the page: fastest first paint (no render-blocking request).
-    assets/css/*.css stay the single source of truth; re-run this script after editing them."""
+    """site.css is shared by every page, so it is linked (cached once for the whole site; measured faster
+    than inlining it). The small service.css stays inline. assets/css/*.css are the single source of truth."""
     import re
-    for name in ("site", "service"):
+    site_tag = '<link rel="stylesheet" href="/assets/css/site.css?v=2">'
+    content = content.replace('<link rel="stylesheet" href="/assets/css/site.css">', site_tag)
+    content = re.sub(r'<style id="site-css">.*?</style>', lambda m: site_tag, content, flags=re.S)
+    for name in ("service",):
         css = open(os.path.join(ROOT, "assets/css", name + ".css"), encoding="utf-8").read().strip()
         tag = f'<style id="{name}-css">' + css + "</style>"
         content = content.replace(f'<link rel="stylesheet" href="/assets/css/{name}.css">', tag)

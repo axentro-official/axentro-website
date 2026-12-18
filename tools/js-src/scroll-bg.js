@@ -10,17 +10,24 @@
   var SETS = { d: { dir: "d/", count: 239 }, m: { dir: "m/", count: 120 } };
 
   var conn = navigator.connection || {};
-  /* weak link, Save-Data or a low-memory phone: keep the plain background instead of downloading the film frames */
-  if (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
+  /* weak link, Save-Data or a low-memory phone: only the first frame, as a still picture (no film) */
+  var LITE = !!(conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2));
+  /* tiny blurred copy of the first frame: shows at once, with a soft shimmer, until the real frame arrives */
+  var PH = { m: "data:image/webp;base64,UklGRkQBAABXRUJQVlA4IDgBAADQBgCdASogACsAPt1or1EopaSipWmZEBuJYwC90Y1KRz077FFT0YpAPPIx8PGkN5RVDxKDviR1HS6bXzkDcAAA/s8W8GDTAiwEdlhprUVsd0RQtgtHJQT8iJPVG2lVMgUuIA91CgziUtoz1y2+zmsbx8Fn/m0iKgt7Z2lzLbQvX2oUzzmFzHipAgLHaBhnKqkJw4sb2Ub1xB1sjPPXkfNwqvx0PdKRkBeDjpgapwLwEj/s79bpJiWkdF957fUl1e8vr4XHtXcN9GurelbKNO7ZImN8N+gK5X+VqzC48aSCXg+OaVfAbJ79+OpLjXdtsYB0cbldjavp1mh7K+37JkJTHuNBs0iZktXrwvObMRsxhHhkRjCVeT4g60+zVO/iy5z/oijtCwlCWz0JoBW2m1DLSSlQZygAAAA=", d: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASogABIAPt1irE8opSSiKAqpEBuJQBYdhcuchnduZKibSi3BJ1knRY0AAP73gxptkne9RrPtk6TZhNXlMuk4M1RDRBTfvDzKiK2T4ZHgmwqNCXv0mOxIChk5tDzeDvgsimpWAvK2exo+o2CMsYeD6mxHk18vM/1QJAdLh1slUkKFa+o/6CA5Sb8jYBnvjZuZnqL9jLYSYEzCOKGix0644nkAAAA=" };
   var small = window.matchMedia("(max-width: 767px)").matches;
   var set = (small || conn.saveData) ? SETS.m : SETS.d;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var css =
     "#ax-sbg,#ax-sbg-veil{position:fixed;inset:0;pointer-events:none}" +
-    "#ax-sbg{z-index:-3;opacity:0;transition:opacity 1s ease}" +
-    "#ax-sbg.ready{opacity:1}" +
-    "#ax-sbg canvas{width:100%;height:100%;display:block}" +
+    "#ax-sbg{z-index:-3;overflow:hidden;background:#0a0b0a}" +
+    "#ax-sbg::before{content:\"\";position:absolute;inset:-40px;background:var(--ax-ph) center/cover no-repeat;filter:blur(22px) saturate(110%);opacity:.85;transition:opacity .9s ease}" +
+    "#ax-sbg::after{content:\"\";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%) 0 0/250% 100%;animation:ax-sbg-sh 1.6s linear infinite}" +
+    "@keyframes ax-sbg-sh{from{background-position:130% 0}to{background-position:-130% 0}}" +
+    "#ax-sbg.ready::after{display:none}#ax-sbg.ready::before{opacity:0}" +
+    "#ax-sbg canvas{position:relative;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}" +
+    "#ax-sbg.ready canvas{opacity:1}" +
+    "@media (prefers-reduced-motion:reduce){#ax-sbg::after{animation:none;display:none}}" +
     /* veil: light enough to see the robot, dark enough for text */
     "#ax-sbg-veil{z-index:-2;transition:background .4s ease;" +
     "background:radial-gradient(ellipse at center,rgba(8,8,10,.38) 0%,rgba(8,8,10,.62) 70%,rgba(8,8,10,.8) 100%)}" +
@@ -52,6 +59,7 @@
   var wrap = document.createElement("div");
   wrap.id = "ax-sbg";
   wrap.setAttribute("aria-hidden", "true");
+  wrap.style.setProperty("--ax-ph", "url(" + (set === SETS.m ? PH.m : PH.d) + ")");
   var cv = document.createElement("canvas");
   wrap.appendChild(cv);
   var veil = document.createElement("div");
@@ -81,14 +89,14 @@
   var next = 0, inflight = 0, MAXP = 4;
   // Until the visitor scrolls, only a light preview set (every 16th frame) is fetched,
   // and only after the page has finished loading, so first paint stays instant.
-  var PREVIEW = Math.ceil(COUNT / 16), limit = PREVIEW, ready = false;
+  var PREVIEW = LITE ? 1 : Math.ceil(COUNT / 16), limit = PREVIEW, ready = false;
 
   function pump() {
     if (!ready) return;
     while (inflight < MAXP && next < Math.min(limit, order.length)) load(order[next++]);
   }
   function unlock() {
-    if (limit === order.length) return;
+    if (LITE || limit === order.length) return;
     limit = order.length; pump();
   }
   function load(i) {
@@ -150,6 +158,8 @@
 
   function start() {
     resize(); measure();
+    /* the first frame is fetched straight away, not after the whole page has loaded */
+    if (next === 0) load(order[next++]);
     addEventListener("resize", function () { resize(); measure(); }, { passive: true });
     addEventListener("scroll", onScroll, { passive: true });
     // Page height can change after images/fonts load.
