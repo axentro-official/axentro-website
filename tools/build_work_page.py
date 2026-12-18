@@ -92,7 +92,7 @@ def work_page(lang):
     # point preload + social image at this page's own assets
     import re
     head = re.sub(r'<link rel="preload" as="image"[^>]*>',
-                  f'<link rel="preload" as="image" href="/assets/images/work/{first}-640.webp" fetchpriority="high">', head)
+                  f'<link rel="preload" as="image" href="/assets/images/work/{first}-640.webp" imagesrcset="/assets/images/work/{first}-640.webp 640w, /assets/images/work/{first}-1200.webp 1200w" imagesizes="(max-width: 700px) 92vw, 380px" fetchpriority="high">', head)
     head = re.sub(r'content="https://axentro\.site/assets/images/og/[^"]+"', 'content="https://axentro.site/assets/images/og-image.jpg"', head)
     head = head.replace("</head>", CSS + "\n</head>")
     return head + body

@@ -10,6 +10,8 @@
   var SETS = { d: { dir: "d/", count: 239 }, m: { dir: "m/", count: 120 } };
 
   var conn = navigator.connection || {};
+  /* weak link, Save-Data or a low-memory phone: keep the plain background instead of downloading the film frames */
+  if (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
   var small = window.matchMedia("(max-width: 767px)").matches;
   var set = (small || conn.saveData) ? SETS.m : SETS.d;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -93,10 +95,13 @@
     inflight++;
     var im = new Image();
     im.decoding = "async";
+    /* decode off the main thread first, so drawing a frame never stalls scrolling */
     im.onload = function () {
-      imgs[i] = im; ok[i] = true; inflight--; drawn = -1;
-      if (i === 0 || !wrap.classList.contains("ready")) wrap.classList.add("ready");
-      kick(); pump();
+      (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        imgs[i] = im; ok[i] = true; inflight--; drawn = -1;
+        if (i === 0 || !wrap.classList.contains("ready")) wrap.classList.add("ready");
+        kick(); pump();
+      });
     };
     im.onerror = function () { inflight--; pump(); };
     im.src = src(i);
