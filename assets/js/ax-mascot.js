@@ -241,7 +241,10 @@
       return ac;
     }
     /* only a real user gesture creates or resumes the context; resume() from a timer just logs a warning */
-    function unlock() {
+    function unlock(e) {
+      /* scripted clicks (element.click()) are not user gestures: ignore them */
+      if (e && !e.isTrusted) return;
+      if (navigator.userActivation && !navigator.userActivation.isActive) return;
       var c = make(); if (!c) return;
       if (c.state === 'suspended') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
     }
