@@ -4,7 +4,7 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 19;
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 20;
   var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"fly":{"n":96,"cols":11,"cw":259,"ch":328,"box":[0,212,720,1122]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"peek2":{"n":57,"cols":10,"cw":63,"ch":109,"box":[136,453,310,755]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"walkoff":{"n":37,"cols":7,"cw":180,"ch":266,"box":[0,422,500,1160]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
@@ -115,7 +115,7 @@
       values: ['الشفافية والجودة أساس شغلنا. اسألني عن أي حاجة']
     },
     knock: ['لسه معايا؟ لو عندك سؤال أنا جاهز', 'أقدر أوفر عليك وقت: اسألني أي سؤال عن مشروعك', 'عندك فكرة؟ احكيلي عنها في سطر'],
-    watch: ['هبص كده… حد شايفني؟ 👀', 'محدش واخد باله… هستخبى شوية', 'هشش… هروح أريّح ورا الشاشة'],
+    watch: ['هبص كده… حد شايفني؟ 👀', 'محدش واخد باله… هستخبى شوية', 'هروح أريّح شوية ورا الشاشة'],
     peek: ['أنا هنا… دوس عليّا', 'بتدور عليّا؟ 👀', 'لسه موجود، دوس وأرجع'],
     tapme: ['أنا هنا 👋 اضغط عليّا ونكمل', 'اضغط عليّا وأرجع أساعدك على طول', 'محتاجني؟ اضغط عليّا'],
     found: ['لقيتني! 😄 تحب أساعدك في إيه؟', 'مسكتني! يلا نكمل، اسألني اللي إنت عايزه', 'رجعت ومعاك. نبدأ؟'],
@@ -197,7 +197,7 @@
       values: ['Transparency and quality come first. Ask me anything']
     },
     knock: ['Still there? I\'m ready if you have a question', 'I can save you time: ask me anything about your project', 'Have an idea? Describe it in one line'],
-    watch: ['Let me check… is anyone watching? 👀', 'Nobody\'s looking… time for a quick break', 'Shh… I\'ll rest behind the screen'],
+    watch: ['Let me check… is anyone watching? 👀', 'Nobody\'s looking… time for a quick break', 'I\'ll rest behind the screen for a bit'],
     peek: ['Still here… tap me', 'Looking for me? 👀', 'Tap and I\'ll come right back'],
     tapme: ['I\'m right here 👋 Tap me to continue', 'Tap me and I\'ll be right with you', 'Need me? Just tap me'],
     found: ['You found me! 😄 How can I help?', 'Caught me! Ask me anything', 'I\'m back. Shall we start?'],
@@ -619,7 +619,7 @@
   }
   /* the nap and hide story, all from the video clips:
      quiet for a minute -> yawns and dozes (zzz) -> wakes and stretches -> looks left and right
-     ("is anyone watching?") -> tiptoes (shh) -> slips behind the screen edge -> every so often
+     ("is anyone watching?") -> walks left (video "Robot walks and peeks") -> slips behind the screen edge -> every so often
      his head peeks out, looks around and ducks back -> one tap: "you found me!" */
   function sleep() {
     if (mode !== 'idle' || chatOpen()) return;
@@ -644,13 +644,11 @@
     asleep = false;
     clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.hide); hideBubble();
     fab.classList.remove('ax-m-sleep'); mode = 'idle'; away = true;
-    ['look', 'sneak', 'walkoff', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
+    ['look', 'walkoff', 'edgepeek', 'walkin', 'flip', 'fly'].forEach(load);
     var step = function (id, o) { return function () { if (away) clip(id, o); }; };
     clip('wake', { force: true, from: 10, speed: 1.3, done: step('look', { force: true, at: [[.25, function () { if (away) say(pick(T.watch), { force: true, story: true, ms: 3200 }); }]], done: function () {
       if (!away) return;
       /* he turns and walks to the LEFT, off the screen, behind the thin green line (video "Robot walks and peeks") */
-      clip('sneak', { force: true, keep: true, to: 33, at: [[.2, function () { Snd.play('hush'); }]], done: function () {
-      if (!away) return;
       showEdge(true);
       clip('walkoff', { force: true, keep: true, done: function () {
         if (!away) return;
@@ -658,7 +656,6 @@
         rig.style.transition = 'none'; setTuck(true);
         requestAnimationFrame(function () { rig.style.transition = ''; });
         later('peek', peek, 4000 + Math.random() * 2500);
-      } });
       } });
     } }) });
   }
