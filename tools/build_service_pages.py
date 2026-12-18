@@ -161,7 +161,7 @@ def scripts(page):
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/ai-assistant.js" defer></script>
-  <script src="/assets/js/ax-mascot.js?v=18" defer></script>
+  <script src="/assets/js/ax-mascot.js?v=20" defer></script>
   <script type="application/json" id="ax-analytics">{json.dumps(cfg, ensure_ascii=False)}</script>
   <script src="/assets/js/page.js" defer></script>
   <script src="/assets/js/scroll-bg.js?v=2" defer></script>
