@@ -4,7 +4,7 @@
   if (window.__axMascot) return;
   window.__axMascot = true;
 
-  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 18;
+  var BASE = '/assets/images/mascot/clips/', FPS = 12, VER = 19;
   var CL = {"amazed":{"n":52,"cols":11,"cw":145,"ch":226,"box":[140,454,542,1082]},"beckon":{"n":62,"cols":11,"cw":146,"ch":231,"box":[134,454,540,1096]},"bow":{"n":52,"cols":11,"cw":136,"ch":235,"box":[162,452,540,1104]},"bye":{"n":81,"cols":12,"cw":159,"ch":235,"box":[97,454,540,1106]},"celebrate":{"n":55,"cols":9,"cw":224,"ch":329,"box":[49,229,672,1142]},"clap":{"n":81,"cols":14,"cw":125,"ch":232,"box":[192,454,540,1098]},"coin":{"n":78,"cols":14,"cw":142,"ch":283,"box":[182,318,576,1104]},"dance":{"n":92,"cols":12,"cw":200,"ch":237,"box":[88,446,644,1104]},"decline":{"n":62,"cols":11,"cw":150,"ch":235,"box":[122,454,540,1106]},"down":{"n":82,"cols":12,"cw":184,"ch":236,"box":[98,448,610,1104]},"edgeout":{"n":14,"cols":4,"cw":165,"ch":212,"box":[136,470,595,1058]},"edgepeek":{"n":30,"cols":11,"cw":51,"ch":216,"box":[135,462,278,1062]},"flip":{"n":87,"cols":14,"cw":186,"ch":313,"box":[90,192,608,1062]},"fly":{"n":96,"cols":11,"cw":259,"ch":328,"box":[0,212,720,1122]},"guard":{"n":65,"cols":12,"cw":134,"ch":238,"box":[168,442,540,1104]},"heart":{"n":78,"cols":13,"cw":132,"ch":238,"box":[174,444,540,1106]},"hello":{"n":48,"cols":10,"cw":117,"ch":220,"box":[146,449,471,1060]},"hide":{"n":29,"cols":8,"cw":161,"ch":300,"box":[172,443,515,1082]},"highfive":{"n":66,"cols":12,"cw":152,"ch":254,"box":[118,398,540,1104]},"hint":{"n":96,"cols":14,"cw":113,"ch":216,"box":[196,458,509,1059]},"idea":{"n":71,"cols":15,"cw":141,"ch":373,"box":[150,72,542,1108]},"idle":{"n":1,"cols":1,"cw":93,"ch":217,"box":[214,458,472,1060]},"impatient":{"n":77,"cols":13,"cw":135,"ch":235,"box":[164,454,540,1106]},"knock":{"n":48,"cols":12,"cw":216,"ch":360,"box":[150,437,536,1080]},"listen":{"n":51,"cols":10,"cw":149,"ch":234,"box":[160,454,574,1104]},"look":{"n":75,"cols":13,"cw":137,"ch":235,"box":[160,452,540,1104]},"mail":{"n":86,"cols":11,"cw":230,"ch":226,"box":[62,454,700,1082]},"nod":{"n":96,"cols":14,"cw":105,"ch":218,"box":[188,454,481,1059]},"peek2":{"n":57,"cols":10,"cw":63,"ch":109,"box":[136,453,310,755]},"phone":{"n":80,"cols":12,"cw":175,"ch":234,"box":[110,454,596,1104]},"point":{"n":79,"cols":12,"cw":158,"ch":235,"box":[166,452,606,1106]},"present":{"n":45,"cols":10,"cw":158,"ch":234,"box":[190,454,630,1104]},"read":{"n":70,"cols":13,"cw":122,"ch":234,"box":[200,454,540,1104]},"sad":{"n":80,"cols":14,"cw":126,"ch":235,"box":[190,450,540,1104]},"search":{"n":76,"cols":12,"cw":161,"ch":220,"box":[118,452,566,1062]},"shrug":{"n":76,"cols":13,"cw":192,"ch":322,"box":[84,212,618,1106]},"shy":{"n":73,"cols":13,"cw":132,"ch":234,"box":[174,454,540,1104]},"sneak":{"n":87,"cols":11,"cw":223,"ch":235,"box":[0,432,620,1084]},"spin":{"n":86,"cols":13,"cw":158,"ch":238,"box":[168,446,608,1106]},"startle":{"n":85,"cols":15,"cw":161,"ch":357,"box":[126,112,572,1104]},"think":{"n":65,"cols":11,"cw":197,"ch":297,"box":[74,282,622,1106]},"thumbs":{"n":32,"cols":9,"cw":145,"ch":234,"box":[136,454,540,1104]},"tilt":{"n":48,"cols":11,"cw":93,"ch":216,"box":[216,459,473,1060]},"type":{"n":90,"cols":14,"cw":259,"ch":461,"box":[0,0,720,1280]},"wait":{"n":80,"cols":13,"cw":132,"ch":233,"box":[174,450,540,1096]},"wake":{"n":84,"cols":13,"cw":226,"ch":368,"box":[32,40,660,1062]},"walkin":{"n":92,"cols":13,"cw":204,"ch":271,"box":[0,334,566,1086]},"walkoff":{"n":37,"cols":7,"cw":180,"ch":266,"box":[0,422,500,1160]},"yawn":{"n":75,"cols":12,"cw":228,"ch":353,"box":[26,82,660,1062]}};
   /* the standing pose inside the 720x1280 source frames (every clip starts from it) */
   var IDLE = [220, 464, 466, 1054];
@@ -568,6 +568,7 @@
     if (o.quick) { if (muted) return false; hvAt = Date.now(); }
     /* while the visitor is hovering things, other lines wait so they don't cut the explanation off */
     else if (Date.now() - hvAt < 3500 && !o.must) { if (o.force) { queued = [text, o]; later('q', function () { var a = queued; queued = null; if (a) say(a[0], a[1]); }, 3600); } return false; }
+    else if (o.show) { if (muted) return false; }
     else if (!o.force && (muted || msgCount >= 8 || Date.now() - lastMsg < 16000)) return false;
     /* keep a clear gap between two bubbles: a forced one waits its turn (only the newest waits) */
     var gap = o.quick ? 0 : GAP - (Date.now() - lastMsg);
@@ -575,13 +576,13 @@
       if (o.force) { queued = [text, o]; later('q', function () { var a = queued; queued = null; if (a) say(a[0], a[1]); }, gap + 150); }
       return false;
     }
-    if (!o.quick) { lastMsg = Date.now(); msgCount++; }
+    if (!o.quick) { lastMsg = Date.now(); if (!o.show) msgCount++; }
     clearInterval(typing); clearTimeout(timers.bub);
     txtEl.textContent = ''; chipsEl.textContent = '';
     barEl.style.transition = 'none'; barEl.style.transform = 'scaleX(0)';
     var dots = document.createElement('span'); dots.className = 'ax-m-dots';
     dots.innerHTML = '<i></i><i></i><i></i>'; txtEl.appendChild(dots);
-    placeBubble(); bub.classList.add('show'); if (!o.quick) Snd.play('chime'); else Snd.play('tick');
+    placeBubble(); bub.classList.add('show'); if (!o.quick && !o.show) Snd.play('chime'); else Snd.play('tick');
     var chars = Array.from(text), i = 0;
     later('bub', function () {
       txtEl.textContent = '';
@@ -732,8 +733,84 @@
   /* clips with no click or event behind them: they rotate while he stands, reads or the visitor scrolls */
   var PAGE_IDLE = { service: ['coin'], services: ['coin'], privacy: ['guard'], notfound: ['shrug'], work: ['amazed'], about: ['heart'], links: ['phone'] };
   /* the show: all the clips that are not tied to an event, in an order that flows */
-  var PLAYLIST = ['look', 'present', 'think', 'idea', 'read', 'search', 'point', 'beckon', 'hello', 'thumbs', 'nod', 'listen', 'tilt', 'coin', 'type',
-    'clap', 'highfive', 'heart', 'amazed', 'spin', 'dance', 'flip', 'celebrate', 'fly', 'bow', 'shy', 'guard', 'phone', 'mail', 'hint', 'down', 'shrug', 'startle', 'wait'];
+  var PLAYLIST = ['look', 'present', 'idea', 'read', 'search', 'point', 'beckon', 'hello', 'thumbs', 'nod', 'listen', 'coin', 'type',
+    'clap', 'highfive', 'heart', 'amazed', 'dance', 'flip', 'celebrate', 'fly', 'bow', 'guard', 'phone', 'mail', 'hint', 'down', 'shrug', 'startle', 'wait', 'knock', 'sad', 'decline'];
+  /* what he says while doing each move (one line per move, rotating) */
+  var CS = AR ? {
+    look: ['بتفرّج على الصفحة معاك… خد راحتك 👀', 'كل حاجة هنا معمولة بعناية، اتفرّج براحتك'],
+    present: ['أهلاً بيك في Axentro، اتفضّل 🙌', 'دي مساحتك… اسأل عن أي حاجة'],
+    idea: ['عندك فكرة؟ إحنا نحوّلها لنظام شغّال 💡', 'كل مشروع كبير بيبدأ بفكرة صغيرة'],
+    read: ['بقرأ التفاصيل عشان أجاوبك صح', 'المعلومة الصح بتوفّر وقت كتير'],
+    search: ['بدوّر لك على الأنسب لشغلك 🔍', 'محتاج حاجة معيّنة؟ قولّي وأنا أوصّلك لها'],
+    point: ['بص هنا… الخدمات كلها قدامك 👉', 'اختار اللي يناسبك وأنا معاك'],
+    beckon: ['تعالى نتكلم عن مشروعك', 'قرّب… عندي لك حاجة تفيدك'],
+    hello: ['أهلاً بيك 👋 أنا هنا لو محتاج أي حاجة', 'منوّر! أقدر أساعدك في إيه؟'],
+    thumbs: ['اختيار موفّق 👍', 'إنت في المكان الصح'],
+    nod: ['تمام، فاهمك كويس', 'أيوه… ده اللي بنعمله بالظبط'],
+    listen: ['سامعك… احكيلي محتاج إيه', 'قولّي فكرتك وأنا أرتّبها معاك'],
+    coin: ['أسعار واضحة ومن غير مفاجآت 💰', 'استثمار صغير يوفّر عليك كتير'],
+    type: ['بنكتب كود نضيف وسريع ⌨️', 'كل سطر بيتعمل بدقة'],
+    clap: ['برافو عليك إنك بتفكّر تطوّر شغلك 👏', 'خطوة ممتازة!'],
+    highfive: ['يلا نبدأ سوا ✋', 'إحنا فريق واحد من أول يوم'],
+    heart: ['بنحب اللي بنعمله ❤️', 'عملاءنا شركاء، مش أرقام'],
+    amazed: ['شغل يستاهل تبص عليه ✨', 'النتيجة دايمًا بتفرق'],
+    dance: ['لما المشروع يخلص في ميعاده 🕺', 'شغلك ماشي… والمزاج عالي'],
+    flip: ['خفّة وسرعة في التنفيذ 🤸', 'مرونة في كل خطوة'],
+    celebrate: ['كل إطلاق ناجح بنحتفل بيه 🎉', 'نجاحك هو نجاحنا'],
+    fly: ['بنطلع بمشروعك لفوق 🚀', 'سرعة من غير ما نتنازل عن الجودة'],
+    bow: ['تحت أمرك 🙏', 'شكرًا إنك اخترت تزورنا'],
+    guard: ['بياناتك في أمان معانا 🛡️', 'الحماية جزء أساسي من كل نظام'],
+    phone: ['تحب نتكلم؟ واتساب متاح 📞', 'مكالمة قصيرة توضّح كل حاجة'],
+    mail: ['ابعتلنا تفاصيلك ونرد عليك بسرعة ✉️', 'رسالة واحدة وتبدأ الحكاية'],
+    hint: ['فيه حاجات مفيدة تحت 👇', 'كمّل لتحت… لسه فيه كتير'],
+    down: ['انزل شوية وشوف الباقي 👇', 'التفاصيل المهمة تحت'],
+    shrug: ['مش متأكد تبدأ منين؟ أنا أساعدك', 'سؤال؟ مفيش سؤال صغير'],
+    startle: ['أوه! لسه واخد بالي إنك هنا 😄', 'فاجأتني… أهلاً بيك'],
+    wait: ['خد وقتك… أنا مستني', 'براحتك، أنا موجود'],
+    knock: ['تك تك… فيه حد؟ 👋', 'لو محتاجني، أنا هنا'],
+    sad: ['لو حاجة مش واضحة، قولّي وأوضّحها', 'ما تمشيش من غير ما تسأل 🙂'],
+    decline: ['مش لازم تقرر دلوقتي… خد وقتك', 'من غير أي التزام، اسأل براحتك']
+  } : {
+    look: ['Looking around with you… take your time 👀', 'Everything here is built with care'],
+    present: ['Welcome to Axentro 🙌', 'This is your space… ask me anything'],
+    idea: ['Got an idea? We turn it into a working system 💡', 'Every big project starts with a small idea'],
+    read: ['Reading the details so I answer you right', 'The right info saves a lot of time'],
+    search: ["Finding what fits your business best 🔍", "Looking for something? Tell me and I'll point you there"],
+    point: ['Look here… all our services are right in front of you 👉', "Pick what suits you, I'm with you"],
+    beckon: ["Come, let's talk about your project", 'Come closer… I have something useful for you'],
+    hello: ["Hi there 👋 I'm here if you need anything", 'Great to see you! How can I help?'],
+    thumbs: ['Good choice 👍', "You're in the right place"],
+    nod: ['Got it, I understand you', "Yes… that's exactly what we do"],
+    listen: ["I'm listening… tell me what you need", "Share your idea and I'll help shape it"],
+    coin: ['Clear pricing, no surprises 💰', 'A small investment that saves you a lot'],
+    type: ['We write clean, fast code ⌨️', 'Every line is done with care'],
+    clap: ["Well done for thinking about growing your business 👏", 'Great move!'],
+    highfive: ["Let's start together ✋", "We're one team from day one"],
+    heart: ['We love what we do ❤️', 'Our clients are partners, not numbers'],
+    amazed: ['Work worth a closer look ✨', 'Results make the difference'],
+    dance: ['When a project ships on time 🕺', 'Your project is on track… spirits high'],
+    flip: ['Fast and agile delivery 🤸', 'Flexible at every step'],
+    celebrate: ['We celebrate every successful launch 🎉', 'Your success is our success'],
+    fly: ['Taking your project higher 🚀', 'Speed without cutting corners'],
+    bow: ['At your service 🙏', 'Thanks for stopping by'],
+    guard: ['Your data is safe with us 🛡️', 'Security is built into every system'],
+    phone: ['Want to talk? WhatsApp is open 📞', 'A short call clears everything up'],
+    mail: ["Send us your details and we'll reply fast ✉️", 'One message is all it takes to start'],
+    hint: ["There's more useful stuff below 👇", "Keep scrolling… there's plenty more"],
+    down: ['Scroll down to see the rest 👇', 'The important details are below'],
+    shrug: ["Not sure where to start? I'll help", 'No question is too small'],
+    startle: ['Oh! I just noticed you 😄', 'You surprised me… welcome'],
+    wait: ["Take your time… I'll wait", "No rush, I'm right here"],
+    knock: ["Knock knock… anyone there? 👋", "If you need me, I'm here"],
+    sad: ["If something isn't clear, tell me and I'll explain", "Don't leave without asking 🙂"],
+    decline: ["No need to decide now… take your time", 'No commitment, ask freely']
+  };
+  var csN = {};
+  function showLine(id) {
+    var a = CS[id]; if (!a) return;
+    var i = (csN[id] = (csN[id] || 0) + 1) - 1;
+    say(a[i % a.length], { show: true, force: true, ms: 3800 });
+  }
   var IDLE_POOL = PLAYLIST;
   var bag = [];
   /* shuffled rounds: every clip plays once per round, and never the same clip twice in a row */
@@ -759,10 +836,9 @@
     if (!scrollHinted && PAGE !== 'notfound' && scrollY < 40 && doc.scrollHeight > innerHeight * 1.8 && Date.now() - t0 > 12000 && quiet > 4000) {
       scrollHinted = true; return react('scroll', { clip: ['down', 'hint'], cool: 1e9 });
     }
-    var r = Math.random();
-    if (r < .72) go(nextIdle());
-    else if (r < .84) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); }
-    else if (r < .96) { go(nextIdle()); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: r < .85 }); }, 1500); }
+    if (Math.random() < .1 && Date.now() - lastMsg > 30000) { go('idea'); setTimeout(function () { say(pick(T.page[PAGE] || T.page.other), { chips: true }); }, 1500); return; }
+    var id = nextIdle();
+    if (go(id)) setTimeout(function () { if (mode === 'playing' || mode === 'idle') showLine(id); }, 700);
     else schedule();
   }
 
@@ -903,7 +979,7 @@
   /* what is this element? -> [text, clip] */
   function describe(el) {
     if (el.closest('#ax-ai-panel,.ax-m-bubble,.ax-ai-fab')) return null;
-    if (el.closest('#theme-toggle,.theme-toggle')) return [HV.theme, 'spin'];
+    if (el.closest('#theme-toggle,.theme-toggle')) return [HV.theme, 'amazed'];
     if (el.closest('#lang-switcher,.lang-switcher')) return [HV.lang, 'hello'];
     if (el.closest('.copy-link')) return [HV.copy, 'idea'];
     var sum = el.closest('summary'); if (sum) return [HV.faq, 'read'];
@@ -1005,7 +1081,7 @@
       selT = setTimeout(function () {
         var sel = window.getSelection && getSelection(), n = sel && sel.anchorNode;
         if (!sel || String(sel).trim().length < 25 || (n && n.parentElement && n.parentElement.closest('#ax-ai-panel,.ax-m-bubble'))) return;
-        react('select', { clip: 'tilt', cool: 120000 });
+        react('select', { clip: 'read', cool: 120000 });
       }, 700);
     });
     /* touch screens have no hover: react when a card scrolls into the middle of the screen */
@@ -1029,7 +1105,7 @@
       var th = document.documentElement.getAttribute('data-theme');
       if (th === lastTheme) return; lastTheme = th;
       if (Date.now() < themeAt) return;
-      react(th === 'dark' ? 'dark' : 'light', { clip: 'spin', cool: 6000 });
+      react(th === 'dark' ? 'dark' : 'light', { clip: 'amazed', cool: 6000 });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
   var exitDone = false, awayAt = 0, retDone = false, t0 = Date.now();
@@ -1047,7 +1123,7 @@
       setTimeout(function () {
         if (away) return;
         if (asleep) return;
-        else if (Math.random() < .5) go('hello'); else go('hide', { rev: true });
+        else if (Math.random() < .5) go('hello'); else go('beckon');
         setTimeout(function () { say(pick(T.ret), { force: !muted }); }, 1500);
       }, 400);
     });
@@ -1112,7 +1188,7 @@
       if (!r[0]) { mode = 'idle'; return; }
       afterLoad(function () { var go2 = function () { setTimeout(enter, RM ? 200 : 400); }; if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 1500 }); else go2(); });
     });
-    var warmed = false, warm = function () { if (warmed || LITE) return; warmed = true; ['knock', 'look', 'present', 'wait', 'think', 'tilt', 'thumbs', 'edgeout'].forEach(function (n, i) { setTimeout(function () { load(n); }, i * 500); }); };
+    var warmed = false, warm = function () { if (warmed || LITE) return; warmed = true; ['knock', 'look', 'present', 'wait', 'idea', 'listen', 'thumbs'].forEach(function (n, i) { setTimeout(function () { load(n); }, i * 500); }); };
     ['scroll', 'pointerdown', 'touchstart', 'mousemove', 'keydown'].forEach(function (ev) { addEventListener(ev, warm, { passive: true, once: true }); });
     afterLoad(function () { setTimeout(warm, 7000); });
     watchSections(); watchActions(); watchExit();
@@ -1128,7 +1204,7 @@
     fab.addEventListener('mouseenter', function () {
       activity();
       if ((asleep || away) && Date.now() - tapAt > 7000) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); return; }
-      if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 30000) { lastShy = Date.now(); go(Math.random() < .5 ? 'shy' : 'tilt'); }
+      if (mode === 'idle' && FINE && !RM && Date.now() - lastShy > 30000) { lastShy = Date.now(); go(Math.random() < .5 ? 'hello' : 'listen'); }
     });
     addEventListener('mousemove', onMove, { passive: true });
     addEventListener('scroll', onScroll, { passive: true });
