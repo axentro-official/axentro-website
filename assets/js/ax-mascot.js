@@ -374,6 +374,7 @@
     /* the line is 3px, but the whole strip next to it (and the space where he hides) reacts to a tap */
     '.ax-m-edge::before{content:"";position:absolute;left:0;top:-16px;bottom:-16px;width:56px}',
     '.ax-m-edge:focus-visible{outline:2px solid #9fff00;outline-offset:2px}',
+    '@media (hover:none){a,img,.card{-webkit-touch-callout:none}}',
     '@keyframes ax-m-glow{50%{box-shadow:0 0 14px 2px rgba(159,255,0,.9),0 0 34px 6px rgba(159,255,0,.4)}}',
     '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,#6bb300 14%,#4d7c0f 50%,#6bb300 86%,transparent);box-shadow:0 0 10px 1px rgba(77,124,15,.55)}',
     '@media (prefers-reduced-motion:reduce){.ax-m-edge.on{animation:none}}',
@@ -1103,7 +1104,7 @@
   var tapAt = 0;
   function narrate(e) {
     if (!e.target.closest || chatOpen() || mode === 'boot') return;
-    var d = describe(e.target);
+    var d = e._d || describe(e.target);
     if (asleep) {
       if (d && Date.now() - tapAt > 7000) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); }
       return;
@@ -1119,12 +1120,68 @@
     var key = d && d[0];
     if (!d || key === hvLast) return;
     clearTimeout(hvT);
+    if (e.now) { hvLast = key; activity(); say(d[0], { quick: true, ms: 4600 }); if (mode === 'idle' && Date.now() - hvClipAt > 5000) { hvClipAt = Date.now(); go(d[1]); } return; }
     hvT = setTimeout(function () {
       hvLast = key; activity();
       say(d[0], { quick: true, ms: 4200 });
       /* a matching gesture now and then, never one on top of another */
       if (mode === 'idle' && Date.now() - hvClipAt > 5000) { hvClipAt = Date.now(); go(d[1]); }
     }, 260);
+  }
+  /* phones and tablets have no hover, so he explains in two other ways:
+     1) the visitor stops scrolling: he explains what sits in the middle of the screen;
+     2) the visitor presses and holds anything for half a second: he explains it, and the link is not opened. */
+  function touchExplain() {
+    var stopT = 0, said = 0, lastAt = 0;
+    var pick2 = function (el) {
+      if (!el || !el.closest) return null;
+      var c = el.closest('.card'); if (c) el = c;
+      var d = describe(el);
+      if (d && d[0] === HX.text) {
+        /* plain text: explain the section it belongs to instead */
+        var sec = el.closest('section'), hd = sec && sec.querySelector('h1,h2,h3');
+        var d2 = hd && describe(hd); if (d2 && d2[0] !== HX.text) d = d2;
+      }
+      return d;
+    };
+    addEventListener('scroll', function () {
+      clearTimeout(stopT);
+      stopT = setTimeout(function () {
+        if (chatOpen() || mode === 'boot' || asleep || said >= 12 || Date.now() - lastAt < 6500) return;
+        if (Date.now() - hvAt < 3000) return;
+        var el = document.elementFromPoint(innerWidth / 2, innerHeight * .45);
+        if (!el || el.closest('.ax-ai-fab,.ax-m-bubble,#ax-ai-panel,header,nav')) return;
+        var d = pick2(el);
+        if (!d || d[0] === hvLast || d[0] === HX.text) return;
+        said++; lastAt = Date.now();
+        narrate({ target: el.closest('.card') || el, _d: d });
+      }, 1100);
+    }, { passive: true });
+    /* press and hold */
+    var lpT = 0, lpEl = null, lpX = 0, lpY = 0, lpDone = 0;
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.target;
+      if (!t.closest || t.closest('.ax-ai-fab,.ax-m-bubble,#ax-ai-panel,input,textarea,select,.ax-m-edge')) return;
+      lpEl = t; lpX = e.touches[0].clientX; lpY = e.touches[0].clientY;
+      clearTimeout(lpT);
+      lpT = setTimeout(function () {
+        var d = pick2(lpEl); if (!d) return;
+        lpDone = Date.now();
+        try { getSelection().removeAllRanges(); } catch (x) {}
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) {}
+        hvLast = ''; narrate({ target: lpEl, _d: d, now: true });
+      }, 480);
+    }, { passive: true });
+    var cancel = function () { clearTimeout(lpT); };
+    document.addEventListener('touchmove', function (e) {
+      if (Math.abs(e.touches[0].clientX - lpX) > 10 || Math.abs(e.touches[0].clientY - lpY) > 10) cancel();
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) { cancel(); if (Date.now() - lpDone < 900 && e.cancelable) e.preventDefault(); });
+    document.addEventListener('touchcancel', cancel, { passive: true });
+    /* the hold is an explanation, not a tap: the link does not open, no copy menu pops up */
+    document.addEventListener('click', function (e) { if (Date.now() - lpDone < 900) { e.preventDefault(); e.stopPropagation(); } }, true);
+    document.addEventListener('contextmenu', function (e) { if (Date.now() - lpDone < 1500) e.preventDefault(); });
   }
   function watchActions() {
     /* links and buttons */
@@ -1143,7 +1200,12 @@
     if (FINE) {
       document.addEventListener('mouseover', narrate, { passive: true });
       document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('a,button,summary')) narrate(e); });
-    }
+    } else touchExplain();
+    /* form fields, on every device: tapping or tabbing into a field explains what to write there */
+    document.addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (t && t.matches && t.matches('input,textarea,select') && !t.closest('#ax-ai-panel') && !t.closest('.ax-cf-hp')) narrate({ target: t });
+    });
     /* forms (not the chat box) */
     var typed = 0;
     document.addEventListener('focusin', function (e) {
