@@ -370,7 +370,10 @@
     '.ax-m-head{padding-inline-end:44px!important}',
     /* screen edge he hides behind */
     '.ax-m-edge{position:fixed;left:0;width:3px;height:260px;z-index:9999;pointer-events:none;border-radius:0 3px 3px 0;background:linear-gradient(180deg,transparent,#b6ff3d 14%,#9fff00 50%,#b6ff3d 86%,transparent);box-shadow:0 0 10px 1px rgba(159,255,0,.75),0 0 26px 4px rgba(159,255,0,.3);opacity:0;transition:opacity 1.2s ease,bottom .5s ease}',
-    '.ax-m-edge.on{opacity:.9;animation:ax-m-glow 3.4s ease-in-out infinite}',
+    '.ax-m-edge.on{opacity:.9;animation:ax-m-glow 3.4s ease-in-out infinite;pointer-events:auto;cursor:pointer}',
+    /* the line is 3px, but the whole strip next to it (and the space where he hides) reacts to a tap */
+    '.ax-m-edge::before{content:"";position:absolute;left:0;top:-16px;bottom:-16px;width:56px}',
+    '.ax-m-edge:focus-visible{outline:2px solid #9fff00;outline-offset:2px}',
     '@keyframes ax-m-glow{50%{box-shadow:0 0 14px 2px rgba(159,255,0,.9),0 0 34px 6px rgba(159,255,0,.4)}}',
     '[data-theme="light"] .ax-m-edge{background:linear-gradient(180deg,transparent,#6bb300 14%,#4d7c0f 50%,#6bb300 86%,transparent);box-shadow:0 0 10px 1px rgba(77,124,15,.55)}',
     '@media (prefers-reduced-motion:reduce){.ax-m-edge.on{animation:none}}',
@@ -483,8 +486,9 @@
 
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; ptok++; }
   /* play a video clip. o: done(), keep (stay on the last frame), speed, force, at:[[fraction, fn]] */
+  var lastClipId = '';
   function clip(id, o) {
-    o = o || {};
+    o = o || {}; lastClipId = id;
     return new Promise(function (ok) {
       var fin = function () { if (o.done) o.done(); ok(); };
       if (RM || !CL[id]) return fin();
@@ -687,6 +691,8 @@
     if (!edgeEl) return;
     if (on) { var r = fab.getBoundingClientRect(); edgeEl.style.bottom = Math.max(0, innerHeight - r.bottom - 20) + 'px'; }
     edgeEl.classList.toggle('on', !!on);
+    edgeEl.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) edgeEl.setAttribute('tabindex', '0'); else edgeEl.removeAttribute('tabindex');
   }
   /* slide the rig so the clip's frame edge lands exactly on the screen's left edge */
   function setTuck(on) {
@@ -701,16 +707,18 @@
     if (!away) return;
     if (mode === 'playing' || chatOpen() || document.hidden) return later('peek', peek, 5000);
     if (!muted && Math.random() < .4 && Date.now() - lastMsg > 25000) setTimeout(function () { if (away) say(pick(T.tapme), { force: true, tapme: true, ms: 3400 }); }, 1400);
-    var back = function () { if (!away) return; mode = 'hidden'; clear(); later('peek', peek, 9000 + Math.random() * 8000); };
+    var back = function () { if (!away) return; mode = 'hidden'; clear(); later('peek', peek, 6000 + Math.random() * 6000); };
     /* he leans out from behind the screen edge, looks around and ducks back (second half of "Robot walks and peeks") */
     clip('edgepeek', { force: true, done: back });
   }
   /* one tap brings him back: he walks in from the same edge */
-  function found() {
+  function found(how) {
+    if (!away && !asleep) return;
     clearTimeout(timers.hide); clearTimeout(timers.z); clearTimeout(timers.idle); clearTimeout(timers.peek); hideBubble();
     fab.classList.remove('ax-m-sleep'); showEdge(false);
     away = false; mode = 'idle'; foundAt = Date.now();
-    var how = ['walkin', 'flip', 'fly'][foundN++ % 3], line = function () { say(pick(T.found), { chips: true, force: true }); };
+    how = typeof how === 'string' ? how : ['walkin', 'flip', 'fly'][foundN++ % 3];
+    var line = function () { say(pick(T.found), { chips: true, force: true }); };
     rig.style.transition = 'none'; rig.style.transform = '';
     if (how === 'walkin') return clip('walkin', { force: true, at: [[.58, line]] });
     /* flip or fly: he starts just off the left edge and travels to his spot while the clip plays */
@@ -887,17 +895,29 @@
     run();
   }
 
-  var lastY = scrollY, lastT = performance.now(), maxY = 0, bottomY = -1;
+  var lastY = scrollY, lastT = performance.now(), maxY = 0, bottomY = -1, flyAt = 0;
   function onScroll() {
     activity();
     var now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT), up = scrollY < lastY;
     lastY = scrollY; lastT = now; maxY = Math.max(maxY, scrollY);
-    if (v > 4.5 && msgCount > 0) react('fast', { clip: 'startle', cool: 25000 });
+    /* a very fast scroll DOWN startles him; a fast scroll UP makes him fly (below) */
+    if (v > 4.5 && !up && msgCount > 0) react('fast', { clip: 'startle', cool: 25000 });
     var doc = document.documentElement;
     if (scrollY + innerHeight >= doc.scrollHeight - 40 && doc.scrollHeight > innerHeight * 1.6)
       setTimeout(function () { react('bottom', { clip: ['bow', 'clap'], chips: true, cool: 90000 }); }, 400);
     if (scrollY + innerHeight >= doc.scrollHeight - 300) bottomY = scrollY;
     if (up && bottomY > 0 && bottomY - scrollY > innerHeight * .6) { bottomY = -1; react('flyup', { clip: 'fly', cool: 40000, must: true }); }
+    /* a quick flick upwards (about 1.5 screens a second or more) */
+    if (up && v > 1.5 && scrollY > 200 && Date.now() - flyAt > 20000 && !RM) {
+      flyAt = Date.now();
+      if (away) found('fly');
+      else if (!asleep && mode !== 'boot' && !chatOpen()) {
+        /* whatever small move he was doing, he takes off with the visitor */
+        lastReact = Date.now(); cd.flyup = Date.now();
+        go('fly', { force: true });
+        if (!muted) say(pick(T.r.flyup), { force: true, must: true });
+      }
+    }
     if (up && scrollY < 60 && maxY > innerHeight * 1.5) { maxY = 0; react('top', { clip: 'flip', cool: 60000 }); }
   }
   var SECCLIP = { services: 'search', contact: 'beckon', faq: 'look', process: 'look', 'what-we-do': 'present', values: 'heart' };
@@ -1006,7 +1026,7 @@
     var svc = (h.match(/\/services\/([a-z-]+)\/?/) || [])[1] || (card && card.querySelector('a[href*="/services/"]') && (card.querySelector('a[href*="/services/"]').getAttribute('href').match(/\/services\/([a-z-]+)/) || [])[1]);
     if (svc && HV.svc[svc]) return [HV.svc[svc], 'present'];
     if (a) {
-      if (/btn-wa|floating-wa|wa\.me|whatsapp|واتساب/i.test(cls + h + txt)) return [/عرض سعر|quote/i.test(txt) ? HV.quote : HV.wa, 'thumbs'];
+      if (/btn-wa|floating-wa|wa\.me|whatsapp|واتساب/i.test(cls + h + txt + (a.getAttribute('data-ax-on') || '') + (a.getAttribute('aria-label') || ''))) return [/عرض سعر|quote/i.test(txt) ? HV.quote : HV.wa, 'thumbs'];
       if (/^tel:/i.test(h)) return [HV.tel, 'phone'];
       if (/^mailto:/i.test(h)) return [HV.mail, 'mail'];
       if (/instagram/i.test(h)) return [HV.instagram, 'highfive'];
@@ -1028,17 +1048,74 @@
       var t = cardTitle(card);
       if (t) return PAGE === 'work' ? [HV.work.replace('{t}', t), 'amazed'] : [HV.card.replace('{t}', t), 'present'];
     }
+    return describeMore(el, a);
+  }
+  /* fallbacks: forms, images, headings, text blocks, breadcrumbs, menus, footer */
+  var HX = AR ? {
+    form: { service: 'اختار الخدمة اللي محتاجها، ولو مش متأكد اختار أقرب واحدة', desc: 'اكتب فكرتك بكلامك العادي: نشاطك إيه ومحتاج إيه بالظبط', name: 'اكتب اسمك عشان نعرف نكلّمك', phone: 'رقم موبايل عليه واتساب، علشان نرد عليك بسرعة', email: 'الإيميل اختياري، لو حابب نبعتلك العرض عليه', submit: 'دوس هنا وطلبك يوصلنا على طول، وبنرد في أسرع وقت', note: 'بياناتك بتستخدم بس عشان نتواصل معاك بخصوص طلبك', head: 'نموذج طلب مشروع: كام سطر وطلبك يوصل لفريق Axentro', other: 'املا الخانة دي عشان نفهم طلبك أحسن' },
+    img: 'صورة توضيحية: {t}', crumbs: 'مسار الصفحة: دوس على أي خطوة وارجع لها', nav: 'قائمة التنقل: منها توصل لأي صفحة في الموقع', footer: 'حقوق Axentro محفوظة منذ 2024، وتحت فيه طرق التواصل', skip: 'تخطّي للمحتوى مباشرة (مفيد لمستخدمي الكيبورد)', brand: 'Axentro: نتحكم، نبني، نكبر. مواقع وأنظمة مصممة لتنمو مع شركتك',
+    sec: [[/خدمات|حلول/, 'هنا كل خدماتنا. مرّر على أي خدمة وأنا أشرحها لك'], [/أسئلة|الأسئلة/, 'أسئلة شائعة: دوس على أي سؤال وتظهر إجابته'], [/كيف نعمل|خطوات|مراحل/, 'خطوات الشغل معانا من الفكرة لحد التسليم والدعم'], [/قيم|مبادئ/, 'المبادئ اللي بنشتغل بيها في كل مشروع'], [/لماذا|ليه|يميز/, 'ليه Axentro؟ هنا اللي بيفرّقنا عن غيرنا'], [/لمن|تناسب/, 'الأنشطة اللي الخدمة دي معمولة لها. لو نشاطك مش موجود اسألني'], [/تشمل|مميزات/, 'كل اللي هتاخده في الخدمة دي بالتفصيل'], [/ذات صلة/, 'خدمات تانية ممكن تكمّل شغلك'], [/جاهز|عايز مشروع|ابدأ|تواصل|ابعتلنا/, 'الخطوة الجاية: كلّمنا ونبدأ مشروعك'], [/أعمال|مشاريع/, 'مشاريع حقيقية سلّمناها لعملائنا'], [/خصوصية|بيانات/, 'إزاي بنتعامل مع بياناتك وبنحميها']],
+    title: '{t}', text: 'اقرأ الجزء ده، ولو عندك سؤال عنه اسألني'
+  } : {
+    form: { service: 'Pick the service you need, or the closest one if unsure', desc: 'Describe your idea in plain words: your business and what you need', name: 'Your name so we know who to talk to', phone: 'A mobile number with WhatsApp so we can reply fast', email: 'Email is optional, for receiving the quote', submit: 'Send it and your request reaches us right away', note: 'Your details are only used to contact you about your request', head: 'Project request form: a few lines and it reaches the Axentro team', other: 'Fill this in so we understand your request better' },
+    img: 'Illustration: {t}', crumbs: 'Page path: tap any step to go back to it', nav: 'Main menu: reach any page of the site from here', footer: 'Axentro, all rights reserved since 2024, with ways to reach us', skip: 'Skip straight to the content (handy for keyboard users)', brand: 'Axentro: Control. Build. Grow. Websites and systems built to grow with your business',
+    sec: [[/service|solution/i, 'All our services. Hover any of them and I\'ll explain it'], [/faq|question/i, 'FAQ: click a question to see its answer'], [/how we work|process|step/i, 'How we work, from idea to launch and support'], [/value|principle/i, 'The principles behind every project we build'], [/why/i, 'Why Axentro? What sets us apart'], [/who|suits|for whom/i, 'The businesses this service is built for. Not listed? Ask me'], [/include|feature/i, 'Everything this service includes, in detail'], [/related/i, 'Other services that can complement your business'], [/ready|start|contact|get in touch|like this/i, 'Next step: talk to us and start your project'], [/work|project/i, 'Real projects we delivered to real clients'], [/privacy|data/i, 'How we handle and protect your data']],
+    title: '{t}', text: 'Have a read, and ask me if anything is unclear'
+  };
+  function hx(t) { for (var i = 0; i < HX.sec.length; i++) if (HX.sec[i][0].test(t)) return HX.sec[i][1]; return ''; }
+  function describeMore(el, a) {
+    if (el.closest('.skip-link')) return [HX.skip, 'point'];
+    if (el.closest('.ax-cf-hp')) return null;
+    var f = el.closest('input,textarea,select,label');
+    if (f) {
+      var fld = f.tagName === 'LABEL' ? (f.control || document.getElementById(f.htmlFor) || f.querySelector('input,textarea,select')) : f;
+      if (fld) {
+        var k = (fld.name || fld.id || fld.type || '') + ' ' + (fld.getAttribute('autocomplete') || '') + ' ' + (fld.placeholder || '');
+        if (fld.tagName === 'SELECT') return [HX.form.service, 'search'];
+        if (fld.tagName === 'TEXTAREA') return [HX.form.desc, 'listen'];
+        if (/mail/i.test(k)) return [HX.form.email, 'mail'];
+        if (/phone|tel|mobile|whats|01x/i.test(k)) return [HX.form.phone, 'phone'];
+        if (/name/i.test(k)) return [HX.form.name, 'nod'];
+        return [HX.form.other, 'listen'];
+      }
+    }
+    if (el.closest('button[type=submit],.ax-cf-submit')) return [HX.form.submit, 'thumbs'];
+    if (el.closest('.ax-cf-note')) return [HX.form.note, 'guard'];
+    if (el.closest('form,.ax-cf') && el.closest('h2,h3,p')) return [HX.form.head, 'beckon'];
+    if (a) { var at = (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim(); if (at) return [at.length > 60 ? at.slice(0, 58) + '…' : at, 'point']; }
+    var img = el.closest('img'); if (img && img.alt) return [HX.img.replace('{t}', img.alt), 'amazed'];
+    if (el.closest('.crumbs,nav[aria-label*="crumb" i],.breadcrumb')) return [HX.crumbs, 'point'];
+    if (el.closest('footer')) return [HX.footer, 'bow'];
+    if (el.closest('nav,.navbar')) return [HX.nav, 'point'];
+    var h = el.closest('h1');
+    if (h && (PAGE === 'home' || el.closest('.hero-section,.hero'))) return [HX.brand, 'present'];
+    h = el.closest('h1,h2,h3,h4');
+    var sec = el.closest('section') || el.closest('main');
+    var head = h || (sec && sec.querySelector('h1,h2,h3'));
+    var ht = head ? head.textContent.replace(/\s+/g, ' ').trim() : '';
+    var m = hx(ht);
+    if (m) return [m, h ? 'present' : 'read'];
+    if (h && ht) return [HX.text, 'read'];
+    if (el.closest('p,li,dd,blockquote')) return [HX.text, 'read'];
     return null;
   }
   var hvEl = null, hvT = 0, hvAt = 0, hvLast = '', hvClipAt = 0;
   var tapAt = 0;
   function narrate(e) {
     if (!e.target.closest || chatOpen() || mode === 'boot') return;
-    if (away || asleep) {
-      if (Date.now() - tapAt > 7000 && describe(e.target)) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); }
+    var d = describe(e.target);
+    if (asleep) {
+      if (d && Date.now() - tapAt > 7000) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); }
       return;
     }
-    var d = describe(e.target);
+    if (away) {
+      /* hiding: he still explains, peeking out from behind the curtain */
+      var k2 = d && d[0];
+      if (!d || k2 === hvLast) return;
+      clearTimeout(hvT);
+      hvT = setTimeout(function () { hvLast = k2; say(d[0], { quick: true, story: true, ms: 4200 }); if (mode === 'hidden') later('peek', peek, 100); }, 320);
+      return;
+    }
     var key = d && d[0];
     if (!d || key === hvLast) return;
     clearTimeout(hvT);
@@ -1193,7 +1270,13 @@
     txtEl = bub.querySelector('.ax-m-txt'); chipsEl = bub.querySelector('.ax-m-chips'); barEl = bub.querySelector('.ax-m-bar');
     bub.addEventListener('click', function (e) { if (e.target === bub || txtEl.contains(e.target)) { hideBubble(); openChat(); } });
     document.body.appendChild(bub);
-    edgeEl = document.createElement('span'); edgeEl.className = 'ax-m-edge'; edgeEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(edgeEl);
+    edgeEl = document.createElement('span'); edgeEl.className = 'ax-m-edge'; edgeEl.setAttribute('aria-hidden', 'true');
+    edgeEl.setAttribute('role', 'button'); edgeEl.setAttribute('aria-label', AR ? 'أظهر المساعد' : 'Bring the assistant back');
+    /* a tap anywhere on the green curtain brings him out: walking, with a flip or flying, in turn */
+    edgeEl.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); activity(); if (away) found(); });
+    edgeEl.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && away) { e.preventDefault(); found(); } });
+    edgeEl.addEventListener('mouseenter', function () { if (away && mode === 'hidden') { later('peek', peek, 150); if (Date.now() - tapAt > 7000) { tapAt = Date.now(); say(pick(T.tapme), { quick: true, tapme: true, ms: 3600 }); } } });
+    document.body.appendChild(edgeEl);
 
     /* the standing pose and the entrance clip load first, everything else on demand */
     if (old) old.remove();
@@ -1252,7 +1335,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chatOpen()) closeChat(); });
     var watchPanel = function () { var p = document.getElementById('ax-ai-panel'); if (p) mo.observe(p, { attributes: true, attributeFilter: ['class'] }); else setTimeout(watchPanel, 500); };
     watchPanel();
-    if (/axm-test/.test(location.search)) window.__axm = { clip: function (id) { mode = 'idle'; clip(id, { force: true }); }, go: go, found: found, sleep: sleep, wake: wake, sneak: sneakAway, say: say, react: react, mode: function () { return mode; }, clips: Object.keys(CL) };
+    if (/axm-test/.test(location.search)) window.__axm = { describe: describe, last: function () { return lastClipId; }, away: function () { return away; }, clip: function (id) { mode = 'idle'; clip(id, { force: true }); }, go: go, found: found, sleep: sleep, wake: wake, sneak: sneakAway, say: say, react: react, mode: function () { return mode; }, clips: Object.keys(CL) };
     return true;
   }
   function boot() {
