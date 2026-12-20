@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'axentro-v52-urls';
+const CACHE_VERSION = 'axentro-v53-mascot';
 const PRECACHE_URLS = [
   '/',
   '/en/',
@@ -11,7 +11,7 @@ const PRECACHE_URLS = [
   '/links/',
   '/en/links/',
   '/404.html',
-  '/assets/css/site.css?v=2',
+  '/assets/css/site.css?v=3',
   '/assets/css/service.css',
   '/assets/js/head.js',
   '/assets/js/page.js',
@@ -19,8 +19,8 @@ const PRECACHE_URLS = [
   '/assets/js/theme.js',
   '/assets/js/language.js',
   '/assets/js/particles.js',
-  '/assets/js/scroll-bg.js?v=2',
-  '/assets/js/ax-mascot.js?v=21',
+  '/assets/js/scroll-bg.js?v=3',
+  '/assets/js/ax-mascot.js?v=30',
   '/assets/js/protect.js',
   '/assets/js/ga.js',
   '/assets/js/ai-assistant.js',

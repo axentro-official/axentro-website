@@ -114,8 +114,7 @@ def head(lang, title, desc, canonical, alt_ar, alt_en, svc, og_alt, jsonld, hero
 <head>
   <meta charset="UTF-8">
   <title>{E(title)}</title>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-700-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-500-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/outfit-var-latin.woff2" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="{E(desc)}">
   <meta http-equiv="Content-Security-Policy" content="{CSP}">
@@ -155,16 +154,16 @@ def head(lang, title, desc, canonical, alt_ar, alt_en, svc, og_alt, jsonld, hero
 
 
 def scripts(page):
-    cfg = {"page": page, "utm_campaign_default": "axentro", "enable_qr_scan": True, "enable_internal_utm_links": True}
+    cfg = {"page": page, "utm_campaign_default": "axentro", "enable_qr_scan": True, "enable_internal_utm_links": False}
     return f'''  <script defer src="/assets/js/ga.js"></script>
   <script src="/assets/js/language.js" defer></script>
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/ai-assistant.js" defer></script>
-  <script src="/assets/js/ax-mascot.js?v=21" defer></script>
+  <script src="/assets/js/ax-mascot.js?v=30" defer></script>
   <script type="application/json" id="ax-analytics">{json.dumps(cfg, ensure_ascii=False)}</script>
   <script src="/assets/js/page.js" defer></script>
-  <script src="/assets/js/scroll-bg.js?v=2" defer></script>
+  <script src="/assets/js/scroll-bg.js?v=3" defer></script>
   <script src="/assets/js/protect.js" defer></script>'''
 
 
@@ -362,7 +361,8 @@ def ar_hub():
 
 def sitemap():
     pairs = [("/", "/en/", "1.0"), ("/services/", "/en/services/", "0.9"),
-             ("/about/", "/en/about/", "0.8"), ("/links/", "/en/links/", "0.5")]
+             ("/about/", "/en/about/", "0.8"), ("/links/", "/en/links/", "0.5"),
+             ("/privacy/", "/en/privacy/", "0.3")]
     pairs.insert(2, ("/work/", "/en/work/", "0.9"))
     pairs += [(f"/services/{s['slug']}/", f"/en/services/{s['slug']}/", "0.9") for s in SERVICES]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -385,7 +385,7 @@ def inline_css(content):
     """site.css is shared by every page, so it is linked (cached once for the whole site; measured faster
     than inlining it). The small service.css stays inline. assets/css/*.css are the single source of truth."""
     import re
-    site_tag = '<link rel="stylesheet" href="/assets/css/site.css?v=2">'
+    site_tag = '<link rel="stylesheet" href="/assets/css/site.css?v=3">'
     content = content.replace('<link rel="stylesheet" href="/assets/css/site.css">', site_tag)
     content = re.sub(r'<style id="site-css">.*?</style>', lambda m: site_tag, content, flags=re.S)
     for name in ("service",):

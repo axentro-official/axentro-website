@@ -68,6 +68,7 @@ def work_page(lang):
       </div>
     </div></section>
     <section class="svc-section"><div class="container">
+      <h2 class="sr-only">{"المشاريع" if lang == "ar" else "Projects"}</h2>
       <div class="cards work-cards">
 {chr(10).join(cards)}
       </div>
