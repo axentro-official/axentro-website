@@ -101,19 +101,27 @@
   }
   function load(i) {
     inflight++;
-    var im = new Image();
-    im.decoding = "async";
-    /* decode off the main thread first, so drawing a frame never stalls scrolling */
-    im.onload = function () {
-      (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
-        imgs[i] = im; ok[i] = true; inflight--; drawn = -1;
-        if (i === 0 || !wrap.classList.contains("ready")) wrap.classList.add("ready");
-        kick(); pump();
-      });
+    var fin = function (im) {
+      imgs[i] = im; ok[i] = true; inflight--; drawn = -1;
+      if (i === 0 || !wrap.classList.contains("ready")) wrap.classList.add("ready");
+      kick(); pump();
     };
-    im.onerror = function () { inflight--; pump(); };
-    im.src = src(i);
+    var fail = function () { inflight--; pump(); };
+    var viaImg = function () {
+      var im = new Image();
+      im.decoding = "async";
+      /* decode off the main thread first, so drawing a frame never stalls scrolling */
+      im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () { fin(im); }); };
+      im.onerror = fail;
+      im.src = src(i);
+    };
+    /* ImageBitmap: decoded from the bytes on a background thread, ready to draw at once */
+    if (window.createImageBitmap && window.fetch) {
+      fetch(src(i)).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) { return createImageBitmap(b); }).then(fin, viaImg);
+    } else viaImg();
   }
+
 
   function nearest(i) {
     if (ok[i]) return i;
@@ -134,8 +142,9 @@
     if (k < 0 || k === drawn) return;
     drawn = k;
     var im = imgs[k], cw = cv.width, ch = cv.height;
-    var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-    var w = im.naturalWidth * s, h = im.naturalHeight * s;
+    var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    var s = Math.max(cw / iw, ch / ih);
+    var w = iw * s, h = ih * s;
     ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
   }
   function measure() {

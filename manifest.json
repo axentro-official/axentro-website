@@ -1,21 +1,28 @@
 {
+  "id": "/",
   "name": "Axentro | Web & Digital Solutions",
   "short_name": "Axentro",
-  "description": "Control, Build, Grow. Integrated digital and software solutions.",
+  "description": "Axentro builds websites, online stores and business systems: booking, clinics, CRM, inventory, dashboards and automation.",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0a0a0c",
-  "theme_color": "#9fff00",
-  "orientation": "portrait-primary",
+  "theme_color": "#0a0a0c",
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "assets/icons/icon-192.png",
+      "src": "/assets/icons/icon-192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-512.png",
+      "src": "/assets/icons/icon-512.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
