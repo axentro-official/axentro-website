@@ -45,8 +45,8 @@ Axentro Website — الإصدار الكامل v10-REV2 (25 أكتوبر 2026)
 
 اختبار بعد الرفع (دقيقتان):
 ---------------------------
-- افتح axentro.site/en/services.html — يجب أن تعمل.
-- افتح axentro.site/about.html — زر "اعرف المزيد" في أي خدمة = وصف طويل.
+- افتح axentro.site/en/services/ — يجب أن تعمل.
+- افتح axentro.site/about/ — زر "اعرف المزيد" في أي خدمة = وصف طويل.
 - افتح مصدر axentro.site (Ctrl+U) وابحث عن: portfolio-websites.webp
 - sitemap: https://axentro.site/sitemap.xml يجب أن يعرض en/services.html
 
