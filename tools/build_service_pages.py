@@ -38,7 +38,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Axentro
 
 def url(lang, slug=None):
     if slug is None:
-        return SITE + ("/services/" if lang == "ar" else "/en/services.html")
+        return SITE + ("/services/" if lang == "ar" else "/en/services/")
     return SITE + ("/" if lang == "ar" else "/en/") + "services/" + slug + "/"
 
 
@@ -161,7 +161,7 @@ def scripts(page):
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/ai-assistant.js" defer></script>
-  <script src="/assets/js/ax-mascot.js?v=20" defer></script>
+  <script src="/assets/js/ax-mascot.js?v=21" defer></script>
   <script type="application/json" id="ax-analytics">{json.dumps(cfg, ensure_ascii=False)}</script>
   <script src="/assets/js/page.js" defer></script>
   <script src="/assets/js/scroll-bg.js?v=2" defer></script>
@@ -361,8 +361,8 @@ def ar_hub():
 
 
 def sitemap():
-    pairs = [("/", "/en/", "1.0"), ("/services/", "/en/services.html", "0.9"),
-             ("/about.html", "/en/about.html", "0.8"), ("/links.html", "/en/links.html", "0.5")]
+    pairs = [("/", "/en/", "1.0"), ("/services/", "/en/services/", "0.9"),
+             ("/about/", "/en/about/", "0.8"), ("/links/", "/en/links/", "0.5")]
     pairs.insert(2, ("/work/", "/en/work/", "0.9"))
     pairs += [(f"/services/{s['slug']}/", f"/en/services/{s['slug']}/", "0.9") for s in SERVICES]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -427,8 +427,8 @@ if __name__ == "__main__":
     write("en/work/index.html", work_page("en"))
     write("sitemap.xml", sitemap())
     # refresh the inlined stylesheet/script + CSP hash in the hand-written pages and _headers too
-    for rel in ["index.html", "about.html", "links.html", "404.html", "en/index.html", "en/about.html",
-                "en/links.html", "en/services.html"]:
+    for rel in ["index.html", "about/index.html", "links/index.html", "404.html", "en/index.html", "en/about/index.html",
+                "en/links/index.html", "en/services/index.html"]:
         write(rel, open(os.path.join(ROOT, rel), encoding="utf-8").read())
     hp = os.path.join(ROOT, "_headers")
     hdr = inline_head_js(open(hp, encoding="utf-8").read())

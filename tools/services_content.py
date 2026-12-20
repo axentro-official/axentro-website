@@ -5,7 +5,7 @@ Edit text here, then run:  python3 tools/build_service_pages.py
 
 SERVICES = [
   {
-    "slug": "web-development", "key": "websites", "img": "web-development", "icon": "fas fa-window-maximize",
+    "slug": "websites", "key": "websites", "img": "web-development", "icon": "fas fa-window-maximize",
     "ar": {
       "name": "تصميم وتطوير المواقع الإلكترونية",
       "title": "تصميم مواقع إلكترونية احترافية للشركات | اكسنترو Axentro",
@@ -52,7 +52,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "portfolio-websites", "key": "portfolio", "img": "portfolio-websites", "icon": "fas fa-id-badge",
+    "slug": "portfolio", "key": "portfolio", "img": "portfolio-websites", "icon": "fas fa-id-badge",
     "ar": {
       "name": "تصميم المواقع الشخصية والبورتفوليو",
       "title": "تصميم موقع شخصي وبورتفوليو وسيرة ذاتية أونلاين | اكسنترو",
@@ -99,7 +99,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "booking-systems", "key": "booking", "img": "booking-systems", "icon": "fas fa-calendar-check",
+    "slug": "booking", "key": "booking", "img": "booking-systems", "icon": "fas fa-calendar-check",
     "ar": {
       "name": "أنظمة حجز المواعيد والحجوزات أونلاين",
       "title": "نظام حجز مواعيد أونلاين للعيادات والصالونات والأعمال | اكسنترو",
@@ -146,7 +146,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "clinic-management-software", "key": "clinics", "img": "clinic-management", "icon": "fas fa-user-md",
+    "slug": "clinics", "key": "clinics", "img": "clinic-management", "icon": "fas fa-user-md",
     "ar": {
       "name": "برنامج إدارة العيادات والمراكز الطبية",
       "title": "برنامج إدارة عيادات ومراكز طبية أونلاين | اكسنترو Axentro",
@@ -193,7 +193,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "ecommerce-development", "key": "ecommerce", "img": "ecommerce-store", "icon": "fas fa-shopping-cart",
+    "slug": "ecommerce", "key": "ecommerce", "img": "ecommerce-store", "icon": "fas fa-shopping-cart",
     "ar": {
       "name": "تصميم المتاجر الإلكترونية",
       "title": "تصميم متجر إلكتروني احترافي وبرمجة متاجر أونلاين | اكسنترو",
@@ -240,7 +240,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "inventory-sales-system", "key": "inventory", "img": "inventory-sales", "icon": "fas fa-boxes-stacked",
+    "slug": "inventory", "key": "inventory", "img": "inventory-sales", "icon": "fas fa-boxes-stacked",
     "ar": {
       "name": "نظام إدارة المخازن والمبيعات",
       "title": "برنامج مخازن ومبيعات وفواتير أونلاين للشركات | اكسنترو",
@@ -287,7 +287,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "crm-software", "key": "crm", "img": "crm-systems", "icon": "fas fa-users-gear",
+    "slug": "crm", "key": "crm", "img": "crm-systems", "icon": "fas fa-users-gear",
     "ar": {
       "name": "نظام إدارة علاقات العملاء CRM",
       "title": "برنامج CRM لإدارة العملاء والمبيعات مخصص لشركتك | اكسنترو",
@@ -381,7 +381,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "real-estate-platforms", "key": "listings", "img": "real-estate", "icon": "fas fa-building",
+    "slug": "real-estate", "key": "listings", "img": "real-estate", "icon": "fas fa-building",
     "ar": {
       "name": "منصات ومواقع العقارات",
       "title": "تصميم موقع عقارات ومنصة إعلانات عقارية | اكسنترو Axentro",
@@ -475,7 +475,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "systems-integration", "key": "integrations", "img": "systems-integration", "icon": "fas fa-diagram-project",
+    "slug": "integrations", "key": "integrations", "img": "systems-integration", "icon": "fas fa-diagram-project",
     "ar": {
       "name": "ربط ودمج الأنظمة والـ API",
       "title": "ربط الأنظمة وتكامل API بين البرامج والمنصات | اكسنترو",
@@ -522,7 +522,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "dashboards-reports", "key": "dashboards", "img": "dashboards-reports", "icon": "fas fa-chart-line",
+    "slug": "dashboards", "key": "dashboards", "img": "dashboards-reports", "icon": "fas fa-chart-line",
     "ar": {
       "name": "لوحات البيانات والتقارير الذكية",
       "title": "لوحات بيانات وتقارير ذكية Dashboards لإدارة شركتك | اكسنترو",
@@ -569,7 +569,7 @@ SERVICES = [
     }
   },
   {
-    "slug": "custom-software-development", "key": "custom-apps", "img": "custom-applications", "icon": "fas fa-gears",
+    "slug": "custom-software", "key": "custom-apps", "img": "custom-applications", "icon": "fas fa-gears",
     "ar": {
       "name": "برمجة تطبيقات وأنظمة مخصصة",
       "title": "برمجة أنظمة وتطبيقات ويب مخصصة للشركات وSaaS | اكسنترو",
@@ -620,7 +620,7 @@ SERVICES = [
 UI = {
   "ar": {
     "home": "الرئيسية", "services": "الخدمات", "work": "أعمالنا", "work_url": "/work/", "about": "من نحن", "contact": "اتصل بنا",
-    "home_url": "/", "services_url": "/services/", "about_url": "/about.html", "contact_url": "/#contact",
+    "home_url": "/", "services_url": "/services/", "about_url": "/about/", "contact_url": "/#contact",
     "lang_btn": "EN", "tagline": "خدمات اكسنترو", "region": "نقدّم خدماتنا لعملائنا في مصر والسعودية والإمارات والكويت وقطر وعُمان والبحرين والأردن وحول العالم، بتنفيذ كامل عن بُعد ودعم باللغتين العربية والإنجليزية.",
     "cta_wa": "اطلب عرض سعر على واتساب", "cta_all": "كل الخدمات",
     "features_t": "ماذا تشمل الخدمة؟", "audience_t": "لمن تناسب هذه الخدمة؟",
@@ -637,7 +637,7 @@ UI = {
   },
   "en": {
     "home": "Home", "services": "Services", "work": "Our Work", "work_url": "/en/work/", "about": "About", "contact": "Contact",
-    "home_url": "/en/", "services_url": "/en/services.html", "about_url": "/en/about.html", "contact_url": "/en/#contact",
+    "home_url": "/en/", "services_url": "/en/services/", "about_url": "/en/about/", "contact_url": "/en/#contact",
     "lang_btn": "AR", "tagline": "Axentro Services", "region": "Serving clients across the USA, the UK, Canada, Europe, Australia, Saudi Arabia, the UAE, Qatar, Kuwait, Egypt and beyond, with fully remote delivery and support in English and Arabic.",
     "cta_wa": "Get a quote on WhatsApp", "cta_all": "All services",
     "features_t": "What's included", "audience_t": "Who it's for",
@@ -652,17 +652,17 @@ UI = {
 
 # Related services shown at the bottom of each page (by slug).
 RELATED = {
-  "web-development": ["ecommerce-development", "portfolio-websites", "dashboards-reports"],
-  "portfolio-websites": ["web-development", "custom-software-development", "ai-automation"],
-  "booking-systems": ["clinic-management-software", "crm-software", "ai-automation"],
-  "clinic-management-software": ["booking-systems", "dashboards-reports", "crm-software"],
-  "ecommerce-development": ["inventory-sales-system", "systems-integration", "web-development"],
-  "inventory-sales-system": ["ecommerce-development", "dashboards-reports", "systems-integration"],
-  "crm-software": ["ai-automation", "dashboards-reports", "systems-integration"],
-  "qr-menu": ["booking-systems", "inventory-sales-system", "web-development"],
-  "real-estate-platforms": ["crm-software", "web-development", "ai-automation"],
-  "ai-automation": ["crm-software", "systems-integration", "custom-software-development"],
-  "systems-integration": ["ai-automation", "dashboards-reports", "custom-software-development"],
-  "dashboards-reports": ["inventory-sales-system", "crm-software", "systems-integration"],
-  "custom-software-development": ["systems-integration", "ai-automation", "web-development"],
+  "websites": ["ecommerce", "portfolio", "dashboards"],
+  "portfolio": ["websites", "custom-software", "ai-automation"],
+  "booking": ["clinics", "crm", "ai-automation"],
+  "clinics": ["booking", "dashboards", "crm"],
+  "ecommerce": ["inventory", "integrations", "websites"],
+  "inventory": ["ecommerce", "dashboards", "integrations"],
+  "crm": ["ai-automation", "dashboards", "integrations"],
+  "qr-menu": ["booking", "inventory", "websites"],
+  "real-estate": ["crm", "websites", "ai-automation"],
+  "ai-automation": ["crm", "integrations", "custom-software"],
+  "integrations": ["ai-automation", "dashboards", "custom-software"],
+  "dashboards": ["inventory", "crm", "integrations"],
+  "custom-software": ["integrations", "ai-automation", "websites"],
 }

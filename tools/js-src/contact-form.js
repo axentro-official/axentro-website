@@ -34,7 +34,7 @@
       errNetwork: "حصلت مشكلة في الإرسال. جرّب تاني أو كلّمنا على واتساب.",
       notePre: "بإرسال النموذج، أنت توافق على ",
       noteLink: "سياسة الخصوصية",
-      noteHref: "/privacy.html",
+      noteHref: "/privacy/",
       services: [
         "تصميم وبرمجة المواقع",
         "مواقع البورتفوليو والمواقع الشخصية",
@@ -81,7 +81,7 @@
       errNetwork: "Something went wrong. Please try again or message us on WhatsApp.",
       notePre: "By sending this form, you agree to our ",
       noteLink: "Privacy Policy",
-      noteHref: "/en/privacy.html",
+      noteHref: "/en/privacy/",
       services: [
         "Web design & development",
         "Portfolio & personal websites",

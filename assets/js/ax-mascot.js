@@ -43,27 +43,27 @@
     : /^\/about/.test(path) ? 'about' : /^\/links/.test(path) ? 'links' : /^\/privacy/.test(path) ? 'privacy' : /^\/work/.test(path) ? 'work' : 'other';
   var SVC = {
     'ai-automation': ['أتمتة الأعمال', 'business automation'],
-    'booking-systems': ['نظام الحجز', 'a booking system'],
-    'clinic-management-software': ['نظام إدارة العيادات', 'clinic management software'],
-    'crm-software': ['نظام إدارة العملاء CRM', 'CRM software'],
-    'custom-software-development': ['البرمجيات المخصصة', 'custom software'],
-    'dashboards-reports': ['لوحات التحكم والتقارير', 'dashboards & reports'],
-    'ecommerce-development': ['المتجر الإلكتروني', 'an online store'],
-    'inventory-sales-system': ['نظام المخزون والمبيعات', 'an inventory & sales system'],
-    'portfolio-websites': ['موقع البورتفوليو', 'a portfolio website'],
+    'booking': ['نظام الحجز', 'a booking system'],
+    'clinics': ['نظام إدارة العيادات', 'clinic management software'],
+    'crm': ['نظام إدارة العملاء CRM', 'CRM software'],
+    'custom-software': ['البرمجيات المخصصة', 'custom software'],
+    'dashboards': ['لوحات التحكم والتقارير', 'dashboards & reports'],
+    'ecommerce': ['المتجر الإلكتروني', 'an online store'],
+    'inventory': ['نظام المخزون والمبيعات', 'an inventory & sales system'],
+    'portfolio': ['موقع البورتفوليو', 'a portfolio website'],
     'qr-menu': ['منيو QR', 'a QR menu'],
-    'real-estate-platforms': ['منصة العقارات', 'a real-estate platform'],
-    'systems-integration': ['ربط الأنظمة', 'systems integration'],
-    'web-development': ['تصميم المواقع', 'web development']
+    'real-estate': ['منصة العقارات', 'a real-estate platform'],
+    'integrations': ['ربط الأنظمة', 'systems integration'],
+    'websites': ['تصميم المواقع', 'web development']
   };
   var S = SVC[slug] ? SVC[slug][AR ? 0 : 1] : (AR ? 'الخدمة دي' : 'this service');
-  var EN_HREF = { home: '/en/', about: '/en/about.html', services: '/en/services.html', service: '/en/services/' + slug + '/', links: '/en/links.html', privacy: '/en/privacy.html' };
-  var AR_HREF = { home: '/', about: '/about.html', services: '/services/', service: '/services/' + slug + '/', links: '/links.html', privacy: '/privacy.html' };
+  var EN_HREF = { home: '/en/', about: '/en/about/', services: '/en/services/', service: '/en/services/' + slug + '/', links: '/en/links/', privacy: '/en/privacy/' };
+  var AR_HREF = { home: '/', about: '/about/', services: '/services/', service: '/services/' + slug + '/', links: '/links/', privacy: '/privacy/' };
   /* offer the other language when page and visitor don't match */
   var LANG_SWITCH = PAGE_AR && !NAV_AR ? { label: 'Switch to English 🇬🇧', href: EN_HREF[PAGE] || '/en/' }
     : !PAGE_AR && NAV_AR ? { label: 'اقرأ الموقع بالعربي 🇪🇬', href: AR_HREF[PAGE] || '/' } : null;
   var homeHref = PAGE_AR ? '/' : '/en/';
-  var servicesHref = PAGE_AR ? '/services/' : '/en/services.html';
+  var servicesHref = PAGE_AR ? '/services/' : '/en/services/';
 
   /* ---------- copy ---------- */
   var T = AR ? {
@@ -908,19 +908,19 @@
   /* ---------- hover narration: whatever the mouse rests on, he explains it ---------- */
   var HV = AR ? {
     svc: {
-      'web-development': 'تصميم المواقع: موقع سريع واحترافي يعرض شغلك ويجيبلك عملاء جداد',
-      'portfolio-websites': 'موقع شخصي يقدّمك باحترافية لأصحاب الشغل والعملاء',
-      'booking-systems': 'نظام حجز أونلاين: عملاؤك يحجزوا بنفسهم في أي وقت، وإنت تتابع المواعيد من مكان واحد',
-      'clinic-management-software': 'نظام العيادات: المواعيد وملفات المرضى والفواتير في شاشة واحدة',
-      'ecommerce-development': 'متجر إلكتروني: اعرض منتجاتك واستقبل الطلبات أونلاين على مدار اليوم',
-      'inventory-sales-system': 'نظام المخزون والمبيعات: تعرف رصيدك ومكسبك لحظة بلحظة',
-      'crm-software': 'نظام CRM: كل عملائك ومتابعاتهم في مكان واحد، ومفيش فرصة بيع تضيع',
+      'websites': 'تصميم المواقع: موقع سريع واحترافي يعرض شغلك ويجيبلك عملاء جداد',
+      'portfolio': 'موقع شخصي يقدّمك باحترافية لأصحاب الشغل والعملاء',
+      'booking': 'نظام حجز أونلاين: عملاؤك يحجزوا بنفسهم في أي وقت، وإنت تتابع المواعيد من مكان واحد',
+      'clinics': 'نظام العيادات: المواعيد وملفات المرضى والفواتير في شاشة واحدة',
+      'ecommerce': 'متجر إلكتروني: اعرض منتجاتك واستقبل الطلبات أونلاين على مدار اليوم',
+      'inventory': 'نظام المخزون والمبيعات: تعرف رصيدك ومكسبك لحظة بلحظة',
+      'crm': 'نظام CRM: كل عملائك ومتابعاتهم في مكان واحد، ومفيش فرصة بيع تضيع',
       'qr-menu': 'منيو QR: العميل يمسح الكود ويطلب من موبايله في ثواني',
-      'real-estate-platforms': 'منصة عقارات: اعرض الوحدات بالصور والفلاتر واستقبل استفسارات جادة',
+      'real-estate': 'منصة عقارات: اعرض الوحدات بالصور والفلاتر واستقبل استفسارات جادة',
       'ai-automation': 'أتمتة الأعمال: المهام المتكررة تخلص لوحدها، وإنت تركز على اللي يكبّر شغلك',
-      'systems-integration': 'ربط الأنظمة: برامجك تكلم بعضها والبيانات تتنقل تلقائياً من غير نسخ ولصق',
-      'dashboards-reports': 'لوحات البيانات: أرقام شغلك كلها قدامك في شاشة واحدة واضحة',
-      'custom-software-development': 'برمجيات مخصصة: نظام متفصّل على طريقة شغلك بالظبط'
+      'integrations': 'ربط الأنظمة: برامجك تكلم بعضها والبيانات تتنقل تلقائياً من غير نسخ ولصق',
+      'dashboards': 'لوحات البيانات: أرقام شغلك كلها قدامك في شاشة واحدة واضحة',
+      'custom-software': 'برمجيات مخصصة: نظام متفصّل على طريقة شغلك بالظبط'
     },
     nav: { home: 'الرئيسية: نظرة سريعة على كل اللي بنقدمه', services: 'الخدمات: كل حلولنا بالتفصيل', work: 'أعمالنا: مشاريع حقيقية نفذناها لعملائنا', about: 'من نحن: تعرف علينا وعلى طريقة شغلنا', contact: 'تواصل معانا: ابعتلنا فكرتك ونرجعلك بسرعة', brand: 'Axentro: ارجع للصفحة الرئيسية' },
     cta: 'احجز استشارتك: احكيلنا عن مشروعك ونرجعلك بخطة واضحة',
@@ -941,19 +941,19 @@
     card: '{t}'
   } : {
     svc: {
-      'web-development': 'Web development: a fast, professional site that showcases your work and brings in clients',
-      'portfolio-websites': 'Portfolio website: present yourself professionally to employers and clients',
-      'booking-systems': 'Online booking: clients book themselves anytime, you manage every appointment in one place',
-      'clinic-management-software': 'Clinic system: appointments, patient files and invoices on one screen',
-      'ecommerce-development': 'Online store: show your products and take orders around the clock',
-      'inventory-sales-system': 'Inventory & sales: know your stock and profit in real time',
-      'crm-software': 'CRM: every client and follow-up in one place, no lost deals',
+      'websites': 'Web development: a fast, professional site that showcases your work and brings in clients',
+      'portfolio': 'Portfolio website: present yourself professionally to employers and clients',
+      'booking': 'Online booking: clients book themselves anytime, you manage every appointment in one place',
+      'clinics': 'Clinic system: appointments, patient files and invoices on one screen',
+      'ecommerce': 'Online store: show your products and take orders around the clock',
+      'inventory': 'Inventory & sales: know your stock and profit in real time',
+      'crm': 'CRM: every client and follow-up in one place, no lost deals',
       'qr-menu': 'QR menu: guests scan and order from their phone in seconds',
-      'real-estate-platforms': 'Real-estate platform: list units with photos and filters, get serious enquiries',
+      'real-estate': 'Real-estate platform: list units with photos and filters, get serious enquiries',
       'ai-automation': 'Business automation: repetitive tasks run themselves so you can focus on growth',
-      'systems-integration': 'Systems integration: your tools talk to each other, data moves automatically',
-      'dashboards-reports': 'Dashboards: all your business numbers on one clear screen',
-      'custom-software-development': 'Custom software: a system built around exactly how you work'
+      'integrations': 'Systems integration: your tools talk to each other, data moves automatically',
+      'dashboards': 'Dashboards: all your business numbers on one clear screen',
+      'custom-software': 'Custom software: a system built around exactly how you work'
     },
     nav: { home: 'Home: a quick look at everything we offer', services: 'Services: all our solutions in detail', work: 'Our work: real projects built for real clients', about: 'About us: who we are and how we work', contact: 'Contact: send us your idea and we\'ll get back fast', brand: 'Axentro: back to the home page' },
     cta: 'Book a consultation: tell us about your project and get a clear plan',
